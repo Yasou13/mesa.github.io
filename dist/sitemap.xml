@@ -937,6 +937,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mesamemory.dev/docs/core/rebuild-runbook/" />
   </url>
   <url>
+    <loc>https://mesamemory.dev/docs/core/release-notes-0.10.0/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mesamemory.dev/docs/core/release-notes-0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mesamemory.dev/tr/docs/core/release-notes-0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mesamemory.dev/docs/core/release-notes-0.10.0/" />
+  </url>
+  <url>
+    <loc>https://mesamemory.dev/tr/docs/core/release-notes-0.10.0/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mesamemory.dev/docs/core/release-notes-0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mesamemory.dev/tr/docs/core/release-notes-0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mesamemory.dev/docs/core/release-notes-0.10.0/" />
+  </url>
+  <url>
     <loc>https://mesamemory.dev/docs/core/release-notes/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://mesamemory.dev/docs/core/release-notes/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://mesamemory.dev/tr/docs/core/release-notes/" />
@@ -1691,5 +1703,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mesamemory.dev/benchmark/0.9.5/" />
     <xhtml:link rel="alternate" hreflang="tr" href="https://mesamemory.dev/tr/benchmark/0.9.5/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mesamemory.dev/benchmark/0.9.5/" />
+  </url>
+  <url>
+    <loc>https://mesamemory.dev/benchmark/0.10.0/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mesamemory.dev/benchmark/0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mesamemory.dev/tr/benchmark/0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mesamemory.dev/benchmark/0.10.0/" />
+  </url>
+  <url>
+    <loc>https://mesamemory.dev/tr/benchmark/0.10.0/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mesamemory.dev/benchmark/0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mesamemory.dev/tr/benchmark/0.10.0/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mesamemory.dev/benchmark/0.10.0/" />
   </url>
 </urlset>

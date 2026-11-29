@@ -94,11 +94,30 @@
       <p class="changelog-actions"><a href="../changelog/feed.xml">Follow with RSS</a><a href="../status/">Project status</a></p>
     </section>
     <section class="section changelog-list" aria-label="Releases">
-      <p class="changelog-notice">MESA is alpha software and is not yet recommended for production use.</p>
-      <article class="changelog-release" id="v0-9-5" aria-labelledby="v0-9-5-title">
+      <p class="changelog-notice">MESA Core is at MVP (0.10.0). It is not production certified.</p>
+      <article class="changelog-release" id="v0-10-0" aria-labelledby="v0-10-0-title">
+      <div class="changelog-meta">
+        <time datetime="2026-11-29">29 November 2026</time>
+        <span class="changelog-latest">Latest</span>
+      </div>
+      <div class="changelog-body">
+        <h2 id="v0-10-0-title"><a href="#v0-10-0">v0.10.0</a></h2>
+        <p class="changelog-summary">MESA adds grounded answers, document summaries and OpenAI-compatible chat. It also ships the file uploads and document-level search tools from the unpublished 0.9.6 candidate.</p>
+        <section class="changelog-group changelog-group--new">
+          <h3>New</h3>
+          <ul><li>Use mesa setup to verify a chat model, then run mesa ask or mesa summarize. The SDK also offers OpenAI-format tools for search, reading text and listing documents.</li><li>Upload text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text and Markdown. Ingest and search with or without a session, filter by document IDs and reopen the cited text span.</li><li>Install natively on Windows 10/11, Apple silicon macOS or Linux. The self-hosted Docker profile provides persistent storage, one-time bootstrap credentials and default request limits.</li></ul>
+        </section><section class="changelog-group changelog-group--upgrade">
+          <h3>Before you upgrade</h3>
+          <ul><li>Back up SQLite before upgrading. The migration preserves existing revisions and backfills citation offsets.</li><li>A single OpenAI-compatible adapter replaces separate Claude and native Ollama adapters. Use MESA_LLM_MODEL and optional MESA_LLM_BASE_URL. MESA_LLM_PROVIDER is ignored.</li><li>Use mesa mcp config &lt;client&gt; for direct stdio configuration. The optional HTTP gateway remains available.</li></ul>
+        </section><section class="changelog-group changelog-group--limits">
+          <h3>Known limits</h3>
+          <ul><li>Large ingests can still briefly return HTTP 503 queue_over_capacity. The Python SDK retries it.</li></ul>
+        </section>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#0100---2026-11-28" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../docs/core/release-notes-0.10.0/">Release notes</a><a href="../benchmark/0.10.0/">Benchmark 0.10.0</a></p>
+      </div>
+    </article><article class="changelog-release" id="v0-9-5" aria-labelledby="v0-9-5-title">
       <div class="changelog-meta">
         <time datetime="2026-11-24">24 November 2026</time>
-        <span class="changelog-latest">Latest</span>
       </div>
       <div class="changelog-body">
         <h2 id="v0-9-5-title"><a href="#v0-9-5">v0.9.5</a></h2>
@@ -113,12 +132,11 @@
           <h3>Known limits</h3>
           <ul><li>The scale figures are local measurements on repeated copies of one corpus; they do not measure retrieval quality at that size. Benchmark v2 results ran on a Colab L4, so their speed is not comparable with earlier A100 runs; quality is.</li><li>Per-minute and daily rate limits are still not enforced for /v4/* and /control/*.</li></ul>
         </section>
-        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#095---2026-11-24" target="_blank" rel="noopener noreferrer">Full technical changelog</a></p>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#095---2026-11-24" target="_blank" rel="noopener noreferrer">Full technical changelog</a></p>
       </div>
     </article><article class="changelog-release" id="v0-9-4" aria-labelledby="v0-9-4-title">
       <div class="changelog-meta">
         <time datetime="2026-11-23">23 November 2026</time>
-        
       </div>
       <div class="changelog-body">
         <h2 id="v0-9-4-title"><a href="#v0-9-4">v0.9.4</a></h2>
@@ -133,12 +151,11 @@
           <h3>Known limits</h3>
           <ul><li>The search figures are DEV results with models off. No 0.9.4 benchmark is published yet, and the 0.9.3 benchmark does not describe this release.</li><li>Per-minute and daily rate limits are still not enforced for /v4/* and /control/*.</li></ul>
         </section>
-        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#094---2026-11-23" target="_blank" rel="noopener noreferrer">Full technical changelog</a></p>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#094---2026-11-23" target="_blank" rel="noopener noreferrer">Full technical changelog</a></p>
       </div>
     </article><article class="changelog-release" id="v0-9-3" aria-labelledby="v0-9-3-title">
       <div class="changelog-meta">
         <time datetime="2026-11-16">16 November 2026</time>
-        
       </div>
       <div class="changelog-body">
         <h2 id="v0-9-3-title"><a href="#v0-9-3">v0.9.3</a></h2>
@@ -156,12 +173,11 @@
           <h3>Known limits</h3>
           <ul><li>Per-minute and daily rate limits are not enforced for /v4/* and /control/*.</li><li>ASCII yargitay still does not match Yargıtay.</li></ul>
         </section>
-        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#093---2026-11-16" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../benchmark/0.9.3/">Benchmark 0.9.3</a></p>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#093---2026-11-16" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../benchmark/0.9.3/">Benchmark 0.9.3</a></p>
       </div>
     </article><article class="changelog-release" id="v0-9-2" aria-labelledby="v0-9-2-title">
       <div class="changelog-meta">
         <time datetime="2026-11-06">6 November 2026</time>
-        
       </div>
       <div class="changelog-body">
         <h2 id="v0-9-2-title"><a href="#v0-9-2">v0.9.2</a></h2>
@@ -182,12 +198,11 @@
           <h3>Known limits</h3>
           <ul><li>Heavy queries did not become faster: a 1,000-candidate search still took about 11.6 seconds.</li></ul>
         </section>
-        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#092---2026-11-06" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../benchmark/0.9.2/">Benchmark 0.9.2</a></p>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#092---2026-11-06" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../benchmark/0.9.2/">Benchmark 0.9.2</a></p>
       </div>
     </article><article class="changelog-release" id="v0-9-1" aria-labelledby="v0-9-1-title">
       <div class="changelog-meta">
         <time datetime="2026-11-01">1 November 2026</time>
-        
       </div>
       <div class="changelog-body">
         <h2 id="v0-9-1-title"><a href="#v0-9-1">v0.9.1</a></h2>
@@ -205,12 +220,11 @@
           <h3>Known limits</h3>
           <ul><li>The ranking results are corpus-specific development measurements, not test-split evidence.</li></ul>
         </section>
-        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#091---2026-11-01" target="_blank" rel="noopener noreferrer">Full technical changelog</a></p>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#091---2026-11-01" target="_blank" rel="noopener noreferrer">Full technical changelog</a></p>
       </div>
     </article><article class="changelog-release" id="v0-9-0" aria-labelledby="v0-9-0-title">
       <div class="changelog-meta">
         <time datetime="2026-10-28">28 October 2026</time>
-        
       </div>
       <div class="changelog-body">
         <h2 id="v0-9-0-title"><a href="#v0-9-0">v0.9.0</a></h2>
@@ -225,12 +239,12 @@
           <h3>Fixed</h3>
           <ul><li>Retry and dead-letter fixes stop records from hanging in RETRY_PENDING.</li><li>The chunker handles Turkish abbreviations and list numbering without splitting mid-citation.</li></ul>
         </section>
-        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#090---2026-10-28" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../benchmark/0.9.0/">Benchmark 0.9.0</a></p>
+        <p class="changelog-links"><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CHANGELOG.md#090---2026-10-28" target="_blank" rel="noopener noreferrer">Full technical changelog</a><a href="../benchmark/0.9.0/">Benchmark 0.9.0</a></p>
       </div>
     </article>
     </section>
   <section class="next-step" aria-labelledby="next-step-title"><p class="eyebrow">NEXT STEP</p><h2 id="next-step-title">Where to go from here</h2><div class="next-step__grid"><a class="next-card next-card--primary" href="../status/"><span class="next-card__label">Next</span><strong>Project status</strong><span>Versions, test results and current limits.</span><span class="next-card__arrow" aria-hidden="true">→</span></a><a class="next-card" href="../get-started/"><span class="next-card__label">Or</span><strong>Try it on your computer</strong><span>Install, start and run your first search.</span><span class="next-card__arrow" aria-hidden="true">→</span></a></div></section></main><footer class="site-footer">
-      <div class="footer-brand"><a class="logo" href="../" aria-label="MESA home"><span class="mesa-mark" aria-hidden="true"><img src="../assets/mesa-mark.webp?v=9af4302fa17b" alt="" width="256" height="124"></span><span>MESA</span></a><p>Memory that brings your documents to your AI.</p><p class="footer-note"><span>v0.9.5</span> · <span>Alpha</span> · <a href="../status/">Project status →</a></p>
+      <div class="footer-brand"><a class="logo" href="../" aria-label="MESA home"><span class="mesa-mark" aria-hidden="true"><img src="../assets/mesa-mark.webp?v=9af4302fa17b" alt="" width="256" height="124"></span><span>MESA</span></a><p>Memory that brings your documents to your AI.</p><p class="footer-note"><span>v0.10.0</span> · <span>MVP (0.10.0)</span> · <a href="../status/">Project status →</a></p>
         <div class="footer-actions"><a class="footer-pill" href="https://github.com/Yasou13/MESA" target="_blank" rel="noopener noreferrer"><svg class="mesa-icon icon-github" data-nav-icon="github" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a><a class="footer-pill" href="../early-access/">Early access</a></div></div>
       <div class="footer-groups">
         <div><h3>Product</h3><a href="../how-it-works/">How it works</a><a href="../architecture/">Architecture</a><a href="../ecosystem/">Ecosystem</a><a href="../#use-cases">Use cases</a><a href="../lore/">MESA Lore</a><a href="../law/">MESA Law</a><a href="../data/">MESA Data</a><a href="../benchmark/">Benchmark</a></div>
@@ -239,7 +253,7 @@
         <div><h3>Project</h3><a href="../about/">About</a><a href="../status/">Status</a><a href="../changelog/">Changelog</a><a href="../account/">My account</a><a class="" href="https://github.com/Yasou13/MESA/issues" target="_blank" rel="noopener noreferrer"><span>Open an issue</span><svg class="mesa-icon icon-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a><a class="" href="https://github.com/Yasou13/MESA/blob/67c9015c5c0feaaa0e88e9dad62f8bb48a09b53a/LICENSE" target="_blank" rel="noopener noreferrer"><span>Apache License 2.0</span><svg class="mesa-icon icon-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a></div>
       </div>
       <nav class="footer-legal" aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../legal/kvkk/">KVKK Notice</a><a href="../legal/cookies/">Cookie Policy</a><a href="../legal/terms/">Terms of Use</a><a href="../legal/commercial-messages/">Commercial Messages</a></nav>
-      <div class="footer-bottom"><span>© 2026 MESA contributors</span><span>Docs match Core v0.9.5</span></div>
+      <div class="footer-bottom"><span>© 2026 MESA contributors</span><span>Docs match Core v0.10.0</span></div>
       <div class="footer-wordmark" aria-hidden="true"></div>
     </footer>
   <script src="../app.js?v=bfc5b0414e06"></script>

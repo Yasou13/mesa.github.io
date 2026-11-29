@@ -244,7 +244,7 @@ async function checkMemoryDisclosure(routePath) {
       summary.click();
       const opened = details.open && details.querySelector('.memory-example__expanded').getBoundingClientRect().height > 0;
       const score = details.querySelector('.fixture-score').textContent.includes('3 ÷ 61');
-      const ranks = [...details.querySelectorAll('.signal-list li')].length === 4;
+      const ranks = details.querySelectorAll('.signal-list li').length === 3;
       const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       summary.click();
       return { opened, closed: !details.open, score, ranks, overflow };
@@ -580,10 +580,10 @@ try {
 } finally {
   connection?.close();
   browser.kill('SIGTERM');
-  if (browser.exitCode === null) {
+  if (browser.exitCode === null && browser.signalCode === null) {
     await Promise.race([once(browser, 'exit'), wait(2000)]);
   }
-  if (browser.exitCode === null) {
+  if (browser.exitCode === null && browser.signalCode === null) {
     browser.kill('SIGKILL');
     await once(browser, 'exit');
   }

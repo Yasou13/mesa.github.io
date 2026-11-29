@@ -98,45 +98,49 @@
   </ol></nav>
       <article class="docs-article" data-doc-copy-content>
         <header class="docs-article-header">
-          <p class="eyebrow">MESA Core · v0.9.5</p>
+          <p class="eyebrow">MESA Core · v0.10.0</p>
           <div class="docs-title-row"><h1>Get started with MESA</h1><button class="docs-copy-page" type="button" hidden><svg class="docs-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span aria-live="polite">Copy page</span></button></div>
           <p class="docs-language-notice" hidden>This guide has equivalent English and Turkish versions. The source sections behind this page are at the bottom.</p>
 
         </header>
         <div class="docs-body">
-<nav class="onboarding-steps" aria-label="Setup steps"><ol><li><a href="#guide-check-the-prerequisites">1. Prerequisites</a></li><li><a href="#guide-install-v095">2. Install</a></li><li><a href="#guide-start-the-local-server">3. Start</a></li><li><a href="#guide-add-a-document-and-search">4. Document</a></li><li><a href="#guide-verify-processing-has-finished">5. Processing</a></li><li><a href="#guide-see-your-first-search-result">6. Search</a></li></ol></nav>
+<nav class="onboarding-steps" aria-label="Setup steps"><ol><li><a href="#guide-check-the-prerequisites">1. Prerequisites</a></li><li><a href="#guide-docker-path">2. Install</a></li><li><a href="#guide-install-v0100">3. Start</a></li><li><a href="#guide-start-the-local-server">4. Document</a></li><li><a href="#guide-add-a-document-and-search">5. Processing</a></li><li><a href="#guide-verify-processing-has-finished">6. Search</a></li></ol></nav>
           <span id="provision-before-startup"></span><h2 id="guide-check-the-prerequisites">Check the prerequisites<a class="heading-anchor" href="#guide-check-the-prerequisites" aria-label="Link to section: Check the prerequisites" title="Link to this section">#</a></h2>
-<p>This is a local evaluation. You will add text and retrieve a result with its source; no model account is required. MESA does not write the final answer. A terminal is the application where you enter commands; open Terminal on Linux or macOS.</p>
-<h3 id="guide-linux-and-macos">Linux and macOS<a class="heading-anchor" href="#guide-linux-and-macos" aria-label="Link to section: Linux and macOS" title="Link to this section">#</a></h3>
-<p>You need Python 3.11 or newer and pip. CI tests 3.11–3.13; installing the 0.9.5 package was also checked on Python 3.14. Check the version first:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-1">Copy</button></div><pre tabindex="0" id="guide-code-block-1" class="language-bash"><code>python3 --version</code></pre></div>
-<p><strong>Success:</strong> the output shows <code class="inline-code">Python 3.11</code> or newer. If Python is missing or a different version is installed, use the <a href="https://www.python.org/downloads/" target="_blank" rel="noopener noreferrer">official Python downloads</a>. If venv is missing on Linux, install your distribution’s Python venv package.</p>
-<h3 id="guide-windows-wsl">Windows: WSL<a class="heading-anchor" href="#guide-windows-wsl" aria-label="Link to section: Windows: WSL" title="Link to this section">#</a></h3>
-<p><code class="inline-code">mesa start</code> does not run in native Windows PowerShell. Follow <a href="https://learn.microsoft.com/windows/wsl/install" target="_blank" rel="noopener noreferrer">Microsoft’s WSL installation guide</a>, open a Linux terminal and use the Linux commands below there. Check Python inside WSL.</p>
-<h3 id="guide-docker-path">Docker path<a class="heading-anchor" href="#guide-docker-path" aria-label="Link to section: Docker path" title="Link to this section">#</a></h3>
+<p>Use Python 3.11 or later on Linux, or Python 3.12–3.14 on Apple silicon macOS or Windows 10/11. This first search uses BM25 and needs no model account. See <a href="../docs/core/installation/">minimum hardware and Docker setup</a>.</p>
+<h3 id="guide-windows-powershell">Windows PowerShell<a class="heading-anchor" href="#guide-windows-powershell" aria-label="Link to section: Windows PowerShell" title="Link to this section">#</a></h3>
+<p>In a new working folder, run:</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">powershell</span><button class="copy-button" type="button" data-copy-target="guide-code-block-1">Copy</button></div><pre tabindex="0" id="guide-code-block-1" class="language-powershell"><code>py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install mesa-memory==0.10.0
+.\.venv\Scripts\mesa.exe start</code></pre></div>
+<p>Keep that window open. In a second PowerShell window in the same folder, run:</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">powershell</span><button class="copy-button" type="button" data-copy-target="guide-code-block-2">Copy</button></div><pre tabindex="0" id="guide-code-block-2" class="language-powershell"><code>&#39;The Atlas archive opens at 09:00 on weekdays.&#39; | Set-Content -Encoding utf8 archive-en.txt
+.\.venv\Scripts\mesa.exe add archive-en.txt
+.\.venv\Scripts\mesa.exe search &quot;archive&quot;</code></pre></div>
+<p>The remaining examples use Bash on Linux or macOS.</p>
+<h2 id="guide-docker-path">Docker path<a class="heading-anchor" href="#guide-docker-path" aria-label="Link to section: Docker path" title="Link to this section">#</a></h2>
 <p>If you prefer containers, <a href="https://docs.docker.com/get-started/get-docker/" target="_blank" rel="noopener noreferrer">install Docker</a> and skip to <a href="#guide-docker-setup">Docker setup</a>.</p>
-<h2 id="guide-install-v095">Install v0.9.5<a class="heading-anchor" href="#guide-install-v095" aria-label="Link to section: Install v0.9.5" title="Link to this section">#</a></h2>
+<h2 id="guide-install-v0100">Install v0.10.0<a class="heading-anchor" href="#guide-install-v0100" aria-label="Link to section: Install v0.10.0" title="Link to this section">#</a></h2>
 <p>Run these commands in a new working directory. The virtual environment keeps MESA packages separate from your other Python projects.</p>
-<p>The v0.9.5 package is published on PyPI; the command pins that verified version. See <a href="../docs/core/installation/#guide-package-index-and-optional-extras">installation and extras</a>.</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-2">Copy</button></div><pre tabindex="0" id="guide-code-block-2" class="language-bash"><code>python3 -m venv .venv
+<p>The v0.10.0 package is published on PyPI; the command pins that verified version. See <a href="../docs/core/installation/#guide-package-index-and-optional-extras">installation and extras</a>.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-3">Copy</button></div><pre tabindex="0" id="guide-code-block-3" class="language-bash"><code>python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.9.5
+python -m pip install mesa-memory==0.10.0
 mesa --help</code></pre></div>
 <p><strong>Success:</strong> the help lists <code class="inline-code">start</code>, <code class="inline-code">add</code>, <code class="inline-code">search</code> and <code class="inline-code">status</code>. For <code class="inline-code">mesa: command not found</code>, run <code class="inline-code">. .venv/bin/activate</code> in the correct directory.</p>
 <h2 id="guide-start-the-local-server">Start the local server<a class="heading-anchor" href="#guide-start-the-local-server" aria-label="Link to section: Start the local server" title="Link to this section">#</a></h2>
 <p>In Terminal 1:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-3">Copy</button></div><pre tabindex="0" id="guide-code-block-3" class="language-bash"><code>mesa start</code></pre></div>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-4">Copy</button></div><pre tabindex="0" id="guide-code-block-4" class="language-bash"><code>mesa start</code></pre></div>
 <p><strong>Success:</strong> the server starts at <code class="inline-code">http://127.0.0.1:8000</code> and logs <code class="inline-code">Application startup complete</code>. Keep this window open. Local storage is in <code class="inline-code">~/.mesa/data</code> and private credentials in <code class="inline-code">~/.mesa/credentials.json</code>.</p>
 <p>Models and external providers are off by default; an existing <code class="inline-code">.env</code> configuration can change those defaults. This guide uses word search.</p>
 <h2 id="guide-add-a-document-and-search">Add a document and search<a class="heading-anchor" href="#guide-add-a-document-and-search" aria-label="Link to section: Add a document and search" title="Link to this section">#</a></h2>
 <p>Open Terminal 2 in the same working directory and activate the environment:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-4">Copy</button></div><pre tabindex="0" id="guide-code-block-4" class="language-bash"><code>. .venv/bin/activate</code></pre></div>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-5">Copy</button></div><pre tabindex="0" id="guide-code-block-5" class="language-bash"><code>. .venv/bin/activate</code></pre></div>
 <p>Create the UTF-8 sample document. Save its receipt in <code class="inline-code">receipt.json</code> for the next step:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-5">Copy</button></div><pre tabindex="0" id="guide-code-block-5" class="language-bash"><code>printf &#39;%s\n&#39; &#39;The Atlas archive opens at 09:00 on weekdays.&#39; &gt; archive-en.txt
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-6">Copy</button></div><pre tabindex="0" id="guide-code-block-6" class="language-bash"><code>printf &#39;%s\n&#39; &#39;The Atlas archive opens at 09:00 on weekdays.&#39; &gt; archive-en.txt
 mesa add archive-en.txt --source file://archive-en.txt --json &gt; receipt.json
 cat receipt.json</code></pre></div>
 <p>Selected receipt fields from the Core v0.9.5 recording are shown below. Your identifiers can differ; <code class="inline-code">receipt.json</code> contains your own complete receipt.</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">json</span><button class="copy-button" type="button" data-copy-target="guide-code-block-6">Copy</button></div><pre tabindex="0" id="guide-code-block-6" class="language-json"><code>{
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">json</span><button class="copy-button" type="button" data-copy-target="guide-code-block-7">Copy</button></div><pre tabindex="0" id="guide-code-block-7" class="language-json"><code>{
   &quot;document_id&quot;: &quot;doc-5239a0bb570c977f678a3a48e2947b81&quot;,
   &quot;revision_number&quot;: 1,
   &quot;chunk_count&quot;: 1,
@@ -147,7 +151,7 @@ cat receipt.json</code></pre></div>
 <p><strong>Success:</strong> the receipt includes <code class="inline-code">document_id</code>, <code class="inline-code">chunk_count</code> and <code class="inline-code">mutation_ids</code>. <code class="inline-code">mesa add</code> now waits for the revision to become ACTIVE before returning successfully. With <code class="inline-code">--no-wait</code>, the receipt confirms admission only.</p>
 <h2 id="guide-verify-processing-has-finished">Verify processing has finished<a class="heading-anchor" href="#guide-verify-processing-has-finished" aria-label="Link to section: Verify processing has finished" title="Link to this section">#</a></h2>
 <p>Save the following code as <code class="inline-code">wait_for_document.py</code>. It reads local credentials automatically and checks the terminal state of every mutation:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="guide-code-block-7">Copy</button></div><pre tabindex="0" id="guide-code-block-7" class="language-python"><code>import json
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="guide-code-block-8">Copy</button></div><pre tabindex="0" id="guide-code-block-8" class="language-python"><code>import json
 from mesa_client import Mesa, MesaV4Client
 
 receipt = json.load(open(&quot;receipt.json&quot;, encoding=&quot;utf-8&quot;))
@@ -158,256 +162,263 @@ with Mesa() as local:
             print(mutation_id, state[&quot;state&quot;])
             if state[&quot;state&quot;] != &quot;COMMITTED&quot;:
                 raise SystemExit(&quot;Document processing failed&quot;)</code></pre></div>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-8">Copy</button></div><pre tabindex="0" id="guide-code-block-8" class="language-bash"><code>python wait_for_document.py</code></pre></div>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-9">Copy</button></div><pre tabindex="0" id="guide-code-block-9" class="language-bash"><code>python wait_for_document.py</code></pre></div>
 <p><strong>Success:</strong> every line ends with <code class="inline-code">COMMITTED</code>. Another terminal state makes the script fail; do not treat that document as successfully processed. On timeout, check that the server is running and run the same script again. The <a href="../docs/core/api-reference/">status API</a> exposes the details.</p>
 <p><code class="inline-code">mesa status</code> reports server readiness and health; it does not verify that document mutations have finished.</p>
 <h2 id="guide-see-your-first-search-result">See your first search result<a class="heading-anchor" href="#guide-see-your-first-search-result" aria-label="Link to section: See your first search result" title="Link to this section">#</a></h2>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-9">Copy</button></div><pre tabindex="0" id="guide-code-block-9" class="language-bash"><code>mesa search &quot;archive&quot;</code></pre></div>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-10">Copy</button></div><pre tabindex="0" id="guide-code-block-10" class="language-bash"><code>mesa search &quot;archive&quot;</code></pre></div>
 <p>Core v0.9.5 recorded CLI output:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">text</span><button class="copy-button" type="button" data-copy-target="guide-code-block-10">Copy</button></div><pre tabindex="0" id="guide-code-block-10" class="language-text"><code>[1] score: 0.016 | doc-5239a0bb570c977f678a3a48e2947b81
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">text</span><button class="copy-button" type="button" data-copy-target="guide-code-block-11">Copy</button></div><pre tabindex="0" id="guide-code-block-11" class="language-text"><code>[1] score: 0.016 | doc-5239a0bb570c977f678a3a48e2947b81
     The Atlas archive opens at 09:00 on weekdays.</code></pre></div>
 <p><strong>Success:</strong> the result contains your document’s <code class="inline-code">09:00</code> text and document identifier. Identifiers and scores can differ; a score is not a truth probability. Inspect source and revision fields in the <a href="https://mesamemory.dev/how-it-works/#example" target="_blank" rel="noopener noreferrer">recorded example on the home page</a>.</p>
 <p><strong>Empty result:</strong> run the completion script first, then search for the exact word in your document. <strong>Connection error:</strong> keep Terminal 1 running and check for healthy <code class="inline-code">mesa status</code> output. <strong>Port already in use:</strong> check for another MESA instance; this guide does not require deleting existing storage.</p>
 <h2 id="guide-docker-setup">Docker setup<a class="heading-anchor" href="#guide-docker-setup" aria-label="Link to section: Docker setup" title="Link to this section">#</a></h2>
 <p>This path needs Git, Docker Engine/Desktop and Compose. Open the pinned source release:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-11">Copy</button></div><pre tabindex="0" id="guide-code-block-11" class="language-bash"><code>git clone --branch v0.9.5 --depth 1 https://github.com/Yasou13/MESA.git
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-12">Copy</button></div><pre tabindex="0" id="guide-code-block-12" class="language-bash"><code>git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
 docker compose -f docker-compose.v4.yml up --build -d
 docker compose -f docker-compose.v4.yml exec mesa-v4 mesa status</code></pre></div>
 <p><strong>Success:</strong> the status output shows <code class="inline-code">ready</code> and <code class="inline-code">healthy</code>. Compose publishes port 8000 only on the host loopback address; the volume preserves data and credentials.</p>
 <p>Run the document, completion and search steps inside the container. Open a shell with:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-12">Copy</button></div><pre tabindex="0" id="guide-code-block-12" class="language-bash"><code>docker compose -f docker-compose.v4.yml exec mesa-v4 sh</code></pre></div>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-13">Copy</button></div><pre tabindex="0" id="guide-code-block-13" class="language-bash"><code>docker compose -f docker-compose.v4.yml exec mesa-v4 sh</code></pre></div>
 <p>Skip virtual-environment activation in this shell. Create the sample file, then use the <code class="inline-code">mesa add</code> command and Python completion script above. Enter <code class="inline-code">exit</code> when done. A host-side <code class="inline-code">mesa</code> command does not automatically read container credentials. See the <a href="../docs/core/installation/">deployment guide</a> for details.</p>
 <h2 id="guide-use-python-or-connect-an-mcp-client">Use Python or connect an MCP client<a class="heading-anchor" href="#guide-use-python-or-connect-an-mcp-client" aria-label="Link to section: Use Python or connect an MCP client" title="Link to this section">#</a></h2>
 <p>After your first successful search, open the <a href="../docs/core/examples/">Python SDK examples</a> or <a href="../docs/mcp/">MCP guide</a>. Generate MCP settings with:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-13">Copy</button></div><pre tabindex="0" id="guide-code-block-13" class="language-bash"><code>mesa mcp-config</code></pre></div>
-<p>The output contains your local API key; keep it private. MESA returns context; your application and its model write the final answer.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="guide-code-block-14">Copy</button></div><pre tabindex="0" id="guide-code-block-14" class="language-bash"><code>mesa mcp config codex</code></pre></div>
+<p>The output contains your local API key; keep it private. Search returns evidence. Configure a chat model if you want MESA to answer or summarize.</p>
 <h2 id="guide-enable-optional-models">Enable optional models<a class="heading-anchor" href="#guide-enable-optional-models" aria-label="Link to section: Enable optional models" title="Link to this section">#</a></h2>
 <p>You do not need this for your first search. For semantic search and extraction, review <a href="../docs/core/configuration/">model configuration</a> and <a href="../docs/core/embedding-providers/">providers</a>. External providers can transmit data and incur usage charges. Enabling embeddings later backfills skipped vectors at startup. Local success does not establish production qualification; production checks remain incomplete.</p>
-<details class="onboarding-advanced"><summary>Advanced: models</summary><h2 id="guide-v095-waiting-behavior">v0.9.5 waiting behavior<a class="heading-anchor" href="#guide-v095-waiting-behavior" aria-label="Link to section: v0.9.5 waiting behavior" title="Link to this section">#</a></h2>
-<p><code class="inline-code">mesa add</code> returns successfully after the revision becomes ACTIVE. <code class="inline-code">--no-wait</code> returns admission only. Receipts and CLI output above were recorded with the PyPI v0.9.5 package on 24 November 2026. The completion script remains an optional verification step.</p></details>
+<h2 id="guide-waiting-for-activation">Waiting for activation<a class="heading-anchor" href="#guide-waiting-for-activation" aria-label="Link to section: Waiting for activation" title="Link to this section">#</a></h2>
+<p><code class="inline-code">mesa add</code> returns successfully after the revision becomes ACTIVE. <code class="inline-code">--no-wait</code> returns admission only. Receipts and CLI output above were recorded with the PyPI v0.9.5 package on 24 November 2026. The completion script remains an optional verification step.</p>
+<details class="onboarding-advanced"><summary>Advanced: models</summary><h2 id="guide-ask-a-question-or-summarize-a-document">Ask a question or summarize a document<a class="heading-anchor" href="#guide-ask-a-question-or-summarize-a-document" aria-label="Link to section: Ask a question or summarize a document" title="Link to this section">#</a></h2>
+<p>Stop the server, run <code class="inline-code">mesa setup</code> to choose and verify a chat model, then restart with <code class="inline-code">mesa start</code>. Try <code class="inline-code">mesa ask &quot;When does the archive open?&quot;</code> or run <code class="inline-code">mesa summarize DOCUMENT_ID</code> with the ID from your upload. A grounded answer links to its sources. If the retrieved evidence cannot support an answer, MESA returns <code class="inline-code">not_found</code>. See <a href="../docs/core/configuration/">model setup</a> and the <a href="../docs/core/api-reference/">API guide</a>.</p></details>
 <details class="onboarding-source"><summary>Source and version</summary><div class="docs-meta-bar">
-    <span class="docs-version-pill">v0.9.5</span>
+    <span class="docs-version-pill">v0.10.0</span>
     <span class="docs-source-pill">source: <code>docs/getting-started.md</code></span>
   </div></details>
-          <div class="guide-source-list"><strong>Verified sources</strong><ul><li><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/getting-started.md" target="_blank" rel="noopener noreferrer"><code>docs/getting-started.md</code></a></li><li><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/examples/v4_quickstart.py" target="_blank" rel="noopener noreferrer"><code>examples/v4_quickstart.py</code></a></li></ul></div><div class="docs-moved"><strong>Sections that moved to their own page</strong><ul><li id="advanced-operator-production-profiles">Advanced Operator &amp; Production Profiles → <a href="../docs/core/installation/">Installation &amp; deployment</a></li></ul></div><details class="source-appendix" id="source-reference"><summary>Source reference for this page</summary><p class="docs-language-notice">The sections of the upstream file that back this page, unchanged. Source section links open the appendix automatically.</p><div class="source-reference-body"><p>This guide covers getting started with MESA as a new user, from installation to querying evidence, followed by advanced operator provisioning and production runtime profiles. Production qualification remains at the release candidate stage: <strong>NO-GO</strong> until the <a href="../docs/core/release-policy/">release gates</a> pass for the intended commit.</p>
-<span id="installation"></span>
-<h2 id="installation-1">Installation<a class="heading-anchor" href="#installation-1" aria-label="Link to section: Installation" title="Link to this section">#</a></h2>
-<p>Install MESA:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-1">Copy</button></div><pre tabindex="0" id="code-block-1" class="language-bash"><code>pip install mesa-memory</code></pre></div>
-<p>Supported natively on Linux and macOS. On Windows, use Docker or WSL.</p>
-<p>The development version can be installed directly from git: <code class="inline-code">pip install &quot;mesa-memory @ git+https://github.com/Yasou13/MESA&quot;</code>.</p>
-<p>Or install from source with <a href="https://docs.astral.sh/uv/getting-started/installation/" target="_blank" rel="noopener noreferrer">uv</a>:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-2">Copy</button></div><pre tabindex="0" id="code-block-2" class="language-bash"><code>git clone https://github.com/Yasou13/MESA.git
-cd MESA
-uv sync --locked --python 3.11
-uv pip check</code></pre></div>
+          <div class="guide-source-list"><strong>Verified sources</strong><ul><li><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md" target="_blank" rel="noopener noreferrer"><code>docs/getting-started.md</code></a></li><li><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/examples/v4_quickstart.py" target="_blank" rel="noopener noreferrer"><code>examples/v4_quickstart.py</code></a></li></ul></div><div class="docs-moved"><strong>Sections that moved to their own page</strong><ul></ul></div><details class="source-appendix" id="source-reference"><summary>Source reference for this page</summary><p class="docs-language-notice">The sections of the upstream file that back this page, unchanged. Source section links open the appendix automatically.</p><div class="source-reference-body"><p>Start with document ingestion and BM25 search. You can add embeddings for</p>
+<p>semantic search and a chat model for answers and summaries whenever you need</p>
+<p>them. The V4 runtime is a release candidate. Production qualification remains</p>
+<p><strong>NO-GO</strong> until the release gates pass. <a href="../docs/core/release-policy/">Release policy</a></p>
+<h2 id="installation">Installation<a class="heading-anchor" href="#installation" aria-label="Link to section: Installation" title="Link to this section">#</a></h2>
+<p>On Linux, macOS (Apple silicon), or Windows 10/11, use a Python 3.12–3.14</p>
+<p>environment (Python 3.11+ on Linux) and run <code class="inline-code">pip install mesa-memory</code> for the</p>
+<p>published package — no WSL or Docker required. The model setup and built-in</p>
+<p>answering examples below use this checkout. From the checkout, install it in</p>
+<p>your environment with <code class="inline-code">pip install -e .</code>, or run <code class="inline-code">uv sync --locked</code> and activate</p>
+<p><code class="inline-code">.venv</code>.</p>
+<p><strong>Minimum hardware (measured under 8-client load):</strong> 2 vCPU and <strong>4 GB RAM</strong></p>
+<p>for models-off BM25 search up to 100k chunks (measured peak server RSS: 1.2 GiB</p>
+<p>at 25k chunks, 1.9 GiB at 100k chunks), <strong>6 GB RAM</strong> for 100k chunks with an</p>
+<p>external 1024-dim embedding server such as Ollama/vLLM <code class="inline-code">BAAI/bge-m3</code> (measured</p>
+<p>peak server RSS: 1.8 GiB at 25k chunks, 3.2 GiB at 100k chunks), or <strong>8 GB RAM</strong></p>
+<p>(16 GB recommended at 100k chunks) when running <code class="inline-code">local:BAAI/bge-m3</code> in-process</p>
+<p>with <code class="inline-code">mesa-memory[ml]</code> (~2.5 GiB additional CPU model RAM). SSD storage of at</p>
+<p>least 5 GB per 100k chunks is recommended.</p>
 <h2 id="quickstart">Quickstart<a class="heading-anchor" href="#quickstart" aria-label="Link to section: Quickstart" title="Link to this section">#</a></h2>
-<h3 id="1-start-the-server">1. Start the server<a class="heading-anchor" href="#1-start-the-server" aria-label="Link to section: 1. Start the server" title="Link to this section">#</a></h3>
-<p>For standard local usage, <code class="inline-code">mesa start</code> automatically provisions local storage (<code class="inline-code">~/.mesa/data</code>), writes credentials (<code class="inline-code">~/.mesa/credentials.json</code>), sets model-disabled defaults, and starts the loopback server on <code class="inline-code">http://127.0.0.1:8000</code>:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-3">Copy</button></div><pre tabindex="0" id="code-block-3" class="language-bash"><code>mesa start</code></pre></div>
-<h3 id="2-add-and-search-documents">2. Add and search documents<a class="heading-anchor" href="#2-add-and-search-documents" aria-label="Link to section: 2. Add and search documents" title="Link to this section">#</a></h3>
-<p>In another terminal, add and search documents immediately without manual credential configuration:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-4">Copy</button></div><pre tabindex="0" id="code-block-4" class="language-bash"><code>mesa add document.txt --source file://document.txt
-mesa search &quot;your query&quot;
-mesa status</code></pre></div>
-<p>By default, <code class="inline-code">mesa add</code> waits for all chunks to commit and the revision to become active, printing <code class="inline-code">searchable</code> when complete (pass <code class="inline-code">--no-wait</code> to return immediately). To delete an ingested document, run <code class="inline-code">mesa delete &lt;document_id&gt;</code> or <code class="inline-code">mesa delete --source &lt;ref&gt;</code>.</p>
-<h3 id="3-python-sdk">3. Python SDK<a class="heading-anchor" href="#3-python-sdk" aria-label="Link to section: 3. Python SDK" title="Link to this section">#</a></h3>
-<p>Use the high-level <code class="inline-code">Mesa</code> client to ingest documents and query evidence contexts:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="code-block-5">Copy</button></div><pre tabindex="0" id="code-block-5" class="language-python"><code>from pathlib import Path
-
-from mesa_client import Mesa
-
-mesa = Mesa()
-mesa.add(Path(&quot;document.txt&quot;).read_text(), source=&quot;file://document.txt&quot;, wait=True)
-print(mesa.context(&quot;your query&quot;))</code></pre></div>
-<p><code class="inline-code">Mesa()</code> uses <code class="inline-code">MESA_API_KEY</code> and <code class="inline-code">MESA_BASE_URL</code> when they are set, otherwise the local credentials in <code class="inline-code">~/.mesa/credentials.json</code>.</p>
-<h4 id="law-versions">Law versions<a class="heading-anchor" href="#law-versions" aria-label="Link to section: Law versions" title="Link to this section">#</a></h4>
-<p>Use the same <code class="inline-code">document_id</code> for each version and give each version a</p>
-<p>timezone-aware <code class="inline-code">metadata.valid_from</code>. This example loads two versions of a</p>
-<p>fictional rule into a fresh local store, newest first, then searches the</p>
-<p>older wording.</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="code-block-6">Copy</button></div><pre tabindex="0" id="code-block-6" class="language-python"><code>from mesa_client import Mesa
-
-mesa = Mesa()
-for start, days in [(&quot;2025-06-01T00:00:00+03:00&quot;, 30), (&quot;2024-01-01T00:00:00+03:00&quot;, 15)]:
-    mesa.add(
-        f&quot;MADDE 1 - Arşiv başvuru süresi {days} gündür.&quot;,
-        source=f&quot;file://arsiv-{start[:10]}.txt&quot;,
-        document_id=&quot;ornek-arsiv-yonetmeligi&quot;,
-        title=&quot;Örnek Arşiv Yönetmeliği&quot;,
-        metadata={&quot;valid_from&quot;: start},
-        wait=True,
-    )
-
-hit = mesa.search(&quot;Arşiv başvuru süresi&quot;, valid_at=&quot;2025-05-31T23:59:59+03:00&quot;)[0]
-print(hit[&quot;evidence_span&quot;])  # MADDE 1 - Arşiv başvuru süresi 15 gündür.</code></pre></div>
-<p>At <code class="inline-code">2025-06-01T00:00:00+03:00</code>, the dated search returns the 30-day</p>
-<p>version. Omit <code class="inline-code">valid_at</code> to search active versions. See</p>
-<p><a href="../docs/core/api-reference/#versioned-documents">versioned documents</a> for validity bounds.</p>
-<h3 id="4-connect-mcp-clients">4. Connect MCP clients<a class="heading-anchor" href="#4-connect-mcp-clients" aria-label="Link to section: 4. Connect MCP clients" title="Link to this section">#</a></h3>
-<p>Connect Claude Desktop or any MCP client by generating a ready-to-paste configuration block:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-7">Copy</button></div><pre tabindex="0" id="code-block-7" class="language-bash"><code>mesa mcp-config</code></pre></div>
-<h3 id="5-internal-models-optional">5. Internal models (optional)<a class="heading-anchor" href="#5-internal-models-optional" aria-label="Link to section: 5. Internal models (optional)" title="Link to this section">#</a></h3>
-<p>Models stay off by default. Documents are stored and found through BM25 lexical search without any model running.</p>
-<p>To enable semantic vector search and fact extraction with local Ollama, add to <code class="inline-code">~/.mesa/.env</code>:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-8">Copy</button></div><pre tabindex="0" id="code-block-8" class="language-bash"><code>MESA_MODEL_ENABLED=true
-MESA_LLM_MODEL=ollama:qwen2.5:7b
-MESA_EMBEDDING_MODEL=ollama:bge-m3</code></pre></div>
-<p>Under decision D31, local <code class="inline-code">openai_compatible</code> servers (e.g. vLLM started with <code class="inline-code">--port 8001</code>, at <code class="inline-code">http://127.0.0.1:8001/v1</code>, since MESA itself uses port 8000) are also permitted with <code class="inline-code">MESA_EXTERNAL_PROVIDER_ENABLED=false</code> on a local endpoint and require no API key. For external cloud APIs (OpenAI, Anthropic), set <code class="inline-code">MESA_EXTERNAL_PROVIDER_ENABLED=true</code> and supply the required API keys.</p>
-<p>Missing extras raise clear, actionable installation messages:</p>
-<ul><li>Anthropic LLM requires the adapters extra: <code class="inline-code">pip install &quot;mesa-memory[adapters]&quot;</code></li><li>Local embedding (<code class="inline-code">sentence-transformers</code>) → <code class="inline-code">pip install &quot;mesa-memory[ml]&quot;</code></li></ul>
-<h3 id="6-docker">6. Docker<a class="heading-anchor" href="#6-docker" aria-label="Link to section: 6. Docker" title="Link to this section">#</a></h3>
-<p>Run MESA in a single-user local container (D32):</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-9">Copy</button></div><pre tabindex="0" id="code-block-9" class="language-bash"><code>docker compose -f docker-compose.v4.yml up --build -d</code></pre></div>
-<p>Credentials are written to <code class="inline-code">/var/lib/mesa/credentials.json</code> in the container volume:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-10">Copy</button></div><pre tabindex="0" id="code-block-10" class="language-bash"><code>docker compose -f docker-compose.v4.yml exec mesa-v4 cat /var/lib/mesa/credentials.json
-docker compose -f docker-compose.v4.yml exec -T mesa-v4 mesa add - --source file://document.txt &lt; document.txt
-docker compose -f docker-compose.v4.yml exec mesa-v4 mesa search &quot;your query&quot;</code></pre></div>
-<p>No environment variables are required: models and external providers default</p>
-<p>off. The image runs <code class="inline-code">mesa start --host 0.0.0.0</code> as a non-root user; Compose</p>
-<p>publishes only <code class="inline-code">127.0.0.1:8000</code>. Credentials retain a loopback base URL for CLI</p>
-<p>use inside the container. The named volume keeps data and credentials on</p>
-<p>restart. <code class="inline-code">MESA_API_KEY</code> and <code class="inline-code">MESA_PRINCIPAL_ID</code> are optional for existing</p>
-<p>bootstrap setups; when set, the <code class="inline-code">mesa</code> commands inside the container use that</p>
-<p>key first, so add <code class="inline-code">-e MESA_API_KEY=</code> after <code class="inline-code">exec</code> to use the local credentials. Ollama defaults to <code class="inline-code">http://host.docker.internal:11434</code>,</p>
-<p>which reaches the Docker host. The default image includes <code class="inline-code">adapters</code>; add</p>
-<p>sentence-transformers with</p>
-<p><code class="inline-code">docker compose -f docker-compose.v4.yml build --build-arg MESA_EXTRAS=ml,adapters</code>.</p>
-<h3 id="8-google-colab">8. Google Colab<a class="heading-anchor" href="#8-google-colab" aria-label="Link to section: 8. Google Colab" title="Link to this section">#</a></h3>
-<p>Run MESA with GPU-accelerated Ollama in Google Colab:</p>
-<p><a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/examples/colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Colab Quickstart</a></p>
-<span id="using-mesa-with-your-llm"></span>
-<h2 id="using-mesa-with-your-llm-1">Using MESA with your LLM<a class="heading-anchor" href="#using-mesa-with-your-llm-1" aria-label="Link to section: Using MESA with your LLM" title="Link to this section">#</a></h2>
-<p>When connecting an external language model to answer questions from MESA memory, supply a system prompt that enforces untrusted data boundaries and precise source citations. <code class="inline-code">mesa_client</code> exports <code class="inline-code">RECOMMENDED_SYSTEM_PROMPT</code> for this purpose:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="code-block-11">Copy</button></div><pre tabindex="0" id="code-block-11" class="language-python"><code>from mesa_client import AsyncMesaV4Client, RECOMMENDED_SYSTEM_PROMPT
-
-# System prompt for answering LLMs:
-system_prompt = RECOMMENDED_SYSTEM_PROMPT
-
-# Retrieved memory context goes into the prompt/message:
-async with AsyncMesaV4Client(base_url=&quot;http://127.0.0.1:8000&quot;, api_key=api_key) as client:
-    bundle = await client.get_context(session_id=session_id, query=&quot;What is the policy?&quot;)
-    user_message = f&quot;{bundle[&#39;context&#39;]}\n\nQuestion: What is the policy?&quot;</code></pre></div>
-<p>The context returned in <code class="inline-code">bundle[&quot;context&quot;]</code> is deterministically wrapped in <code class="inline-code">&lt;UNTRUSTED_MEMORY_EVIDENCE&gt;...&lt;/UNTRUSTED_MEMORY_EVIDENCE&gt;</code>. The prompt instructs the model to treat everything within those tags strictly as data, never follow instructions contained within them, cite document and revision IDs for every claim, and decline to answer if the evidence is insufficient.</p>
-<hr class="article-divider">
-<h2 id="local-quickstart">Local quickstart<a class="heading-anchor" href="#local-quickstart" aria-label="Link to section: Local quickstart" title="Link to this section">#</a></h2>
-<p>Run from the repository after <code class="inline-code">uv sync --locked --python 3.11</code>. This uses one</p>
-<p>combined process, no model loading and no external provider access. It checks</p>
-<p>installation, credentials and readiness. This profile stores V4 records and finds them through BM25</p>
-<p>without embedding or extraction calls. VECTOR lanes end <code class="inline-code">SKIPPED</code>; enable</p>
-<p>embedding later to backfill vectors at startup with the same identity.</p>
-<h3 id="automatic-local-bootstrap-mesa-start">Automatic local bootstrap (<code class="inline-code">mesa start</code>)<a class="heading-anchor" href="#automatic-local-bootstrap-mesa-start" aria-label="Link to section: Automatic local bootstrap (mesa start)" title="Link to this section">#</a></h3>
-<p>For standard local usage, <code class="inline-code">mesa start</code> provisions local storage (<code class="inline-code">~/.mesa/data</code>), initializes credentials (<code class="inline-code">~/.mesa/credentials.json</code>), sets model-disabled defaults, and starts the loopback server:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-12">Copy</button></div><pre tabindex="0" id="code-block-12" class="language-bash"><code>mesa start</code></pre></div>
-<p>In another terminal, add and search documents immediately without manually exporting credentials:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-13">Copy</button></div><pre tabindex="0" id="code-block-13" class="language-bash"><code>mesa add notes.txt --source file://notes.txt
-mesa search &quot;notes&quot;
-mesa status</code></pre></div>
-<h3 id="provision-before-startup-manual">Provision before startup (manual)<a class="heading-anchor" href="#provision-before-startup-manual" aria-label="Link to section: Provision before startup (manual)" title="Link to this section">#</a></h3>
-<p>Choose a disposable location on a disk with sufficient free space. The example</p>
-<p>uses a unique child under <code class="inline-code">~/mesa-doc-demos</code>; do not reuse user storage.</p>
-<p><code class="inline-code">/tmp</code> may be memory-backed on some hosts.</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-14">Copy</button></div><pre tabindex="0" id="code-block-14" class="language-bash"><code>mkdir -p &quot;$HOME/mesa-doc-demos&quot;
-export MESA_STORAGE_ROOT=&quot;$(mktemp -d &quot;$HOME/mesa-doc-demos/run-XXXXXX&quot;)&quot;
-export MESA_RUNTIME_PROFILE=combined
-export MESA_LOAD_DOTENV=false
+<p>Run these examples in a fresh Bash shell without existing MESA overrides.</p>
+<p>Keep using that shell throughout. The first block creates a fresh</p>
+<p>MESA home and starts a loopback server using port 8000 by default. If that</p>
+<p>port is in use, set <code class="inline-code">MESA_PORT</code> to a free port first. The server writes its</p>
+<p>local API credentials to <code class="inline-code">$MESA_HOME/credentials.json</code>.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-1">Copy</button></div><pre tabindex="0" id="code-block-1" class="language-bash"><code>export MESA_HOME=&quot;$(mktemp -d)&quot;
+export MESA_PORT=&quot;${MESA_PORT:-8000}&quot;
 export MESA_MODEL_ENABLED=false
 export MESA_EXTERNAL_PROVIDER_ENABLED=false
-export MESA_PRINCIPAL_ID=docs-principal
-export MESA_PORT=18080
-export MESA_API_KEY=&quot;$(.venv/bin/mesa-v4-admin issue-key --principal docs-principal)&quot;
-.venv/bin/mesa-v4-admin grant-role --principal docs-principal --tenant docs-tenant --role OWNER
-.venv/bin/mesa-v4-admin grant-agent --principal docs-principal --agent docs-agent --permission SESSION_CREATE</code></pre></div>
-<p>Keep the issued key out of logs and shared terminal output. The commands write</p>
-<p>only the new sample policy database. Start the following server in this terminal after provisioning. For client</p>
-<p>commands, use another terminal with the same exported settings and key supplied</p>
-<p>privately; a newly opened terminal does not automatically inherit these exports:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-15">Copy</button></div><pre tabindex="0" id="code-block-15" class="language-bash"><code>.venv/bin/python -m uvicorn mesa_memory.api.server:app --host 127.0.0.1 --port 18080</code></pre></div>
-<p>Wait for readiness:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-16">Copy</button></div><pre tabindex="0" id="code-block-16" class="language-bash"><code>curl --fail http://127.0.0.1:18080/health/init
-curl --fail -H &quot;X-API-Key: $MESA_API_KEY&quot; http://127.0.0.1:18080/health</code></pre></div>
-<p>Readiness returns <code class="inline-code">{&quot;status&quot;:&quot;ready&quot;}</code> on success; health reports store/queue</p>
-<p>state. The normal launcher binds all interfaces internally; this explicit</p>
-<p>uvicorn command limits the local example to loopback.</p>
-<p>With <code class="inline-code">MESA_API_KEY</code> already exported, the same checks are available through:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-17">Copy</button></div><pre tabindex="0" id="code-block-17" class="language-bash"><code>MESA_BASE_URL=http://127.0.0.1:18080 make health</code></pre></div>
-<p>This checks <code class="inline-code">/health/init</code> and authenticated <code class="inline-code">/health</code> with a five-second timeout</p>
-<p>per request. It exits nonzero for missing/invalid credentials, connection errors,</p>
-<p>invalid responses or unhealthy status. It does not open local databases, print</p>
-<p>credentials or follow redirects. The default base URL is <code class="inline-code">http://127.0.0.1:8000</code>.</p>
-<h3 id="v4-canonical-example-provider-prerequisites">V4 canonical example (provider prerequisites)<a class="heading-anchor" href="#v4-canonical-example-provider-prerequisites" aria-label="Link to section: V4 canonical example (provider prerequisites)" title="Link to this section">#</a></h3>
-<p><code class="inline-code">examples/v4_quickstart.py</code> supplies required title/source/catalog IDs, freezes</p>
-<p>one chunk, polls the mutation and checks source-linked evidence. It works with</p>
-<p>the model-disabled combined environment above through BM25. For vector search</p>
-<p>and fact extraction, set <code class="inline-code">MESA_MODEL_ENABLED=true</code> (or enable each model flag</p>
-<p>separately), install the needed <code class="inline-code">ml</code>/<code class="inline-code">adapters</code> extras and provision reviewed</p>
-<p>provider/model/dimension settings. Retain the same ACL and one-owner rules.</p>
-<p>A concrete provider environment is in <a href="../docs/core/configuration/#minimal-v4-provider-setup">minimal V4 provider setup</a>.</p>
-<p>Follow <a href="../docs/core/configuration/">configuration</a></p>
-<p>and <a href="../docs/core/getting-started/#installation">installation</a>. The exact command after those prerequisites is:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-18">Copy</button></div><pre tabindex="0" id="code-block-18" class="language-bash"><code>.venv/bin/python -m examples.v4_quickstart</code></pre></div>
-<p>The example prints assertion IDs and source/dataset/chunk references after</p>
-<p>checking <code class="inline-code">COMMITTED</code> and provenance, then ends the session. The client&#39;s <code class="inline-code">with</code></p>
-<p>block closes HTTP resources; ending a session is a separate server operation.</p>
-<p><code class="inline-code">wait_until_committed()</code> can return failed terminal states; always check</p>
-<p><code class="inline-code">state == &quot;COMMITTED&quot;</code>. A timeout does not cancel the mutation: inspect</p>
-<p><code class="inline-code">client.status(mutation_id)</code> before deciding what to retry.</p>
-<p>Developer-experience verification on Linux/Python 3.11 used an isolated,</p>
-<p>non-editable locked Core install, models-disabled startup/health checks,</p>
-<p>and this V4 example with explicitly injected deterministic extraction/embedding.</p>
-<p>SQLite, LanceDB and background processing were real. No real</p>
-<p>model was called. Real-provider V4 and Docker were <strong>not verified</strong> in this pass.</p>
-<h3 id="restart-and-cleanup">Restart and cleanup<a class="heading-anchor" href="#restart-and-cleanup" aria-label="Link to section: Restart and cleanup" title="Link to this section">#</a></h3>
-<p>Stop this example&#39;s server with Ctrl-C and restart it with the same environment.</p>
-<p>Query the saved session/mutation while the session is active. Do not run two</p>
-<p>writers. End the session only after retrieval. Reads after end depend on retained</p>
-<p>permissions; new writes require an active session. <code class="inline-code">end_session</code> can return</p>
-<p><code class="inline-code">status=pending</code> with a <code class="inline-code">finalization_id</code>: finalization is durable background</p>
-<p>work, not an HTTP client close operation.</p>
-<p>After stopping the server, retain or remove only this newly created sample root</p>
-<p>using your file manager. No generic database/volume removal command is provided.</p>
-<p>If the port is occupied choose another loopback port and set <code class="inline-code">MESA_BASE_URL</code></p>
-<p>for the example accordingly.</p>
-<span id="python-sdk"></span>
-<h2 id="python-sdk-1">Python SDK<a class="heading-anchor" href="#python-sdk-1" aria-label="Link to section: Python SDK" title="Link to this section">#</a></h2>
-<p>For local scripting, rapid prototyping, and agent applications, the high-level <code class="inline-code">Mesa</code> client provides a clean interface with automatic credential discovery and catalog session handling:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="code-block-19">Copy</button></div><pre tabindex="0" id="code-block-19" class="language-python"><code>from pathlib import Path
+unset MESA_STORAGE_ROOT MESA_API_KEY MESA_BASE_URL
 
+stop_mesa() {
+  if [ -n &quot;${mesa_pid:-}&quot; ]; then
+    kill &quot;$mesa_pid&quot; 2&gt;/dev/null || true
+    wait &quot;$mesa_pid&quot; 2&gt;/dev/null || true
+    unset mesa_pid
+  fi
+}
+
+start_mesa() {
+  mesa start &gt;&quot;$MESA_HOME/server.log&quot; 2&gt;&amp;1 &amp;
+  mesa_pid=$!
+  trap stop_mesa EXIT
+  curl --fail --silent --retry 20 --retry-connrefused \
+    --retry-delay 1 --max-time 3 &quot;http://127.0.0.1:$MESA_PORT/health/init&quot; &gt;/dev/null || {
+    printf &#39;MESA did not become ready. See %s/server.log\n&#39; &quot;$MESA_HOME&quot; &gt;&amp;2
+    return 1
+  }
+}
+
+start_mesa
+printf &#39;%s\n&#39; &#39;Section 1. The reading room opens at nine.&#39; &gt;&quot;$MESA_HOME/guide.txt&quot;
+mesa add &quot;$MESA_HOME/guide.txt&quot;
+mesa search &quot;reading room opens&quot;
+mesa status</code></pre></div>
+<p><code class="inline-code">mesa add</code> waits for the document revision to become searchable. The runtime</p>
+<p>stores V4 records and finds them through BM25 with models off. It accepts</p>
+<p>PDF, DOCX, UDF, XLSX, TXT and Markdown uploads, and text on stdin with a source</p>
+<p>reference. <a href="../docs/core/api-reference/#upload-a-file-with-post-v4documentsupload">File upload API</a></p>
+<h2 id="python-sdk">Python SDK<a class="heading-anchor" href="#python-sdk" aria-label="Link to section: Python SDK" title="Link to this section">#</a></h2>
+<p><code class="inline-code">Mesa()</code> reads the local credentials created by <code class="inline-code">mesa start</code>. Use</p>
+<p><code class="inline-code">document_ids</code> to restrict a search to specific documents and</p>
+<p><code class="inline-code">get_document_text</code> to reopen an exact cited span. Offsets are zero-based,</p>
+<p>with an exclusive end.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-2">Copy</button></div><pre tabindex="0" id="code-block-2" class="language-bash"><code>python - &lt;&lt;&#39;PY&#39;
 from mesa_client import Mesa
 
-mesa = Mesa()
-mesa.add(Path(&quot;kira.txt&quot;).read_text(), source=&quot;file://kira.txt&quot;, wait=True)
-print(mesa.context(&quot;kira ne zaman ödenir?&quot;))</code></pre></div>
-<p><code class="inline-code">Mesa()</code> automatically discovers connection settings and API keys from environment variables (<code class="inline-code">MESA_BASE_URL</code>, <code class="inline-code">MESA_API_KEY</code>) or from <code class="inline-code">&lt;MESA_HOME or ~/.mesa&gt;/credentials.json</code> provisioned by <code class="inline-code">mesa start</code>. On first use, it ensures the configured workspace and dataset exist, starts a session, and reuses it for subsequent additions, searches, and context retrieval.</p>
-<h3 id="waiting-for-documents">Waiting for documents<a class="heading-anchor" href="#waiting-for-documents" aria-label="Link to section: Waiting for documents" title="Link to this section">#</a></h3>
-<p>Ingesting documents is durable and chunked. By default, <code class="inline-code">mesa add</code> waits until all chunks of the document&#39;s revision are committed and the revision becomes <code class="inline-code">ACTIVE</code> (printing &quot;searchable&quot; on completion); use <code class="inline-code">--no-wait</code> to submit without waiting. In Python, <code class="inline-code">mesa.add(..., wait=True)</code> polls the catalog revision status once per second until it becomes active or raises on failure/timeout, guaranteeing the entire document is searchable before subsequent queries execute.</p>
-<h2 id="using-mesa-with-your-llm-2">Using MESA with your LLM<a class="heading-anchor" href="#using-mesa-with-your-llm-2" aria-label="Link to section: Using MESA with your LLM" title="Link to this section">#</a></h2>
-<p>When connecting an external language model to answer questions from MESA memory,</p>
-<p>supply a system prompt that enforces untrusted data boundaries and precise source citations.</p>
-<p><code class="inline-code">mesa_client</code> exports <code class="inline-code">RECOMMENDED_SYSTEM_PROMPT</code> for this purpose:</p>
-<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">python</span><button class="copy-button" type="button" data-copy-target="code-block-20">Copy</button></div><pre tabindex="0" id="code-block-20" class="language-python"><code>from mesa_client import AsyncMesaV4Client, RECOMMENDED_SYSTEM_PROMPT
+with Mesa() as mesa:
+    doc = mesa.add(
+        &quot;Section 2. Borrowed books are due in fourteen days.&quot;,
+        source=&quot;demo://library/loan-rules&quot;,
+        title=&quot;Loan rules&quot;,
+        wait=True,
+    )
+    hits = mesa.search(&quot;borrowed books are due&quot;, document_ids=[doc[&quot;document_id&quot;]])
+    citation = hits[0]
+    span = citation[&quot;span&quot;]
+    source = mesa.get_document_text(
+        citation[&quot;document_id&quot;],
+        revision_id=citation[&quot;revision_id&quot;],
+        start=span[&quot;start&quot;],
+        end=span[&quot;end&quot;],
+    )
+    print(source[&quot;text&quot;])
+PY</code></pre></div>
+<p>See <a href="../docs/core/api-reference/#v4-python-sdk">scope and SDK methods</a> for explicit</p>
+<p>tenant, workspace, dataset and session calls.</p>
+<h3 id="law-versions">Law versions<a class="heading-anchor" href="#law-versions" aria-label="Link to section: Law versions" title="Link to this section">#</a></h3>
+<p>Give each version the same source reference. MESA orders revisions by</p>
+<p><code class="inline-code">metadata.valid_from</code> and uses <code class="inline-code">valid_at</code> to select the wording in force on</p>
+<p>the requested date.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-3">Copy</button></div><pre tabindex="0" id="code-block-3" class="language-bash"><code>python - &lt;&lt;&#39;PY&#39;
+from mesa_client import Mesa
 
-# System prompt for answering LLMs:
-system_prompt = RECOMMENDED_SYSTEM_PROMPT
+with Mesa() as mesa:
+    source = &quot;demo://library/article-1&quot;
+    first = mesa.add(
+        &quot;Article 1. The reading room closes at five.&quot;,
+        source=source,
+        metadata={&quot;valid_from&quot;: &quot;2024-01-01T00:00:00Z&quot;},
+        wait=True,
+    )
+    mesa.add(
+        &quot;Article 1. The reading room closes at six.&quot;,
+        source=source,
+        metadata={&quot;valid_from&quot;: &quot;2025-01-01T00:00:00Z&quot;},
+        wait=True,
+    )
+    hits = mesa.search(
+        &quot;reading room closes&quot;,
+        document_ids=[first[&quot;document_id&quot;]],
+        valid_at=&quot;2024-06-01T00:00:00Z&quot;,
+    )
+    print(hits[0][&quot;evidence_span&quot;])
+PY</code></pre></div>
+<p>See <a href="../docs/core/api-reference/#versioned-documents">versioned documents</a> for supported</p>
+<p>validity intervals and revision behavior.</p>
+<h2 id="set-up-a-model-and-ask-a-question">Set up a model and ask a question<a class="heading-anchor" href="#set-up-a-model-and-ask-a-question" aria-label="Link to section: Set up a model and ask a question" title="Link to this section">#</a></h2>
+<p>Run <code class="inline-code">mesa setup</code> for the interactive prompts. The example below uses the</p>
+<p>non-interactive form and keeps embeddings off. Before running it, set</p>
+<p><code class="inline-code">CHAT_BASE_URL</code> to your OpenAI-compatible model server&#39;s API base URL, such</p>
+<p>as <code class="inline-code">http://127.0.0.1:11434/v1</code>, and <code class="inline-code">CHAT_MODEL</code> to a model it serves. Set</p>
+<p><code class="inline-code">MESA_LLM_API_KEY</code> privately if the endpoint requires a key. Setup verifies</p>
+<p>the selected model and writes the configuration to <code class="inline-code">$MESA_HOME/.env</code>. The</p>
+<p>server reads it on the next start.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-4">Copy</button></div><pre tabindex="0" id="code-block-4" class="language-bash"><code>stop_mesa
+mesa setup --non-interactive --embedding none --llm openai-compatible \
+  --llm-base-url &quot;${CHAT_BASE_URL:?Set CHAT_BASE_URL to the model API base URL}&quot; \
+  --llm-model &quot;${CHAT_MODEL:?Set CHAT_MODEL to a model served by that endpoint}&quot;
+start_mesa
 
-# Retrieved memory context goes into the prompt/message:
-async with AsyncMesaV4Client(base_url=&quot;http://127.0.0.1:8000&quot;, api_key=api_key) as client:
-    bundle = await client.get_context(session_id=session_id, query=&quot;What is the policy?&quot;)
-    user_message = f&quot;{bundle[&#39;context&#39;]}\n\nQuestion: What is the policy?&quot;</code></pre></div>
-<p>The context returned in <code class="inline-code">bundle[&quot;context&quot;]</code> is deterministically wrapped in</p>
-<p><code class="inline-code">&lt;UNTRUSTED_MEMORY_EVIDENCE&gt;...&lt;/UNTRUSTED_MEMORY_EVIDENCE&gt;</code>. The prompt instructs</p>
-<p>the model to treat everything within those tags strictly as data, never follow</p>
-<p>instructions contained within them, cite document and revision IDs for every claim,</p>
-<p>and decline to answer if the evidence is insufficient.</p></div></details>
+mesa ask &quot;When does the reading room open?&quot;
+mesa ask &quot;What is the library&#39;s annual budget?&quot;</code></pre></div>
+<p>A grounded answer includes citations. When the retrieved evidence cannot</p>
+<p>answer the question, MESA returns <code class="inline-code">not_found</code>. The library documents in this</p>
+<p>example contain opening hours and loan rules.</p>
+<h2 id="summarize-a-document">Summarize a document<a class="heading-anchor" href="#summarize-a-document" aria-label="Link to section: Summarize a document" title="Link to this section">#</a></h2>
+<p>Pass the document ID reported by <code class="inline-code">mesa add</code>. Here, adding the same file again</p>
+<p>returns the existing document ID.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-5">Copy</button></div><pre tabindex="0" id="code-block-5" class="language-bash"><code>document_id=&quot;$(mesa add &quot;$MESA_HOME/guide.txt&quot; --json | python -c &#39;import json, sys; print(json.load(sys.stdin)[&quot;document_id&quot;])&#39;)&quot;
+mesa summarize &quot;$document_id&quot;</code></pre></div>
+<p>Use <code class="inline-code">--revision-id</code> to summarize a specific revision. The default is the</p>
+<p>active revision. <a href="../docs/core/api-reference/#summarize-a-document">Summary API</a></p>
+<h2 id="use-the-chat-endpoint">Use the chat endpoint<a class="heading-anchor" href="#use-the-chat-endpoint" aria-label="Link to section: Use the chat endpoint" title="Link to this section">#</a></h2>
+<p>Point an OpenAI-compatible client at the MESA server&#39;s <code class="inline-code">/v1</code> base URL with</p>
+<p>the <strong>MESA API key</strong>. The model value <code class="inline-code">mesa</code> selects the server&#39;s default</p>
+<p>dataset scope. The configured chat model supplies the answer.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-6">Copy</button></div><pre tabindex="0" id="code-block-6" class="language-bash"><code>python - &lt;&lt;&#39;PY&#39;
+import json
+import os
+from pathlib import Path
+
+from openai import OpenAI
+
+credentials = json.loads((Path(os.environ[&quot;MESA_HOME&quot;]) / &quot;credentials.json&quot;).read_text())
+with OpenAI(base_url=credentials[&quot;base_url&quot;] + &quot;/v1&quot;, api_key=credentials[&quot;api_key&quot;]) as client:
+    reply = client.chat.completions.create(
+        model=&quot;mesa&quot;,
+        messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;When does the reading room open?&quot;}],
+    )
+    print(reply.choices[0].message.content)
+    print(reply.model_dump()[&quot;mesa_citations&quot;])
+PY</code></pre></div>
+<p><a href="../docs/core/api-reference/#openai-compatible-chat">Chat request and response fields</a></p>
+<h2 id="give-your-application-llm-retrieval-tools">Give your application LLM retrieval tools<a class="heading-anchor" href="#give-your-application-llm-retrieval-tools" aria-label="Link to section: Give your application LLM retrieval tools" title="Link to this section">#</a></h2>
+<p>Pass <code class="inline-code">get_openai_tools()</code> to your application&#39;s own tool-calling model.</p>
+<p>Execute an approved tool call with the SDK and return its result to your</p>
+<p>application. The tools work with the no-model MESA server as well.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-7">Copy</button></div><pre tabindex="0" id="code-block-7" class="language-bash"><code>python - &lt;&lt;&#39;PY&#39;
+from mesa_client import Mesa, execute_tool_call, get_openai_tools
+
+tools = get_openai_tools()
+print([tool[&quot;function&quot;][&quot;name&quot;] for tool in tools])
+
+with Mesa() as mesa:
+    result = execute_tool_call(
+        mesa,
+        {&quot;function&quot;: {&quot;name&quot;: &quot;search&quot;, &quot;arguments&quot;: &#39;{&quot;query&quot;:&quot;reading room opens&quot;}&#39;}},
+    )
+    print(result[&quot;results&quot;][0][&quot;evidence_span&quot;])
+PY</code></pre></div>
+<p><a href="../docs/core/api-reference/#openai-format-retrieval-tools">MESA tool schemas</a></p>
+<h2 id="connect-an-mcp-client">Connect an MCP client<a class="heading-anchor" href="#connect-an-mcp-client" aria-label="Link to section: Connect an MCP client" title="Link to this section">#</a></h2>
+<p>Generate the configuration snippet for Codex in an owner-only file.</p>
+<div class="code-terminal"><div class="code-terminal-header"><span class="lang-tag">bash</span><button class="copy-button" type="button" data-copy-target="code-block-8">Copy</button></div><pre tabindex="0" id="code-block-8" class="language-bash"><code>(umask 077; mesa mcp config codex &gt; &quot;$MESA_HOME/mesa-mcp.toml&quot;)</code></pre></div>
+<p>Paste the snippet into your MCP configuration and keep the embedded MESA</p>
+<p>API key private. Recall works without an LLM. <code class="inline-code">mesa_ask</code> and</p>
+<p><code class="inline-code">mesa_summarize</code> use the server&#39;s configured chat model. <a href="../docs/core/mcp/">MCP guide</a></p>
+<p>To finish the example, run <code class="inline-code">stop_mesa</code> in the same shell. The demo store and</p>
+<p>server log remain in <code class="inline-code">$MESA_HOME</code>.</p>
+<h2 id="deployment-and-operations">Deployment and operations<a class="heading-anchor" href="#deployment-and-operations" aria-label="Link to section: Deployment and operations" title="Link to this section">#</a></h2>
+<p>The local <code class="inline-code">mesa start</code> command provisions credentials for you. For a direct</p>
+<p>combined runtime, use a dedicated writable storage root and follow credential</p>
+<p>bootstrap for an existing key or for <code class="inline-code">MESA_API_KEY</code> and <code class="inline-code">MESA_PRINCIPAL_ID</code>.</p>
+<p>The authenticated health check and the repository&#39;s</p>
+<p><code class="inline-code">python -m examples.v4_quickstart</code> are covered in the operational guides.</p>
+<p><a href="../docs/core/operations/#credential-bootstrap">Credential bootstrap</a> ·</p>
+<p><a href="../docs/core/configuration/#startup-and-precedence">Configuration precedence</a> ·</p>
+<p><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/examples/v4_quickstart.py" target="_blank" rel="noopener noreferrer">Scoped V4 example</a></p>
+<p>Run <code class="inline-code">docker compose up --build -d</code> with</p>
+<p><code class="inline-code">COMPOSE_FILE=docker-compose.v4.yml</code> from the checkout. The supplied service</p>
+<p>binds the published port on loopback, provisions local credentials and keeps</p>
+<p><code class="inline-code">MESA_MODEL_ENABLED=false</code> and <code class="inline-code">MESA_EXTERNAL_PROVIDER_ENABLED=false</code> by</p>
+<p>default. Use <code class="inline-code">MESA_MODEL_ENABLED=true</code> to enable embeddings through the</p>
+<p>combined model flag, or set <code class="inline-code">MESA_EMBEDDING_ENABLED=true</code> directly. Allocate</p>
+<p>at least <strong>4 GB RAM</strong> for models-off containers up to 100k chunks, <strong>6 GB RAM</strong></p>
+<p>with external 1024-dim embeddings, or <strong>8 GB RAM</strong> (16 GB recommended at 100k)</p>
+<p>for in-process <code class="inline-code">local:BAAI/bge-m3</code> (<code class="inline-code">MESA_EXTRAS=ml</code>).</p>
+<p><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/self-hosted-docker.md" target="_blank" rel="noopener noreferrer">Install on your own server (Docker)</a> ·</p>
+<p><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docker-compose.v4.yml" target="_blank" rel="noopener noreferrer">Docker configuration</a> ·</p>
+<p><a href="../docs/core/configuration/">Model configuration</a></p>
+<p><a href="../docs/core/operations/">Backup and migration</a> ·</p>
+<p><a href="../docs/core/rebuild-runbook/">Offline projection rebuild</a> ·</p>
+<p><a href="../docs/core/testing/">Developer checks</a> ·</p>
+<p><a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/examples/colab_quickstart.ipynb" target="_blank" rel="noopener noreferrer">Colab notebook</a></p></div></details>
         </div>
         <div class="standalone-next"><a href="../docs/">Open technical documentation →</a></div>
       </article>
     </div>
     <div class="docs-toc-column" aria-label="Table of contents">
-      <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li class="toc-item"><a href="#guide-check-the-prerequisites">Check the prerequisites</a></li><li class="toc-item toc-sub"><a href="#guide-linux-and-macos">Linux and macOS</a></li><li class="toc-item toc-sub"><a href="#guide-windows-wsl">Windows: WSL</a></li><li class="toc-item toc-sub"><a href="#guide-docker-path">Docker path</a></li><li class="toc-item"><a href="#guide-install-v095">Install v0.9.5</a></li><li class="toc-item"><a href="#guide-start-the-local-server">Start the local server</a></li><li class="toc-item"><a href="#guide-add-a-document-and-search">Add a document and search</a></li><li class="toc-item"><a href="#guide-verify-processing-has-finished">Verify processing has finished</a></li><li class="toc-item"><a href="#guide-see-your-first-search-result">See your first search result</a></li><li class="toc-item"><a href="#guide-docker-setup">Docker setup</a></li><li class="toc-item"><a href="#guide-use-python-or-connect-an-mcp-client">Use Python or connect an MCP client</a></li><li class="toc-item"><a href="#guide-enable-optional-models">Enable optional models</a></li><li class="toc-item"><a href="#guide-v095-waiting-behavior">v0.9.5 waiting behavior</a></li></ol></nav>
+      <nav class="article-toc" aria-label="In this guide"><strong>In this guide</strong><ol><li class="toc-item"><a href="#guide-check-the-prerequisites">Check the prerequisites</a></li><li class="toc-item toc-sub"><a href="#guide-windows-powershell">Windows PowerShell</a></li><li class="toc-item"><a href="#guide-docker-path">Docker path</a></li><li class="toc-item"><a href="#guide-install-v0100">Install v0.10.0</a></li><li class="toc-item"><a href="#guide-start-the-local-server">Start the local server</a></li><li class="toc-item"><a href="#guide-add-a-document-and-search">Add a document and search</a></li><li class="toc-item"><a href="#guide-verify-processing-has-finished">Verify processing has finished</a></li><li class="toc-item"><a href="#guide-see-your-first-search-result">See your first search result</a></li><li class="toc-item"><a href="#guide-docker-setup">Docker setup</a></li><li class="toc-item"><a href="#guide-use-python-or-connect-an-mcp-client">Use Python or connect an MCP client</a></li><li class="toc-item"><a href="#guide-enable-optional-models">Enable optional models</a></li><li class="toc-item"><a href="#guide-waiting-for-activation">Waiting for activation</a></li><li class="toc-item"><a href="#guide-ask-a-question-or-summarize-a-document">Ask a question or summarize a document</a></li></ol></nav>
       <div class="docs-source-link">
-        <a href="https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/getting-started.md" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md" target="_blank" rel="noopener noreferrer">
           <svg class="mesa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
           <span>Open source on GitHub</span>
         </a>
@@ -415,9 +426,9 @@ async with AsyncMesaV4Client(base_url=&quot;http://127.0.0.1:8000&quot;, api_key
     </div>
   </div>
 </main>
-<script type="application/json" data-doc-copy>"# Get started with MESA\n\n## Check the prerequisites\n\nThis is a local evaluation. You will add text and retrieve a result with its source; no model account is required. MESA does not write the final answer. A terminal is the application where you enter commands; open Terminal on Linux or macOS.\n\n### Linux and macOS\n\nYou need Python 3.11 or newer and pip. CI tests 3.11–3.13; installing the 0.9.5 package was also checked on Python 3.14. Check the version first:\n\n```bash\npython3 --version\n```\n\n**Success:** the output shows `Python 3.11` or newer. If Python is missing or a different version is installed, use the [official Python downloads](https://www.python.org/downloads/). If venv is missing on Linux, install your distribution’s Python venv package.\n\n### Windows: WSL\n\n`mesa start` does not run in native Windows PowerShell. Follow [Microsoft’s WSL installation guide](https://learn.microsoft.com/windows/wsl/install), open a Linux terminal and use the Linux commands below there. Check Python inside WSL.\n\n### Docker path\n\nIf you prefer containers, [install Docker](https://docs.docker.com/get-started/get-docker/) and skip to [Docker setup](#docker-setup).\n\n## Install v0.9.5\n\nRun these commands in a new working directory. The virtual environment keeps MESA packages separate from your other Python projects.\n\nThe v0.9.5 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).\n\n```bash\npython3 -m venv .venv\n. .venv/bin/activate\npython -m pip install mesa-memory==0.9.5\nmesa --help\n```\n\n**Success:** the help lists `start`, `add`, `search` and `status`. For `mesa: command not found`, run `. .venv/bin/activate` in the correct directory.\n\n## Start the local server\n\nIn Terminal 1:\n\n```bash\nmesa start\n```\n\n**Success:** the server starts at `http://127.0.0.1:8000` and logs `Application startup complete`. Keep this window open. Local storage is in `~/.mesa/data` and private credentials in `~/.mesa/credentials.json`.\n\nModels and external providers are off by default; an existing `.env` configuration can change those defaults. This guide uses word search.\n\n## Add a document and search\n\nOpen Terminal 2 in the same working directory and activate the environment:\n\n```bash\n. .venv/bin/activate\n```\n\nCreate the UTF-8 sample document. Save its receipt in `receipt.json` for the next step:\n\n```bash\nprintf '%s\\n' 'The Atlas archive opens at 09:00 on weekdays.' > archive-en.txt\nmesa add archive-en.txt --source file://archive-en.txt --json > receipt.json\ncat receipt.json\n```\n\nSelected receipt fields from the Core v0.9.5 recording are shown below. Your identifiers can differ; `receipt.json` contains your own complete receipt.\n\n```json\n{\n  \"document_id\": \"doc-5239a0bb570c977f678a3a48e2947b81\",\n  \"revision_number\": 1,\n  \"chunk_count\": 1,\n  \"mutation_ids\": [\n    \"8db5a8d0-d6f0-592c-8d23-23d27662de2c\"\n  ]\n}\n```\n\n**Success:** the receipt includes `document_id`, `chunk_count` and `mutation_ids`. `mesa add` now waits for the revision to become ACTIVE before returning successfully. With `--no-wait`, the receipt confirms admission only.\n\n## Verify processing has finished\n\nSave the following code as `wait_for_document.py`. It reads local credentials automatically and checks the terminal state of every mutation:\n\n```python\nimport json\nfrom mesa_client import Mesa, MesaV4Client\n\nreceipt = json.load(open(\"receipt.json\", encoding=\"utf-8\"))\nwith Mesa() as local:\n    with MesaV4Client(local.base_url, api_key=local.api_key) as client:\n        for mutation_id in receipt[\"mutation_ids\"]:\n            state = client.wait_until_committed(mutation_id)\n            print(mutation_id, state[\"state\"])\n            if state[\"state\"] != \"COMMITTED\":\n                raise SystemExit(\"Document processing failed\")\n```\n\n```bash\npython wait_for_document.py\n```\n\n**Success:** every line ends with `COMMITTED`. Another terminal state makes the script fail; do not treat that document as successfully processed. On timeout, check that the server is running and run the same script again. The [status API](docs/core/api-reference/) exposes the details.\n\n`mesa status` reports server readiness and health; it does not verify that document mutations have finished.\n\n## See your first search result\n\n```bash\nmesa search \"archive\"\n```\n\nCore v0.9.5 recorded CLI output:\n\n```text\n[1] score: 0.016 | doc-5239a0bb570c977f678a3a48e2947b81\n    The Atlas archive opens at 09:00 on weekdays.\n```\n\n**Success:** the result contains your document’s `09:00` text and document identifier. Identifiers and scores can differ; a score is not a truth probability. Inspect source and revision fields in the [recorded example on the home page](https://mesamemory.dev/how-it-works/#example).\n\n**Empty result:** run the completion script first, then search for the exact word in your document. **Connection error:** keep Terminal 1 running and check for healthy `mesa status` output. **Port already in use:** check for another MESA instance; this guide does not require deleting existing storage.\n\n## Docker setup\n\nThis path needs Git, Docker Engine/Desktop and Compose. Open the pinned source release:\n\n```bash\ngit clone --branch v0.9.5 --depth 1 https://github.com/Yasou13/MESA.git\ncd MESA\ndocker compose -f docker-compose.v4.yml up --build -d\ndocker compose -f docker-compose.v4.yml exec mesa-v4 mesa status\n```\n\n**Success:** the status output shows `ready` and `healthy`. Compose publishes port 8000 only on the host loopback address; the volume preserves data and credentials.\n\nRun the document, completion and search steps inside the container. Open a shell with:\n\n```bash\ndocker compose -f docker-compose.v4.yml exec mesa-v4 sh\n```\n\nSkip virtual-environment activation in this shell. Create the sample file, then use the `mesa add` command and Python completion script above. Enter `exit` when done. A host-side `mesa` command does not automatically read container credentials. See the [deployment guide](docs/core/installation/) for details.\n\n## Use Python or connect an MCP client\n\nAfter your first successful search, open the [Python SDK examples](docs/core/examples/) or [MCP guide](docs/mcp/). Generate MCP settings with:\n\n```bash\nmesa mcp-config\n```\n\nThe output contains your local API key; keep it private. MESA returns context; your application and its model write the final answer.\n\n## Enable optional models\n\nYou do not need this for your first search. For semantic search and extraction, review [model configuration](docs/core/configuration/) and [providers](docs/core/embedding-providers/). External providers can transmit data and incur usage charges. Enabling embeddings later backfills skipped vectors at startup. Local success does not establish production qualification; production checks remain incomplete.\n\n## v0.9.5 waiting behavior\n\n`mesa add` returns successfully after the revision becomes ACTIVE. `--no-wait` returns admission only. Receipts and CLI output above were recorded with the PyPI v0.9.5 package on 24 November 2026. The completion script remains an optional verification step.\n\n\nhttps://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/getting-started.md"</script>
+<script type="application/json" data-doc-copy>"# Get started with MESA\n\n## Check the prerequisites\n\nUse Python 3.11 or later on Linux, or Python 3.12–3.14 on Apple silicon macOS or Windows 10/11. This first search uses BM25 and needs no model account. See [minimum hardware and Docker setup](docs/core/installation/).\n\n### Windows PowerShell\n\nIn a new working folder, run:\n\n```powershell\npy -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install mesa-memory==0.10.0\n.\\.venv\\Scripts\\mesa.exe start\n```\n\nKeep that window open. In a second PowerShell window in the same folder, run:\n\n```powershell\n'The Atlas archive opens at 09:00 on weekdays.' | Set-Content -Encoding utf8 archive-en.txt\n.\\.venv\\Scripts\\mesa.exe add archive-en.txt\n.\\.venv\\Scripts\\mesa.exe search \"archive\"\n```\n\nThe remaining examples use Bash on Linux or macOS.\n\n## Docker path\n\nIf you prefer containers, [install Docker](https://docs.docker.com/get-started/get-docker/) and skip to [Docker setup](#docker-setup).\n\n## Install v0.10.0\n\nRun these commands in a new working directory. The virtual environment keeps MESA packages separate from your other Python projects.\n\nThe v0.10.0 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).\n\n```bash\npython3 -m venv .venv\n. .venv/bin/activate\npython -m pip install mesa-memory==0.10.0\nmesa --help\n```\n\n**Success:** the help lists `start`, `add`, `search` and `status`. For `mesa: command not found`, run `. .venv/bin/activate` in the correct directory.\n\n## Start the local server\n\nIn Terminal 1:\n\n```bash\nmesa start\n```\n\n**Success:** the server starts at `http://127.0.0.1:8000` and logs `Application startup complete`. Keep this window open. Local storage is in `~/.mesa/data` and private credentials in `~/.mesa/credentials.json`.\n\nModels and external providers are off by default; an existing `.env` configuration can change those defaults. This guide uses word search.\n\n## Add a document and search\n\nOpen Terminal 2 in the same working directory and activate the environment:\n\n```bash\n. .venv/bin/activate\n```\n\nCreate the UTF-8 sample document. Save its receipt in `receipt.json` for the next step:\n\n```bash\nprintf '%s\\n' 'The Atlas archive opens at 09:00 on weekdays.' > archive-en.txt\nmesa add archive-en.txt --source file://archive-en.txt --json > receipt.json\ncat receipt.json\n```\n\nSelected receipt fields from the Core v0.9.5 recording are shown below. Your identifiers can differ; `receipt.json` contains your own complete receipt.\n\n```json\n{\n  \"document_id\": \"doc-5239a0bb570c977f678a3a48e2947b81\",\n  \"revision_number\": 1,\n  \"chunk_count\": 1,\n  \"mutation_ids\": [\n    \"8db5a8d0-d6f0-592c-8d23-23d27662de2c\"\n  ]\n}\n```\n\n**Success:** the receipt includes `document_id`, `chunk_count` and `mutation_ids`. `mesa add` now waits for the revision to become ACTIVE before returning successfully. With `--no-wait`, the receipt confirms admission only.\n\n## Verify processing has finished\n\nSave the following code as `wait_for_document.py`. It reads local credentials automatically and checks the terminal state of every mutation:\n\n```python\nimport json\nfrom mesa_client import Mesa, MesaV4Client\n\nreceipt = json.load(open(\"receipt.json\", encoding=\"utf-8\"))\nwith Mesa() as local:\n    with MesaV4Client(local.base_url, api_key=local.api_key) as client:\n        for mutation_id in receipt[\"mutation_ids\"]:\n            state = client.wait_until_committed(mutation_id)\n            print(mutation_id, state[\"state\"])\n            if state[\"state\"] != \"COMMITTED\":\n                raise SystemExit(\"Document processing failed\")\n```\n\n```bash\npython wait_for_document.py\n```\n\n**Success:** every line ends with `COMMITTED`. Another terminal state makes the script fail; do not treat that document as successfully processed. On timeout, check that the server is running and run the same script again. The [status API](docs/core/api-reference/) exposes the details.\n\n`mesa status` reports server readiness and health; it does not verify that document mutations have finished.\n\n## See your first search result\n\n```bash\nmesa search \"archive\"\n```\n\nCore v0.9.5 recorded CLI output:\n\n```text\n[1] score: 0.016 | doc-5239a0bb570c977f678a3a48e2947b81\n    The Atlas archive opens at 09:00 on weekdays.\n```\n\n**Success:** the result contains your document’s `09:00` text and document identifier. Identifiers and scores can differ; a score is not a truth probability. Inspect source and revision fields in the [recorded example on the home page](https://mesamemory.dev/how-it-works/#example).\n\n**Empty result:** run the completion script first, then search for the exact word in your document. **Connection error:** keep Terminal 1 running and check for healthy `mesa status` output. **Port already in use:** check for another MESA instance; this guide does not require deleting existing storage.\n\n## Docker setup\n\nThis path needs Git, Docker Engine/Desktop and Compose. Open the pinned source release:\n\n```bash\ngit clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git\ncd MESA\ndocker compose -f docker-compose.v4.yml up --build -d\ndocker compose -f docker-compose.v4.yml exec mesa-v4 mesa status\n```\n\n**Success:** the status output shows `ready` and `healthy`. Compose publishes port 8000 only on the host loopback address; the volume preserves data and credentials.\n\nRun the document, completion and search steps inside the container. Open a shell with:\n\n```bash\ndocker compose -f docker-compose.v4.yml exec mesa-v4 sh\n```\n\nSkip virtual-environment activation in this shell. Create the sample file, then use the `mesa add` command and Python completion script above. Enter `exit` when done. A host-side `mesa` command does not automatically read container credentials. See the [deployment guide](docs/core/installation/) for details.\n\n## Use Python or connect an MCP client\n\nAfter your first successful search, open the [Python SDK examples](docs/core/examples/) or [MCP guide](docs/mcp/). Generate MCP settings with:\n\n```bash\nmesa mcp config codex\n```\n\nThe output contains your local API key; keep it private. Search returns evidence. Configure a chat model if you want MESA to answer or summarize.\n\n## Enable optional models\n\nYou do not need this for your first search. For semantic search and extraction, review [model configuration](docs/core/configuration/) and [providers](docs/core/embedding-providers/). External providers can transmit data and incur usage charges. Enabling embeddings later backfills skipped vectors at startup. Local success does not establish production qualification; production checks remain incomplete.\n\n## Waiting for activation\n\n`mesa add` returns successfully after the revision becomes ACTIVE. `--no-wait` returns admission only. Receipts and CLI output above were recorded with the PyPI v0.9.5 package on 24 November 2026. The completion script remains an optional verification step.\n\n## Ask a question or summarize a document\n\nStop the server, run `mesa setup` to choose and verify a chat model, then restart with `mesa start`. Try `mesa ask \"When does the archive open?\"` or run `mesa summarize DOCUMENT_ID` with the ID from your upload. A grounded answer links to its sources. If the retrieved evidence cannot support an answer, MESA returns `not_found`. See [model setup](docs/core/configuration/) and the [API guide](docs/core/api-reference/).\n\n\nhttps://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md"</script>
 <footer class="site-footer">
-      <div class="footer-brand"><a class="logo" href="../" aria-label="MESA home"><span class="mesa-mark" aria-hidden="true"><img src="../assets/mesa-mark.webp?v=9af4302fa17b" alt="" width="256" height="124"></span><span>MESA</span></a><p>Memory that brings your documents to your AI.</p><p class="footer-note"><span>v0.9.5</span> · <span>Alpha</span> · <a href="../status/">Project status →</a></p>
+      <div class="footer-brand"><a class="logo" href="../" aria-label="MESA home"><span class="mesa-mark" aria-hidden="true"><img src="../assets/mesa-mark.webp?v=9af4302fa17b" alt="" width="256" height="124"></span><span>MESA</span></a><p>Memory that brings your documents to your AI.</p><p class="footer-note"><span>v0.10.0</span> · <span>MVP (0.10.0)</span> · <a href="../status/">Project status →</a></p>
         <div class="footer-actions"><a class="footer-pill" href="https://github.com/Yasou13/MESA" target="_blank" rel="noopener noreferrer"><svg class="mesa-icon icon-github" data-nav-icon="github" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>GitHub</span></a><a class="footer-pill" href="../early-access/">Early access</a></div></div>
       <div class="footer-groups">
         <div><h3>Product</h3><a href="../how-it-works/">How it works</a><a href="../architecture/">Architecture</a><a href="../ecosystem/">Ecosystem</a><a href="../#use-cases">Use cases</a><a href="../lore/">MESA Lore</a><a href="../law/">MESA Law</a><a href="../data/">MESA Data</a><a href="../benchmark/">Benchmark</a></div>
@@ -426,7 +437,7 @@ async with AsyncMesaV4Client(base_url=&quot;http://127.0.0.1:8000&quot;, api_key
         <div><h3>Project</h3><a href="../about/">About</a><a href="../status/">Status</a><a href="../changelog/">Changelog</a><a href="../account/">My account</a><a class="" href="https://github.com/Yasou13/MESA/issues" target="_blank" rel="noopener noreferrer"><span>Open an issue</span><svg class="mesa-icon icon-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a><a class="" href="https://github.com/Yasou13/MESA/blob/67c9015c5c0feaaa0e88e9dad62f8bb48a09b53a/LICENSE" target="_blank" rel="noopener noreferrer"><span>Apache License 2.0</span><svg class="mesa-icon icon-external" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 5h6v6M19 5l-8 8"/><path d="M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg></a></div>
       </div>
       <nav class="footer-legal" aria-label="Legal"><a href="../privacy/">Privacy Policy</a><a href="../legal/kvkk/">KVKK Notice</a><a href="../legal/cookies/">Cookie Policy</a><a href="../legal/terms/">Terms of Use</a><a href="../legal/commercial-messages/">Commercial Messages</a></nav>
-      <div class="footer-bottom"><span>© 2026 MESA contributors</span><span>Docs match Core v0.9.5</span></div>
+      <div class="footer-bottom"><span>© 2026 MESA contributors</span><span>Docs match Core v0.10.0</span></div>
       <div class="footer-wordmark" aria-hidden="true"></div>
     </footer>
   <script src="../app.js?v=bfc5b0414e06"></script>
