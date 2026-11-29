@@ -133,5 +133,5 @@ Altı çalıştırma bir test bölümünü okudu. Yukarıdaki süreç yanlışl�
 
 1. [SQLite FTS5 belgeleri](https://www.sqlite.org/fts5.html)
 2. [MESA 0.9.4 değişiklik günlüğü](https://github.com/Yasou13/MESA/blob/v0.9.4/CHANGELOG.md)
-3. [Manning, Raghavan ve Schütze: Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+3. [Manning, Raghavan ve Schütze: Introduction to Information Retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 

@@ -332,7 +332,7 @@ async function checkReleaseInteractions() {
       await connection.send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32});
       const changed = await evaluate(`({value:document.querySelector('[data-rank-calculator] output').value, outline:getComputedStyle(document.activeElement.closest('label')).outlineStyle})`);
       const empty = await evaluate(`(() => {for(const checkbox of document.querySelectorAll('[data-rank-calculator] input:checked')) checkbox.click();return document.querySelector('[data-rank-calculator] output').value;})()`);
-      if(initial.disabled || initial.value!=='4 / 61 = 0.065574' || changed.value!=='3 / 61 = 0.049180' || changed.outline==='none' || empty!=='0 / 61 = 0.000000') failures.push(`${localized}${routePath}: RRF keyboard arithmetic failed`);
+      if(initial.disabled || initial.value!=='3 / 61 = 0.049180' || changed.value!=='2 / 61 = 0.032787' || changed.outline==='none' || empty!=='0 / 61 = 0.000000') failures.push(`${localized}${routePath}: RRF keyboard arithmetic failed`);
       fallbackChecks.push({type:'rank-calculator',route:localized+routePath,initial,changed,empty});
     }
     await navigate(new URL(localized+'docs/core/api-reference/',baseUrl).href);
@@ -349,7 +349,7 @@ async function checkReleaseInteractions() {
   for(const routePath of ['retrieval/','tr/retrieval/']) {
     await navigate(new URL(routePath,baseUrl).href);
     const state=await evaluate(`({disabled:document.querySelector('[data-rank-calculator] fieldset').disabled,value:document.querySelector('[data-rank-calculator] output').value})`);
-    if(!state.disabled || state.value!=='4 / 61 = 0.065574') failures.push(`${routePath}: calculator static fallback failed`);
+    if(!state.disabled || state.value!=='3 / 61 = 0.049180') failures.push(`${routePath}: calculator static fallback failed`);
     fallbackChecks.push({type:'rank-static-fallback',route:routePath,...state});
   }
   await connection.send('Emulation.setScriptExecutionDisabled',{value:false});

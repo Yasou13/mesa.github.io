@@ -1,6 +1,8 @@
-## Üç ipucu, varsayılan olarak ikisi açık
+<a id="uc-ipucu-varsayilan-olarak-ikisi-acik"></a>
 
-BM25, FTS5 üzerinden pasaj ve kanıt metnini sözcüklerle arar; erişim kapsamındaki atıfları da kullanır. Vektör kanalı, uyumlu sayısal temsiller arasındaki benzerliği karşılaştırır ve bir embedding modeli açıkken çalışır. Bilgi kaydı kanalı özne, ilişki, nesne ve dayanağı değerlendirir; varsayılan füzyon ağırlığı 0.0 olduğundan siz artırmadıkça katkı vermez. Bir kaydın sahipliği ve erişime uygunluğu, sıralamaya katkı vermesinden önce denetlenir.
+## Arama sinyalleri ve varsayılan ayarlar
+
+BM25 varsayılan olarak çalışır ve FTS5 üzerinden pasaj ve kanıt metnini sözcüklerle arar; erişim kapsamındaki atıfları da kullanır. Vektör kanalı, uyumlu sayısal temsiller arasındaki benzerliği karşılaştırır ve bir embedding modeli açıkken çalışır. Bilgi kaydı kanalı özne, ilişki, nesne ve dayanağı değerlendirir; varsayılan füzyon ağırlığı 0.0 olduğundan siz artırmadıkça katkı vermez. Bir kaydın sahipliği ve erişime uygunluğu, sıralamaya katkı vermesinden önce denetlenir.
 
 ## RRF sıralamaları birleştirir; olasılık hesaplamaz
 

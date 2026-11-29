@@ -2275,7 +2275,7 @@
                   "items": [
                     {
                       "label": "Manning, Raghavan & Schütze · Okapi BM25",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269"
                     },
                     {
                       "label": "SQLite · FTS5 reference",
@@ -2479,7 +2479,7 @@
                   "items": [
                     {
                       "label": "Manning, Raghavan & Schütze · Okapi BM25",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269"
                     },
                     {
                       "label": "SQLite · FTS5 reference",
@@ -5692,7 +5692,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Compare per-query changes and useful slices: identifier versus paraphrase, short versus long source, language and source age. Report uncertainty when sample size permits, and retain the raw query-level results. BEIR demonstrates evaluation across heterogeneous retrieval tasks; reuse its discipline, not its scores as your own. [BEIR](https://arxiv.org/abs/2104.08663), [IR evaluation](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)."
+                  "text": "Compare per-query changes and useful slices: identifier versus paraphrase, short versus long source, language and source age. Report uncertainty when sample size permits, and retain the raw query-level results. BEIR demonstrates evaluation across heterogeneous retrieval tasks; reuse its discipline, not its scores as your own. [BEIR](https://arxiv.org/abs/2104.08663), [IR evaluation](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)."
                 },
                 {
                   "kind": "callout",
@@ -5726,7 +5726,7 @@
                   "items": [
                     {
                       "label": "Manning, Raghavan & Schütze · Evaluation of ranked retrieval",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195"
                     },
                     {
                       "label": "Thakur et al. (2021) · BEIR",
@@ -5818,7 +5818,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Değişimi sorgu başına ve anlamlı alt gruplarda inceleyin: kimlik araması veya farklı ifade, kısa veya uzun kaynak, dil ve kaynak yaşı. Örneklem uygunsa belirsizliği raporlayın ve ham sonuçları koruyun. BEIR, farklı görevleri birlikte değerlendirmeye örnektir. O çalışmanın puanını kendi başarınız gibi kullanmak yerine değerlendirme yaklaşımından yararlanın. [BEIR](https://arxiv.org/abs/2104.08663) [IR değerlendirme](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)"
+                  "text": "Değişimi sorgu başına ve anlamlı alt gruplarda inceleyin: kimlik araması veya farklı ifade, kısa veya uzun kaynak, dil ve kaynak yaşı. Örneklem uygunsa belirsizliği raporlayın ve ham sonuçları koruyun. BEIR, farklı görevleri birlikte değerlendirmeye örnektir. O çalışmanın puanını kendi başarınız gibi kullanmak yerine değerlendirme yaklaşımından yararlanın. [BEIR](https://arxiv.org/abs/2104.08663) [IR değerlendirme](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)"
                 },
                 {
                   "kind": "callout",
@@ -5852,7 +5852,7 @@
                   "items": [
                     {
                       "label": "Manning, Raghavan & Schütze · Evaluation of ranked retrieval",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195"
                     },
                     {
                       "label": "Thakur et al. (2021) · BEIR",
@@ -6053,7 +6053,7 @@
                     },
                     {
                       "label": "Manning, Raghavan & Schütze · Evaluation of ranked retrieval",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195"
                     },
                     {
                       "label": "MESA Core v0.9.5 · Architecture and limitations",
@@ -6186,7 +6186,7 @@
                     },
                     {
                       "label": "Manning, Raghavan & Schütze · Evaluation of ranked retrieval",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195"
                     },
                     {
                       "label": "MESA Core v0.9.5 · Architecture and limitations",
@@ -8664,7 +8664,7 @@
                     },
                     {
                       "label": "Manning, Raghavan and Schütze: Introduction to Information Retrieval",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269"
                     }
                   ]
                 }
@@ -9010,7 +9010,7 @@
                     },
                     {
                       "label": "Manning, Raghavan ve Schütze: Introduction to Information Retrieval",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269"
                     }
                   ]
                 }
@@ -10984,7 +10984,7 @@
                     },
                     {
                       "label": "Manning, Raghavan and Schütze: Okapi BM25",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269"
                     },
                     {
                       "label": "MESA 0.9.4 changelog",
@@ -11309,7 +11309,7 @@
                     },
                     {
                       "label": "Manning, Raghavan ve Schütze: Okapi BM25",
-                      "href": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+                      "href": "https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269"
                     },
                     {
                       "label": "MESA 0.9.4 değişiklik günlüğü",
@@ -12248,7 +12248,7 @@
       "slug": "source-backed-document-search",
       "path": "guides/source-backed-document-search/",
       "publishedAt": "2026-11-23",
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-11-29",
       "author": "MESA contributors",
       "tags": [
         "document-search",
@@ -12284,9 +12284,8 @@
                 {
                   "kind": "list",
                   "items": [
-                    "Python 3.11 or newer",
-                    "Linux, macOS or WSL",
-                    "UTF-8 text files. Convert PDF and Word files to text first."
+                    "Python 3.11 or later on Linux, or Python 3.12–3.14 on Apple silicon macOS or Windows 10/11. The commands below use Bash. See [the native PowerShell quickstart](/get-started/) for Windows.",
+                    "The example uses a UTF-8 text file. MESA also accepts text-layer PDF, DOCX, UYAP UDF, XLSX and Markdown."
                   ]
                 },
                 {
@@ -12295,7 +12294,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Checked against `mesa-memory` 0.9.5 from PyPI on 24 November 2026, on Python 3.14. Your document IDs can differ."
+                  "text": "The example output below was recorded with `mesa-memory` 0.9.5 on Python 3.14. The install command pins 0.10.0. Your document IDs can differ."
                 }
               ]
             },
@@ -12484,12 +12483,12 @@
                 {
                   "kind": "definition",
                   "term": "Can I add PDF files directly?",
-                  "text": "The CLI reads UTF-8 text files, so convert PDF and Word files first."
+                  "text": "Use `mesa add` with text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text or Markdown."
                 },
                 {
                   "kind": "definition",
                   "term": "Does MESA write the final answer?",
-                  "text": "No. It returns source text. Your application and language model write the answer."
+                  "text": "Search returns source text. Set up a chat model with `mesa setup` to get an answer with citations from `mesa ask`."
                 }
               ]
             },
@@ -12531,9 +12530,8 @@
                 {
                   "kind": "list",
                   "items": [
-                    "Python 3.11 veya daha yenisi",
-                    "Linux, macOS veya WSL",
-                    "UTF-8 metin dosyaları. PDF ve Word dosyalarını önce metne dönüştürün."
+                    "Linux’ta Python 3.11 veya üzeri, Apple silicon macOS ve Windows 10/11’de Python 3.12–3.14. Aşağıdaki komutlar Bash içindir. Windows’ta [yerel PowerShell adımlarına](/get-started/) bakın.",
+                    "Örnek bir UTF-8 metin dosyası kullanır. MESA ayrıca metin katmanlı PDF, DOCX, UYAP UDF, XLSX ve Markdown kabul eder."
                   ]
                 },
                 {
@@ -12542,7 +12540,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "24 Kasım 2026’da PyPI’daki `mesa-memory` 0.9.5 ile, Python 3.14 üzerinde denendi. Belge kimlikleriniz farklı olabilir."
+                  "text": "Aşağıdaki örnek çıktı, Python 3.14 üzerinde `mesa-memory` 0.9.5 ile kaydedildi. Kurulum komutu 0.10.0’ı sabitler. Belge kimlikleriniz farklı olabilir."
                 }
               ]
             },
@@ -12726,12 +12724,12 @@
                 {
                   "kind": "definition",
                   "term": "PDF dosyalarını doğrudan ekleyebilir miyim?",
-                  "text": "CLI UTF-8 metin dosyalarını okur; PDF ve Word dosyalarını önce dönüştürün."
+                  "text": "Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin veya Markdown dosyalarını `mesa add` ile ekleyin."
                 },
                 {
                   "kind": "definition",
                   "term": "MESA son yanıtı yazar mı?",
-                  "text": "Hayır. Kaynak metni döndürür. Yanıtı uygulamanız ve dil modeli yazar."
+                  "text": "Arama kaynak metni döndürür. Atıflı yanıt için `mesa setup` ile sohbet modeli ayarlayıp `mesa ask` kullanın."
                 }
               ]
             },

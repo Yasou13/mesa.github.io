@@ -60,7 +60,7 @@ The system retrieved every relevant item but ranked an irrelevant one first. Rec
 
 *A higher average can conceal regressions in identifiers, language or authorization.*
 
-Compare per-query changes and useful slices: identifier versus paraphrase, short versus long source, language and source age. Report uncertainty when sample size permits, and retain the raw query-level results. BEIR demonstrates evaluation across heterogeneous retrieval tasks; reuse its discipline, not its scores as your own. [BEIR](https://arxiv.org/abs/2104.08663), [IR evaluation](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html).
+Compare per-query changes and useful slices: identifier versus paraphrase, short versus long source, language and source age. Report uncertainty when sample size permits, and retain the raw query-level results. BEIR demonstrates evaluation across heterogeneous retrieval tasks; reuse its discipline, not its scores as your own. [BEIR](https://arxiv.org/abs/2104.08663), [IR evaluation](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195).
 
 > [!NOTE]
 > **What we measured in MESA**
@@ -78,6 +78,6 @@ Measure end-to-end retrieval and stage timings separately. Declare hardware, cor
 
 ## Sources and further reading
 
-1. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+1. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 2. [Thakur et al. (2021) · BEIR](https://arxiv.org/abs/2104.08663)
 

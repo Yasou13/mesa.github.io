@@ -153,7 +153,7 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
   "document_id": "archive-hours",
   "revision_id": "revision-1",
   "revision_number": 1,
-  "content_sha256": "string"
+  "content_sha256": "eaf7b079c718fffa699870687af004e2b74b18ab83c36293ad5196718a9c11d4"
 }
 ```
 
@@ -292,29 +292,10 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 
 ```json
 {
-  "api_version": "v4",
   "features": [
     "string"
   ],
-  "capabilities": {
-    "canonical_ledger": true,
-    "projection_outbox": true,
-    "idempotent_ingestion": true,
-    "vector_retrieval": true,
-    "lexical_retrieval": true,
-    "assertion_relational_lane": true
-  },
-  "validation": {
-    "mode": 0,
-    "policy": "deterministic_only",
-    "llm_validation_enabled": false,
-    "validator_count": 0
-  },
-  "limits": {
-    "rebuild_kind": "projection",
-    "rebuild_scope": "storage_root",
-    "requires_offline_runner": true
-  }
+  "capabilities": {}
 }
 ```
 
@@ -338,14 +319,16 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 ```json
 {
   "operation_id": "<operation_id>",
-  "operation_kind": "projection_rebuild",
-  "scope": "storage_root",
   "state": "string",
   "attempt": 0,
   "progress": {
     "completed": 0,
     "total": 0
-  }
+  },
+  "retry_available": true,
+  "cancel_available": true,
+  "created_at": "string",
+  "updated_at": "string"
 }
 ```
 
@@ -369,14 +352,16 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 ```json
 {
   "operation_id": "<operation_id>",
-  "operation_kind": "projection_rebuild",
-  "scope": "storage_root",
   "state": "string",
   "attempt": 0,
   "progress": {
     "completed": 0,
     "total": 0
-  }
+  },
+  "retry_available": true,
+  "cancel_available": true,
+  "created_at": "string",
+  "updated_at": "string"
 }
 ```
 
@@ -400,14 +385,16 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 ```json
 {
   "operation_id": "<operation_id>",
-  "operation_kind": "projection_rebuild",
-  "scope": "storage_root",
   "state": "string",
   "attempt": 0,
   "progress": {
     "completed": 0,
     "total": 0
-  }
+  },
+  "retry_available": true,
+  "cancel_available": true,
+  "created_at": "string",
+  "updated_at": "string"
 }
 ```
 
@@ -431,14 +418,16 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 ```json
 {
   "operation_id": "<operation_id>",
-  "operation_kind": "projection_rebuild",
-  "scope": "storage_root",
   "state": "string",
   "attempt": 0,
   "progress": {
     "completed": 0,
     "total": 0
-  }
+  },
+  "retry_available": true,
+  "cancel_available": true,
+  "created_at": "string",
+  "updated_at": "string"
 }
 ```
 
@@ -465,14 +454,16 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 ```json
 {
   "operation_id": "<operation_id>",
-  "operation_kind": "projection_rebuild",
-  "scope": "storage_root",
   "state": "string",
   "attempt": 0,
   "progress": {
     "completed": 0,
     "total": 0
-  }
+  },
+  "retry_available": true,
+  "cancel_available": true,
+  "created_at": "string",
+  "updated_at": "string"
 }
 ```
 
@@ -638,8 +629,21 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
   "tenant_id": "docs-tenant",
   "dataset_id": "docs-dataset",
   "title": "Archive opening hours",
-  "status": "string",
-  "external_ref": "string"
+  "status": "ACTIVE",
+  "created_at": "2026-11-29T00:00:00Z",
+  "revisions": [
+    {
+      "revision_id": "revision-1",
+      "revision_number": 1,
+      "status": "ACTIVE",
+      "created_at": "2026-11-29T00:00:00Z",
+      "stage": "active",
+      "total_chunks": 1,
+      "chunks_by_state": {
+        "COMMITTED": 1
+      }
+    }
+  ]
 }
 ```
 
@@ -671,9 +675,11 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
   "document_id": "archive-hours",
   "revision_id": "revision-1",
   "revision_number": 1,
-  "status": "string",
-  "total_length": 0,
-  "start": 0
+  "status": "ACTIVE",
+  "total_length": 38,
+  "start": 0,
+  "end": 38,
+  "text": "The archive opens at nine on weekdays."
 }
 ```
 
@@ -718,7 +724,10 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
   "revision_number": 1,
   "status": "string",
   "summary": "string",
-  "parts": 1
+  "parts": 1,
+  "llm_calls": 1,
+  "usage": {},
+  "latency_ms": 0.0
 }
 ```
 
@@ -764,7 +773,6 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 
 ```json
 {
-  "session_id": "<session_id>",
   "dataset_ids": [
     "string"
   ],
@@ -774,27 +782,12 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
       "revision_id": "revision-1",
       "revision_number": 1,
       "chunk_id": "chunk-1",
-      "span": {},
-      "page": 1
+      "span": {
+        "start": 0,
+        "end": 38
+      }
     }
-  ],
-  "degraded_sources": [],
-  "scope_audit": {
-    "contract_version": "string",
-    "enforcement_stage": "string",
-    "requested_scope": {},
-    "requested_scope_identity": "string",
-    "query_identity": "string",
-    "evaluated_candidate_count": 0
-  },
-  "vector_lane": {
-    "contract_version": "string",
-    "status": "string",
-    "representation_version": "string",
-    "embedding_space_id": "string",
-    "registry_artifact_count": 0,
-    "compatible_registry_artifact_count": 0
-  }
+  ]
 }
 ```
 
@@ -841,7 +834,7 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 
 ```json
 {
-  "answer": "string",
+  "answer": "The archive opens at nine on weekdays.",
   "citations": [
     {
       "source_number": 1,
@@ -849,17 +842,15 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
       "revision_id": "revision-1",
       "revision_number": 1,
       "chunk_id": "chunk-1",
-      "span": {}
+      "span": {
+        "start": 0,
+        "end": 38
+      }
     }
   ],
-  "not_found": true,
-  "not_found_reason": "string",
-  "usage": {
-    "prompt_tokens": 0,
-    "completion_tokens": 0,
-    "total_tokens": 0
-  },
-  "latency_ms": 0.5
+  "not_found": false,
+  "usage": {},
+  "latency_ms": 0.0
 }
 ```
 
@@ -884,10 +875,7 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 {
   "mutation_id": "<mutation_id>",
   "candidate_id": "string",
-  "state": "string",
-  "failure_class": "string",
-  "rejection_reason": "string",
-  "tier3_audit": {}
+  "state": "string"
 }
 ```
 
@@ -955,7 +943,25 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
   ],
   "agent_id": "docs-agent",
   "session_id": "<session_id>",
-  "context": "string"
+  "context": "string",
+  "canonical_memories": [
+    {
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
+      "revision_number": 1,
+      "chunk_id": "chunk-1",
+      "span": {
+        "start": 0,
+        "end": 38
+      }
+    }
+  ],
+  "estimated_token_count": 1,
+  "context_status": "string",
+  "context_diagnostics": {},
+  "mutations": [
+    {}
+  ]
 }
 ```
 

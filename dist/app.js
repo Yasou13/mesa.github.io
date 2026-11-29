@@ -1,4 +1,10 @@
 const publicAssetRoot = new URL('.', document.currentScript.src);
+const turkishNotFound = document.getElementById('not-found-tr');
+if (turkishNotFound && location.pathname.startsWith(new URL('tr/', publicAssetRoot).pathname)) {
+  document.documentElement.lang = 'tr';
+  document.title = 'Sayfa bulunamadı — MESA';
+  document.getElementById('not-found-page').innerHTML = JSON.parse(turkishNotFound.textContent);
+}
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#main-navigation');
 const isTurkish = document.documentElement.lang === 'tr';
@@ -272,6 +278,25 @@ function searchTerms(value) {
   return useful.length ? useful : terms;
 }
 
+function rankSearchResults(index, query, language) {
+  const phrase = searchText(query).trim().replace(/\s+/g, ' ');
+  const terms = searchTerms(phrase);
+  return index.filter(item => item.language === language || !item.language)
+    .map(item => {
+      const title = searchText(item.title);
+      const summary = searchText(item.summary || '');
+      const keywords = searchText((item.keywords || []).join(' '));
+      const content = searchText(item.content || '');
+      const full = `${title} ${summary} ${keywords} ${content} ${searchText(item.section || '')}`;
+      if (!terms.every(term => full.includes(term))) return null;
+      const match = item.sections?.find(s => terms.every(term => searchText(`${s.title} ${s.text}`).includes(term)));
+      const phraseScore = terms.length > 1 && [title, summary, content].some(text => text.includes(phrase)) ? 16 : 0;
+      const score = terms.reduce((n, term) => n + (title.includes(term) ? 8 : 0)
+        + (keywords.includes(term) ? 4 : 0) + (summary.includes(term) ? 2 : 0), phraseScore);
+      return {...item, match, score};
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 10);
+}
+
 function performSearch(query) {
   if (!query) {
     searchResultsList.innerHTML = `<li class="search-result-empty">${isTurkish ? 'Aramak için yazın...' : 'Type to search...'}</li>`;
@@ -284,28 +309,13 @@ function performSearch(query) {
     return;
   }
 
-  const lang = isTurkish ? 'tr' : 'en';
-  const q = searchText(query);
-
-  const terms = searchTerms(q);
-  const results = searchIndexData.filter(item=>item.language===lang||!item.language)
-    .map(item=>{
-      const title=searchText(item.title),summary=searchText(item.summary||''),keywords=searchText((item.keywords||[]).join(' '));
-      const full=`${title} ${summary} ${keywords} ${searchText(item.content||'')} ${searchText(item.section||'')}`;
-      if(!terms.every(term=>full.includes(term)))return null;
-      const match=item.sections?.find(s=>terms.every(term=>searchText(`${s.title} ${s.text}`).includes(term)));
-      const score=terms.reduce((n,term)=>n+(title.includes(term)?8:0)+(keywords.includes(term)?4:0)+(summary.includes(term)?2:0),0);
-      return {...item,match,score};
-    }).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,10);
+  const results = rankSearchResults(searchIndexData, query, isTurkish ? 'tr' : 'en');
 
   if (!results.length) {
     searchResultsList.innerHTML = `<li class="search-result-empty">${isTurkish ? 'Eşleşen sonuç bulunamadı.' : 'No matching results found.'}</li>`;
     selectedResultIndex = -1;
     return;
   }
-
-  // Calculate relative base
-
 
   searchResultsList.innerHTML = results.map((item, idx) => {
     const itemHref = new URL(item.url+(item.match?'#'+item.match.id:''), publicAssetRoot).href;

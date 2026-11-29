@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="MESA V4 Retrieval — Search Lanes, RRF and Evidence">
   <meta name="twitter:description" content="Explore vector, BM25, assertion and bounded graph retrieval, exact RRF semantics, provenance and context limits in MESA Core v0.9.4.">
   <meta name="twitter:image" content="https://mesamemory.dev/og-image.png?v=9af4302fa17b">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mesamemory.dev/#website","name":"MESA","url":"https://mesamemory.dev/","inLanguage":["en","tr"],"description":"MESA turns large document collections into lasting memory for AI applications and gives your model the right context. Try it locally with a step-by-step guide."},{"@type":"WebPage","@id":"https://mesamemory.dev/retrieval/#webpage","url":"https://mesamemory.dev/retrieval/","name":"MESA V4 Retrieval — Search Lanes, RRF and Evidence","description":"Explore vector, BM25, assertion and bounded graph retrieval, exact RRF semantics, provenance and context limits in MESA Core v0.9.4.","inLanguage":"en","isPartOf":{"@id":"https://mesamemory.dev/#website"},"about":{"@id":"https://mesamemory.dev/#software"}},{"@type":"SoftwareSourceCode","@id":"https://mesamemory.dev/#software","name":"Memory Engine for Structured Agents","alternateName":"MESA","description":"MESA turns large document collections into lasting memory for AI applications and gives your model the right context. Try it locally with a step-by-step guide.","codeRepository":"https://github.com/Yasou13/MESA","license":"https://github.com/Yasou13/MESA/blob/67c9015c5c0feaaa0e88e9dad62f8bb48a09b53a/LICENSE","url":"https://mesamemory.dev/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://mesamemory.dev/#website","name":"MESA","url":"https://mesamemory.dev/","inLanguage":["en","tr"],"description":"MESA turns large document collections into lasting memory for AI applications and gives your model the right context. Try it locally with a step-by-step guide."},{"@type":"WebPage","@id":"https://mesamemory.dev/retrieval/#webpage","url":"https://mesamemory.dev/retrieval/","name":"MESA V4 Retrieval — Search Lanes, RRF and Evidence","description":"Explore vector, BM25, assertion and bounded graph retrieval, exact RRF semantics, provenance and context limits in MESA Core v0.9.4.","inLanguage":"en","isPartOf":{"@id":"https://mesamemory.dev/#website"},"about":{"@id":"https://mesamemory.dev/#software"}},{"@type":"SoftwareSourceCode","@id":"https://mesamemory.dev/#software","name":"Memory Engine for Structured Agents","alternateName":"MESA","version":"0.10.0","description":"MESA turns large document collections into lasting memory for AI applications and gives your model the right context. Try it locally with a step-by-step guide.","codeRepository":"https://github.com/Yasou13/MESA","license":"https://github.com/Yasou13/MESA/blob/67c9015c5c0feaaa0e88e9dad62f8bb48a09b53a/LICENSE","url":"https://mesamemory.dev/"}]}</script>
   <link rel="icon" href="../favicon.ico?v=72f1e22f34bf" sizes="32x32">
   <link rel="icon" href="../favicon.svg?v=c54e33ae15fa" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png?v=9af4302fa17b">
@@ -94,7 +94,7 @@
   </section>
 
   <section class="section">
-    <h2>Three lanes, two on by default.</h2>
+    <h2>Search signals and defaults.</h2>
     <div class="editorial-rows">
       <article><h3>Vector · semantic similarity</h3><p>Does this assertion mean something close to the query? When an embedding model is enabled, compatible query embeddings search the LanceDB projection, prefiltered by tenant, dataset and agent and checked against SQLite.</p></article>
       <article><h3>BM25 · passage and citation</h3><p>Does the evidence text contain useful terms or a scoped citation? FTS5 ranks passages with 5-character prefix matching for longer words; exact citation lookup contributes within the lane. Undated dataset-wide searches use a persistent per-dataset index.</p></article>
@@ -203,7 +203,7 @@ k = 60 · vector = 8.0 · BM25 = 1.0 · assertion = 0.0 · rank starts at 1</cod
       <div class="footer-wordmark" aria-hidden="true"></div>
     </footer>
 </main>
-  <script src="../app.js?v=bfc5b0414e06"></script>
+  <script src="../app.js?v=9635ba2bcc9a"></script>
 
 </body>
 </html>

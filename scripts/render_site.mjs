@@ -1169,17 +1169,19 @@ function renderHubEntry(entry) {
 }
 
 function notFound() {
+  const tr = currentLanguage === 'tr';
   return `
-    ${header()}
+    ${hubChrome(header())}
     <main id="main-content" class="not-found">
       <div>
-        <p class="eyebrow">404 · ROUTE NOT FOUND / SAYFA BULUNAMADI</p>
-        <h1>This memory does not exist.<br><em>Bu hafıza mevcut değil.</em></h1>
-        <p>The page may have moved. Sayfa taşınmış olabilir.</p>
+        <p class="eyebrow">404 · ${tr ? 'SAYFA BULUNAMADI' : 'PAGE NOT FOUND'}</p>
+        <h1>${tr ? 'Sayfa bulunamadı.' : 'Page not found.'}</h1>
+        <p>${tr ? 'Sayfa taşınmış olabilir.' : 'The page may have moved.'}</p>
+        ${tr ? '' : '<noscript><p lang="tr">Sayfa bulunamadı. Sayfa taşınmış olabilir.</p></noscript>'}
         <div class="actions">
-          ${cta('English home', route())}
-          ${cta('Türkçe ana sayfa', `${route()}tr/`, 'secondary')}
-          ${cta('Open docs', route('docs/'), 'secondary')}
+          ${cta(tr ? 'Ana sayfa' : 'English home', route())}
+          ${tr ? '' : cta('Türkçe ana sayfa', route('tr/'), 'secondary')}
+          ${cta(tr ? 'Belgelere gidin' : 'Open docs', route('docs/'), 'secondary')}
           ${cta('GitHub', repos.core, 'text', true)}
         </div>
       </div>
@@ -1402,6 +1404,7 @@ function documentShell({ title, description, canonical, content, assetBase, lang
         '@id': `${siteUrl}#software`,
         name: project.fullName,
         alternateName: project.name,
+        version: project.version,
         description: siteDescription,
         codeRepository: repos.core,
         license: projectLicenseUrl,
@@ -1816,19 +1819,25 @@ for (const language of ['en', 'tr']) {
 }
 fs.mkdirSync(path.join(outputDirectory, 'examples'), {recursive: true});
 fs.copyFileSync(path.join(repositoryRoot, 'content/examples/first-search.json'), path.join(outputDirectory, 'examples/first-search.json'));
-writeSearchIndex(outputDirectory);
+writeSearchIndex(outputDirectory, benchmarkCatalog);
+
+currentPage = siteData.pages.home;
+assetBase = basePath;
+currentLanguage = 'tr';
+base = `${basePath}tr/`;
+alternateHref = basePath;
+const turkishNotFound = JSON.stringify(notFound()).replaceAll('<', '\\u003c');
 
 base = basePath;
-assetBase = basePath;
 currentLanguage = 'en';
-currentPage = siteData.pages.home;
 alternateHref = `${basePath}tr/`;
 fs.mkdirSync(outputDirectory, { recursive: true });
 fs.writeFileSync(path.join(outputDirectory, '404.html'), documentShell({
   title: 'Page Not Found — MESA',
   description: 'The requested MESA ecosystem page could not be found.',
   canonical: `${siteUrl}404.html`,
-  content: notFound(),
+  content: `<div id="not-found-page">${notFound()}</div>
+<script type="application/json" id="not-found-tr">${turkishNotFound}</script>`,
   assetBase: basePath,
   language: 'en',
   noIndex: true

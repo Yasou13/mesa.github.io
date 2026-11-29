@@ -11,7 +11,7 @@ category: "Document Memory"
 tags: ["document-search", "provenance", "mesa-core"]
 author: "MESA contributors"
 publishedAt: "2026-11-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-11-29"
 readingMinutes: 7
 status: "published"
 indexable: true
@@ -21,13 +21,12 @@ seoDescription: "Metin belgelerini MESA Core’a ekleyin, yerelde arayın, yeni 
 
 ## 1. Gerekenleri kontrol edin
 
-- Python 3.11 veya daha yenisi
-- Linux, macOS veya WSL
-- UTF-8 metin dosyaları. PDF ve Word dosyalarını önce metne dönüştürün.
+- Linux’ta Python 3.11 veya üzeri, Apple silicon macOS ve Windows 10/11’de Python 3.12–3.14. Aşağıdaki komutlar Bash içindir. Windows’ta [yerel PowerShell adımlarına](/get-started/) bakın.
+- Örnek bir UTF-8 metin dosyası kullanır. MESA ayrıca metin katmanlı PDF, DOCX, UYAP UDF, XLSX ve Markdown kabul eder.
 
 Bu rehber sözcük aramasını kullanır, bu yüzden model hesabı gerekmez. MESA Core alfa aşamasındadır ve canlı kullanıma hazır değildir.
 
-24 Kasım 2026’da PyPI’daki `mesa-memory` 0.9.5 ile, Python 3.14 üzerinde denendi. Belge kimlikleriniz farklı olabilir.
+Aşağıdaki örnek çıktı, Python 3.14 üzerinde `mesa-memory` 0.9.5 ile kaydedildi. Kurulum komutu 0.10.0’ı sabitler. Belge kimlikleriniz farklı olabilir.
 
 ## 2. MESA Core’u kurup başlatın
 
@@ -142,10 +141,10 @@ Sorgularda Türkçe harfler önemlidir. 0.9.5 üzerindeki denememizde `YARGITAY`
 : Hayır. Sözcük araması modelsiz çalışır. Anlam tabanlı arama gerekirse sonra model sağlayıcısı ekleyin.
 
 **PDF dosyalarını doğrudan ekleyebilir miyim?**
-: CLI UTF-8 metin dosyalarını okur; PDF ve Word dosyalarını önce dönüştürün.
+: Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin veya Markdown dosyalarını `mesa add` ile ekleyin.
 
 **MESA son yanıtı yazar mı?**
-: Hayır. Kaynak metni döndürür. Yanıtı uygulamanız ve dil modeli yazar.
+: Arama kaynak metni döndürür. Atıflı yanıt için `mesa setup` ile sohbet modeli ayarlayıp `mesa ask` kullanın.
 
 ## Kaynaklar
 

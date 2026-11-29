@@ -105,6 +105,6 @@ Read the method, examples and limits in [Why BM25 Struggles With Turkish](/resea
 
 ## Sources and further reading
 
-1. [Manning, Raghavan & Schütze · Okapi BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+1. [Manning, Raghavan & Schütze · Okapi BM25](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 2. [SQLite · FTS5 reference](https://www.sqlite.org/fts5.html)
 

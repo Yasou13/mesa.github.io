@@ -11,7 +11,7 @@ category: "Document Memory"
 tags: ["document-search", "provenance", "mesa-core"]
 author: "MESA contributors"
 publishedAt: "2026-11-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-11-29"
 readingMinutes: 7
 status: "published"
 indexable: true
@@ -21,13 +21,12 @@ seoDescription: "Add text documents to MESA Core, search them locally, update a 
 
 ## 1. Check what you need
 
-- Python 3.11 or newer
-- Linux, macOS or WSL
-- UTF-8 text files. Convert PDF and Word files to text first.
+- Python 3.11 or later on Linux, or Python 3.12–3.14 on Apple silicon macOS or Windows 10/11. The commands below use Bash. See [the native PowerShell quickstart](/get-started/) for Windows.
+- The example uses a UTF-8 text file. MESA also accepts text-layer PDF, DOCX, UYAP UDF, XLSX and Markdown.
 
 This guide uses word search, so it needs no model account. MESA Core is alpha software and is not ready for production use.
 
-Checked against `mesa-memory` 0.9.5 from PyPI on 24 November 2026, on Python 3.14. Your document IDs can differ.
+The example output below was recorded with `mesa-memory` 0.9.5 on Python 3.14. The install command pins 0.10.0. Your document IDs can differ.
 
 ## 2. Install and start MESA Core
 
@@ -146,10 +145,10 @@ Turkish letters matter in queries. In our test on 0.9.5, `YARGITAY` and `sözle�
 : No. Word search works without a model. Add a model provider later if you need meaning-based search.
 
 **Can I add PDF files directly?**
-: The CLI reads UTF-8 text files, so convert PDF and Word files first.
+: Use `mesa add` with text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text or Markdown.
 
 **Does MESA write the final answer?**
-: No. It returns source text. Your application and language model write the answer.
+: Search returns source text. Set up a chat model with `mesa setup` to get an answer with citations from `mesa ask`.
 
 ## Sources
 

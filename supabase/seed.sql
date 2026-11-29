@@ -728,7 +728,7 @@ Read the method, examples and limits in [Why BM25 Struggles With Turkish](/resea
 
 ## Sources and further reading
 
-1. [Manning, Raghavan & Schütze · Okapi BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+1. [Manning, Raghavan & Schütze · Okapi BM25](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 2. [SQLite · FTS5 reference](https://www.sqlite.org/fts5.html)
 
 ', ARRAY['BM25', 'IDF', 'tokenization', 'FTS5', 'lexical', 'sözcüksel', 'Türkçe', 'tokenizasyon']::text[], 'MESA contributors', 7, 'published', 'BM25: why a rare word can beat repeated words — MESA Learn', 'Work through term frequency, rarity and length normalization. Tune tokenization and field weights before chasing a larger model.', true, '2026-10-17T00:00:00Z', '2026-10-17T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -814,7 +814,7 @@ Yöntem, örnekler ve sınırlar için [Türkçe Metinlerde BM25 Neden Zorlanır
 
 ## Kaynaklar ve ileri okuma
 
-1. [Manning, Raghavan & Schütze · Okapi BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+1. [Manning, Raghavan & Schütze · Okapi BM25](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 2. [SQLite · FTS5 reference](https://www.sqlite.org/fts5.html)
 
 ', ARRAY['BM25', 'IDF', 'tokenization', 'FTS5', 'lexical', 'sözcüksel', 'Türkçe', 'tokenizasyon']::text[], 'MESA contributors', 7, 'published', 'BM25: bir sözcük ne zaman daha önemli olur? — MESA', 'Sözcük sıklığının, nadirliğin ve belge uzunluğunun sıralamayı nasıl etkilediğini hesaplayın. Modeli büyütmeden önce metnin nasıl işlendiğini inceleyin.', true, '2026-10-17T00:00:00Z', '2026-10-17T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -1921,7 +1921,7 @@ The system retrieved every relevant item but ranked an irrelevant one first. Rec
 
 *A higher average can conceal regressions in identifiers, language or authorization.*
 
-Compare per-query changes and useful slices: identifier versus paraphrase, short versus long source, language and source age. Report uncertainty when sample size permits, and retain the raw query-level results. BEIR demonstrates evaluation across heterogeneous retrieval tasks; reuse its discipline, not its scores as your own. [BEIR](https://arxiv.org/abs/2104.08663), [IR evaluation](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html).
+Compare per-query changes and useful slices: identifier versus paraphrase, short versus long source, language and source age. Report uncertainty when sample size permits, and retain the raw query-level results. BEIR demonstrates evaluation across heterogeneous retrieval tasks; reuse its discipline, not its scores as your own. [BEIR](https://arxiv.org/abs/2104.08663), [IR evaluation](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195).
 
 > [!NOTE]
 > **What we measured in MESA**
@@ -1939,7 +1939,7 @@ Measure end-to-end retrieval and stage timings separately. Declare hardware, cor
 
 ## Sources and further reading
 
-1. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+1. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 2. [Thakur et al. (2021) · BEIR](https://arxiv.org/abs/2104.08663)
 
 ', ARRAY['evaluation', 'MRR', 'nDCG', 'recall', 'precision', 'benchmark', 'latency', 'değerlendirme', 'gecikme']::text[], 'MESA contributors', 5, 'published', 'Evaluate retrieval: recall, MRR, nDCG and latency — MESA Learn', 'Calculate ranking metrics on a judged list, separate quality from speed, and design an experiment that does not grade its own training examples.', true, '2026-10-17T00:00:00Z', '2026-10-17T00:00:00Z', '2026-10-18T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -1980,7 +1980,7 @@ Sistem bütün ilgili öğeleri bulmuş, ancak ilgisiz bir öğeyi ilk sıraya k
 
 *Daha yüksek ortalama kimlik, dil veya yetkilendirme gerilemesini gizleyebilir.*
 
-Değişimi sorgu başına ve anlamlı alt gruplarda inceleyin: kimlik araması veya farklı ifade, kısa veya uzun kaynak, dil ve kaynak yaşı. Örneklem uygunsa belirsizliği raporlayın ve ham sonuçları koruyun. BEIR, farklı görevleri birlikte değerlendirmeye örnektir. O çalışmanın puanını kendi başarınız gibi kullanmak yerine değerlendirme yaklaşımından yararlanın. [BEIR](https://arxiv.org/abs/2104.08663) [IR değerlendirme](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+Değişimi sorgu başına ve anlamlı alt gruplarda inceleyin: kimlik araması veya farklı ifade, kısa veya uzun kaynak, dil ve kaynak yaşı. Örneklem uygunsa belirsizliği raporlayın ve ham sonuçları koruyun. BEIR, farklı görevleri birlikte değerlendirmeye örnektir. O çalışmanın puanını kendi başarınız gibi kullanmak yerine değerlendirme yaklaşımından yararlanın. [BEIR](https://arxiv.org/abs/2104.08663) [IR değerlendirme](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 
 > [!NOTE]
 > **MESA’da ne ölçtük?**
@@ -1998,7 +1998,7 @@ Aramanın toplam süresini ve her aşamasını ayrı ölçün. Donanımı, veri 
 
 ## Kaynaklar ve ileri okuma
 
-1. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+1. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 2. [Thakur et al. (2021) · BEIR](https://arxiv.org/abs/2104.08663)
 
 ', ARRAY['evaluation', 'MRR', 'nDCG', 'recall', 'precision', 'benchmark', 'latency', 'değerlendirme', 'gecikme']::text[], 'MESA contributors', 5, 'published', 'Arama kalitesini ölçmek: Recall, MRR, nDCG ve hız — MESA', 'Etiketli bir sonuç listesinde ölçümleri hesaplayın. Kaliteyle hızı ayrı değerlendirin ve ayar yaparken kullandığınız sorulardan bağımsız bir test hazırlayın.', true, '2026-10-17T00:00:00Z', '2026-10-17T00:00:00Z', '2026-10-18T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -2129,7 +2129,7 @@ The 0.75 scores come from four invented queries, so they teach the calculation a
 ## Sources and further reading
 
 1. [SQLite · FTS5 reference](https://www.sqlite.org/fts5.html)
-2. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+2. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 3. [MESA Core v0.9.5 · Architecture and limitations](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/architecture-v4.md)
 
 ', ARRAY['Python', 'SQLite', 'FTS5', 'lab', 'tutorial', 'uygulama', 'laboratuvar', 'kod']::text[], 'MESA contributors', 7, 'published', 'Build a small search lab, without an LLM — MESA Learn', 'Run a complete Python/SQLite example, predict its results and add a judged regression case. Connect the course concepts to an inspectable program.', true, '2026-10-18T00:00:00Z', '2026-10-18T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -2260,7 +2260,7 @@ Malformed query: []
 ## Kaynaklar ve ileri okuma
 
 1. [SQLite · FTS5 reference](https://www.sqlite.org/fts5.html)
-2. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+2. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 3. [MESA Core v0.9.5 · Architecture and limitations](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/architecture-v4.md)
 
 ', ARRAY['Python', 'SQLite', 'FTS5', 'lab', 'tutorial', 'uygulama', 'laboratuvar', 'kod']::text[], 'MESA contributors', 7, 'published', 'Dil modeli olmadan küçük bir arama sistemi kurun — MESA', 'Python ve SQLite ile tam bir örnek çalıştırın. Sonucu tahmin edin, değişiklikler yapın ve daha önce çalışan davranışları koruyan testler ekleyin.', true, '2026-10-18T00:00:00Z', '2026-10-18T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -3016,7 +3016,7 @@ The second 0.9.4 read happened because the first run did not use the release def
 
 1. [SQLite FTS5 documentation](https://www.sqlite.org/fts5.html)
 2. [MESA 0.9.4 changelog](https://github.com/Yasou13/MESA/blob/v0.9.4/CHANGELOG.md)
-3. [Manning, Raghavan and Schütze: Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+3. [Manning, Raghavan and Schütze: Introduction to Information Retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 
 ', ARRAY['benchmark', 'evaluation', 'turkish', 'legal-search']::text[], 'MESA contributors', 9, 'published', 'How We Built a Turkish Legal Retrieval Benchmark', 'How MESA rebuilt 246 Turkish legal questions into benchmark v2, how runs are scored, and why its test split is no longer an independent holdout.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
 INSERT INTO public.articles (slug, type, language, title, subtitle, summary, short_answer, body_markdown, tags, author, reading_minutes, status, seo_title, seo_description, indexable, published_at, created_at, updated_at) VALUES ('turkish-legal-benchmark-v2', 'research', 'tr', 'Türkçe Hukuk Arama Benchmark’ı Nasıl Kurulur?', 'Neyi yeniden kurduk, nasıl puanlıyoruz, nerede eksik kalıyor?', 'Benchmark v2, eski 246 soruyu birebir kanıtlı 128 dev ve 173 test sorusuna dönüştürdü. Test bölümü altı kez okunduğu için ana sonuçlarımız dev bölümünden gelir.', '', '## Benchmark’ı nasıl kurduk?
@@ -3133,7 +3133,7 @@ Altı çalıştırma bir test bölümünü okudu. Yukarıdaki süreç yanlışl�
 
 1. [SQLite FTS5 belgeleri](https://www.sqlite.org/fts5.html)
 2. [MESA 0.9.4 değişiklik günlüğü](https://github.com/Yasou13/MESA/blob/v0.9.4/CHANGELOG.md)
-3. [Manning, Raghavan ve Schütze: Introduction to Information Retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+3. [Manning, Raghavan ve Schütze: Introduction to Information Retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 
 ', ARRAY['benchmark', 'evaluation', 'turkish', 'legal-search']::text[], 'MESA contributors', 9, 'published', 'Türkçe Hukuk Arama Benchmark’ı Nasıl Kurulur?', 'MESA’nın 246 hukuk sorusunu nasıl yeniden kurduğunu, sonuçları nasıl puanladığını ve test bölümünün neden bağımsız sayılmadığını okuyun.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
 INSERT INTO public.articles (slug, type, language, title, subtitle, summary, short_answer, body_markdown, tags, author, reading_minutes, status, seo_title, seo_description, indexable, published_at, created_at, updated_at) VALUES ('deleting-code-mesa-0-9-4', 'research', 'en', 'What We Deleted From MESA, and Why', 'Removing two subsystems without changing a search rank', 'MESA 0.9.4 removed the legacy pre-V4 node store and model-based fact merging. Runtime Python fell from 48,591 to 42,541 lines, and dev search ranks stayed identical after each removal.', '', '## What did we remove from MESA?
@@ -3710,7 +3710,7 @@ The [0.9.4 quality post](/research/what-improved-search-in-0-9-4/) shows that la
 ## Sources
 
 1. [SQLite FTS5 documentation](https://www.sqlite.org/fts5.html)
-2. [Manning, Raghavan and Schütze: Okapi BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+2. [Manning, Raghavan and Schütze: Okapi BM25](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 3. [MESA 0.9.4 changelog](https://github.com/Yasou13/MESA/blob/v0.9.4/CHANGELOG.md)
 
 ', ARRAY['bm25', 'turkish', 'tokenization', 'legal-search']::text[], 'MESA contributors', 8, 'published', 'Why BM25 Struggles With Turkish', 'Turkish suffixes split one word into many index terms. We measured the problem on legal text and what 5-character prefix matching actually fixed.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -3828,7 +3828,7 @@ Modeller kapalıyken ortak depoda önek eşleştirme, dev Hit@5’i 50/112’den
 ## Kaynaklar
 
 1. [SQLite FTS5 belgeleri](https://www.sqlite.org/fts5.html)
-2. [Manning, Raghavan ve Schütze: Okapi BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html)
+2. [Manning, Raghavan ve Schütze: Okapi BM25](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=269)
 3. [MESA 0.9.4 değişiklik günlüğü](https://github.com/Yasou13/MESA/blob/v0.9.4/CHANGELOG.md)
 
 ', ARRAY['bm25', 'turkish', 'tokenization', 'legal-search']::text[], 'MESA contributors', 8, 'published', 'Türkçe Metinlerde BM25 Neden Zorlanır?', 'Türkçe ekler tek sözcüğü onlarca dizin terimine böler. Sorunu hukuk metinlerinde ölçtük ve 5 karakterlik önek eşleştirmenin etkisini gösterdik.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
@@ -4218,13 +4218,12 @@ Diğer durumlar için [MESA Lore sorun giderme](/docs/lore/troubleshooting/) say
 ', ARRAY['codex-cli', 'agent-memory', 'mcp']::text[], 'MESA contributors', 6, 'published', 'Codex CLI için MCP Hafızası Nasıl Kurulur? — MESA', 'Codex CLI’a yerel MCP hafıza sunucusu ekleyin, hook’ları onaylayın ve proje kurallarını AGENTS.md’de tutarken eski oturumları arayın.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
 INSERT INTO public.articles (slug, type, language, title, subtitle, summary, short_answer, body_markdown, tags, author, reading_minutes, status, seo_title, seo_description, indexable, published_at, created_at, updated_at) VALUES ('source-backed-document-search', 'guide', 'en', 'How do you build source-backed document search?', '', 'Add a document with a source reference, search it locally, update it and check that results come from the current revision.', 'Install MESA Core, start the local server, add each text file with a stable --source value and search with mesa search. Results return the matching text and document ID, so you can check the answer against its source.', '## 1. Check what you need
 
-- Python 3.11 or newer
-- Linux, macOS or WSL
-- UTF-8 text files. Convert PDF and Word files to text first.
+- Python 3.11 or later on Linux, or Python 3.12–3.14 on Apple silicon macOS or Windows 10/11. The commands below use Bash. See [the native PowerShell quickstart](/get-started/) for Windows.
+- The example uses a UTF-8 text file. MESA also accepts text-layer PDF, DOCX, UYAP UDF, XLSX and Markdown.
 
 This guide uses word search, so it needs no model account. MESA Core is alpha software and is not ready for production use.
 
-Checked against `mesa-memory` 0.9.5 from PyPI on 24 November 2026, on Python 3.14. Your document IDs can differ.
+The example output below was recorded with `mesa-memory` 0.9.5 on Python 3.14. The install command pins 0.10.0. Your document IDs can differ.
 
 ## 2. Install and start MESA Core
 
@@ -4343,10 +4342,10 @@ Turkish letters matter in queries. In our test on 0.9.5, `YARGITAY` and `sözle�
 : No. Word search works without a model. Add a model provider later if you need meaning-based search.
 
 **Can I add PDF files directly?**
-: The CLI reads UTF-8 text files, so convert PDF and Word files first.
+: Use `mesa add` with text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text or Markdown.
 
 **Does MESA write the final answer?**
-: No. It returns source text. Your application and language model write the answer.
+: Search returns source text. Set up a chat model with `mesa setup` to get an answer with citations from `mesa ask`.
 
 ## Sources
 
@@ -4354,16 +4353,15 @@ Turkish letters matter in queries. In our test on 0.9.5, `YARGITAY` and `sözle�
 2. [MESA Core · CLI reference](docs/core/cli-reference/)
 3. [mesa-memory 0.9.5 on PyPI](https://pypi.org/project/mesa-memory/0.9.5/)
 
-', ARRAY['document-search', 'provenance', 'mesa-core']::text[], 'MESA contributors', 7, 'published', 'How to Build Source-Backed Document Search — MESA', 'Add text documents to MESA Core, search them locally, update a revision and verify that each result points back to its source.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
+', ARRAY['document-search', 'provenance', 'mesa-core']::text[], 'MESA contributors', 7, 'published', 'How to Build Source-Backed Document Search — MESA', 'Add text documents to MESA Core, search them locally, update a revision and verify that each result points back to its source.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-29T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
 INSERT INTO public.articles (slug, type, language, title, subtitle, summary, short_answer, body_markdown, tags, author, reading_minutes, status, seo_title, seo_description, indexable, published_at, created_at, updated_at) VALUES ('source-backed-document-search', 'guide', 'tr', 'Kaynak gösteren belge araması nasıl kurulur?', '', 'Belgeyi kaynak bilgisiyle ekleyin, yerelde arayın, güncelleyin ve sonuçların geçerli sürümden geldiğini kontrol edin.', 'MESA Core’u kurun, yerel sunucuyu başlatın, her metin dosyasını sabit bir --source değeriyle ekleyin ve mesa search ile arayın. Sonuçlar eşleşen metni ve belge kimliğini döndürür; böylece yanıtı kaynağıyla kontrol edebilirsiniz.', '## 1. Gerekenleri kontrol edin
 
-- Python 3.11 veya daha yenisi
-- Linux, macOS veya WSL
-- UTF-8 metin dosyaları. PDF ve Word dosyalarını önce metne dönüştürün.
+- Linux’ta Python 3.11 veya üzeri, Apple silicon macOS ve Windows 10/11’de Python 3.12–3.14. Aşağıdaki komutlar Bash içindir. Windows’ta [yerel PowerShell adımlarına](/get-started/) bakın.
+- Örnek bir UTF-8 metin dosyası kullanır. MESA ayrıca metin katmanlı PDF, DOCX, UYAP UDF, XLSX ve Markdown kabul eder.
 
 Bu rehber sözcük aramasını kullanır, bu yüzden model hesabı gerekmez. MESA Core alfa aşamasındadır ve canlı kullanıma hazır değildir.
 
-24 Kasım 2026’da PyPI’daki `mesa-memory` 0.9.5 ile, Python 3.14 üzerinde denendi. Belge kimlikleriniz farklı olabilir.
+Aşağıdaki örnek çıktı, Python 3.14 üzerinde `mesa-memory` 0.9.5 ile kaydedildi. Kurulum komutu 0.10.0’ı sabitler. Belge kimlikleriniz farklı olabilir.
 
 ## 2. MESA Core’u kurup başlatın
 
@@ -4478,10 +4476,10 @@ Sorgularda Türkçe harfler önemlidir. 0.9.5 üzerindeki denememizde `YARGITAY`
 : Hayır. Sözcük araması modelsiz çalışır. Anlam tabanlı arama gerekirse sonra model sağlayıcısı ekleyin.
 
 **PDF dosyalarını doğrudan ekleyebilir miyim?**
-: CLI UTF-8 metin dosyalarını okur; PDF ve Word dosyalarını önce dönüştürün.
+: Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin veya Markdown dosyalarını `mesa add` ile ekleyin.
 
 **MESA son yanıtı yazar mı?**
-: Hayır. Kaynak metni döndürür. Yanıtı uygulamanız ve dil modeli yazar.
+: Arama kaynak metni döndürür. Atıflı yanıt için `mesa setup` ile sohbet modeli ayarlayıp `mesa ask` kullanın.
 
 ## Kaynaklar
 
@@ -4493,7 +4491,7 @@ Sorgularda Türkçe harfler önemlidir. 0.9.5 üzerindeki denememizde `YARGITAY`
 > **MESA’da ne ölçtük?**
 > Arama sonuçları çıkarılmış hukuki öğeler taşıyabilir. [Bu çıkarıcıyı](/research/turkish-legal-citation-extraction/) 150 etiketli parçada ölçtük (MESA 0.9.4): 357 doğru öğe, 25 yanlış sonuç, 18 eksik.
 
-', ARRAY['document-search', 'provenance', 'mesa-core']::text[], 'MESA contributors', 7, 'published', 'Kaynak Gösteren Belge Araması Nasıl Kurulur? — MESA', 'Metin belgelerini MESA Core’a ekleyin, yerelde arayın, yeni sürüm yükleyin ve her sonucun kaynağına bağlandığını doğrulayın.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-24T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
+', ARRAY['document-search', 'provenance', 'mesa-core']::text[], 'MESA contributors', 7, 'published', 'Kaynak Gösteren Belge Araması Nasıl Kurulur? — MESA', 'Metin belgelerini MESA Core’a ekleyin, yerelde arayın, yeni sürüm yükleyin ve her sonucun kaynağına bağlandığını doğrulayın.', true, '2026-11-23T00:00:00Z', '2026-11-23T00:00:00Z', '2026-11-29T00:00:00Z') ON CONFLICT (slug, language) DO UPDATE SET title = EXCLUDED.title, body_markdown = EXCLUDED.body_markdown, updated_at = timezone('utc'::text, now());
 INSERT INTO public.articles (slug, type, language, title, subtitle, summary, short_answer, body_markdown, tags, author, reading_minutes, status, seo_title, seo_description, indexable, published_at, created_at, updated_at) VALUES ('measure-search-quality', 'guide', 'en', 'How do you measure search quality with Recall and MRR?', '', 'Create a small judged question set, record where the right document appears and compare two search settings.', 'Write real questions, mark the correct document for each and record its rank before and after a change. Recall@5 shows how often it appears in the top five. MRR shows how close to the top it appears.', '## 1. Write a small question set
 
 Start with 20 to 50 questions from real use, then grow the set. Include exact terms, natural wording and questions with no answer in the documents.

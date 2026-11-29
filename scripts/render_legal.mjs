@@ -23,7 +23,7 @@ export function legalPage(kind, { header, footer, language, base, legal = {} }) 
   const field = (key, en, turkish) => legal[key] ? escapeHtml(legal[key]) : todo(L(en, turkish));
   const controller = field('controllerName', 'Data controller name', 'Veri sorumlusu adı / unvanı');
   const address = field('controllerAddress', 'Postal address', 'Posta adresi');
-  const email = legal.contactEmail ? `<a href="mailto:${escapeHtml(legal.contactEmail)}">${escapeHtml(legal.contactEmail)}</a>` : todo(L('Contact email', 'Başvuru e-postası'));
+  const email = legal.contactEmail ? `<!--email_off--><a href="mailto:${escapeHtml(legal.contactEmail)}">${escapeHtml(legal.contactEmail)}</a><!--/email_off-->` : todo(L('Contact email', 'Başvuru e-postası'));
   // KEP is optional: when site-data has none, the KEP row and the KEP application route are left out.
   const kep = legal.kep ? escapeHtml(legal.kep) : null;
   const city = field('city', 'City', 'Şehir');

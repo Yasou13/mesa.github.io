@@ -10,6 +10,7 @@ They show the request shape; they are not captured server responses.
 
 from __future__ import annotations
 
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -18,11 +19,13 @@ SPEC = json.loads((ROOT / "content/docs/openapi-0.10.0.json").read_text(encoding
 SCHEMAS = SPEC["components"]["schemas"]
 
 # Placeholder values that match the IDs used throughout the quickstart.
+PASSAGE = "The archive opens at nine on weekdays."
+SPAN = {"start": 0, "end": len(PASSAGE)}
 NAMED = {
     "tenant_id": "docs-tenant", "workspace_id": "docs-workspace", "dataset_id": "docs-dataset",
     "agent_id": "docs-agent", "session_id": "<session_id>", "document_id": "archive-hours",
     "revision_id": "revision-1", "chunk_id": "chunk-1", "title": "Archive opening hours",
-    "source_ref": "demo://archive-hours", "content": "The archive opens at nine on weekdays.",
+    "source_ref": "demo://archive-hours", "content": PASSAGE, "content_sha256": sha256(PASSAGE.encode()).hexdigest(),
     "query": "When does the archive open?", "question": "When does the archive open?",
     "mutation_id": "<mutation_id>", "operation_id": "<operation_id>",
 }
@@ -43,6 +46,20 @@ REQUEST_EXAMPLES = {
         "model": "mesa",
         "messages": [{"role": "user", "content": NAMED["question"]}],
     },
+}
+
+# Include source offsets even where the response schema allows them to be omitted.
+RESPONSE_FIELDS = {
+    "V4AskCitation": ("document_id", "revision_id", "revision_number", "chunk_id", "span"),
+    "V4SearchResultItem": ("document_id", "revision_id", "revision_number", "chunk_id", "span"),
+}
+RESPONSE_VALUES = {
+    "V4CitationSpan": SPAN,
+    "V4DocumentTextResponse": {**SPAN, "total_length": len(PASSAGE), "text": PASSAGE, "status": "ACTIVE"},
+    "V4AskResponse": {"answer": PASSAGE, "not_found": False},
+    "V4DocumentStatusResponse": {"status": "ACTIVE", "created_at": "2026-11-29T00:00:00Z"},
+    "V4DocumentRevisionStatus": {"status": "ACTIVE", "created_at": "2026-11-29T00:00:00Z",
+                                 "stage": "active", "total_chunks": 1, "chunks_by_state": {"COMMITTED": 1}},
 }
 
 GROUPS = [
@@ -170,33 +187,48 @@ def type_name(schema: dict) -> str:
     return kind
 
 
-def example(schema: dict, name: str = "", depth: int = 0, required_only: bool = True):
-    if "examples" in schema and schema["examples"]:
+def example(schema: dict, name: str = "", *, response: bool = False):
+    if schema.get("examples"):
         return schema["examples"][0]
-    if name in NAMED:
-        return NAMED[name]
     schema = non_null(schema)
-    if "examples" in schema and schema["examples"]:
+    if schema.get("examples"):
         return schema["examples"][0]
-    if "default" in schema and schema["default"] not in ("", None):
-        return schema["default"]
+    if "const" in schema:
+        return schema["const"]
     if "enum" in schema:
         return schema["enum"][0]
+    if name in NAMED:
+        return NAMED[name]
+    if schema.get("default") is not None:
+        default = schema["default"]
+        if not isinstance(default, str) or len(default) >= schema.get("minLength", 0):
+            return default
     kind = schema.get("type")
     if kind == "object" or "properties" in schema:
-        if depth > 2:
-            return {}
         props = schema.get("properties", {})
-        keys = schema.get("required", []) if required_only and schema.get("required") else list(props)[:6]
-        return {key: example(props[key], key, depth + 1, required_only) for key in keys if key in props}
+        title = schema.get("title", "")
+        values = RESPONSE_VALUES.get(title, {}) if response else {}
+        fields = set(schema.get("required", []))
+        if response:
+            fields.update(RESPONSE_FIELDS.get(title, ()))
+            fields.update(values)
+        return {
+            key: values[key] if key in values else example(field, key, response=response)
+            for key, field in props.items() if key in fields
+        }
     if kind == "array":
-        return [example(schema.get("items", {}), name, depth + 1, required_only)]
+        count = max(1, schema.get("minItems", 0))
+        return [example(schema.get("items", {}), name, response=response) for _ in range(count)]
     if kind == "integer":
         return int(schema.get("minimum", 1))
     if kind == "number":
-        return 0.5
+        return schema.get("minimum", 0.5)
     if kind == "boolean":
         return True
+    if kind == "null":
+        return None
+    if schema.get("format") == "date-time":
+        return "2026-11-29T00:00:00Z"
     return "string"
 
 
@@ -256,7 +288,7 @@ def render(lang: str) -> str:
             ok = next((r for c, r in responses.items() if c.startswith("2")), None)
             schema = ok and ok.get("content", {}).get("application/json", {}).get("schema")
             if schema and "$ref" in schema:
-                lines += [f"*{L['example']}*", "", "```json", json.dumps(example(schema, required_only=False), ensure_ascii=False, indent=2), "```", ""]
+                lines += [f"*{L['example']}*", "", "```json", json.dumps(example(schema, response=True), ensure_ascii=False, indent=2), "```", ""]
     return "\n".join(lines).rstrip() + "\n"
 
 

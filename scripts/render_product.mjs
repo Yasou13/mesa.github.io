@@ -89,7 +89,7 @@ ${header('architecture')}
   </section>
 
   <section class="section">
-    ${title('Three lanes, two on by default.', 'Üç kanal, ikisi varsayılan olarak açık.')}
+    ${title('Search signals and defaults.', 'Arama sinyalleri ve varsayılan ayarlar.')}
     <div class="editorial-rows">
       ${row(
         t('Vector · semantic similarity', 'Vektör · anlamsal benzerlik'),

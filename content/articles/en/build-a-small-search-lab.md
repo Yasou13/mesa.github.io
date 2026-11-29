@@ -150,6 +150,6 @@ The 0.75 scores come from four invented queries, so they teach the calculation a
 ## Sources and further reading
 
 1. [SQLite · FTS5 reference](https://www.sqlite.org/fts5.html)
-2. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html)
+2. [Manning, Raghavan & Schütze · Evaluation of ranked retrieval](https://elearning.unimib.it/pluginfile.php/1607474/mod_folder/content/0/BOOK%20IR%20RAGHAVAN.pdf#page=195)
 3. [MESA Core v0.9.5 · Architecture and limitations](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/architecture-v4.md)
 

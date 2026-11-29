@@ -33,7 +33,7 @@ function flowDiagram(language) {
     [t('Add', 'Ekle'), t('Documents enter once, with their source.', 'Belgeler kaynağıyla birlikte bir kez eklenir.')],
     [t('Split', 'Parçala'), t('Text becomes searchable passages; model-based facts require explicit extraction.', 'Metin aranabilir pasajlara dönüşür; model tabanlı bilgi çıkarımı ayrıca açılır.')],
     [t('Keep versions', 'Sürümleri tut'), t('A change creates a new revision; the current one wins.', 'Değişiklik yeni sürüm oluşturur; güncel olan öne çıkar.')],
-    [t('Search meaning and words', 'Anlam ve sözcükle ara'), t('Vector and BM25 by default, facts and relationships when enabled, within what the app may read.', 'Varsayılan olarak vektör ve BM25, açıldığında bilgi kaydı ve ilişki; uygulamanın okuma yetkisi içinde.')],
+    [t('Search meaning and words', 'Anlam ve sözcükle ara'), t('BM25 works by default. Enable embeddings for semantic search.', 'BM25 varsayılan olarak çalışır. Anlamsal arama için gömme modelini açın.')],
     [t('Rank and limit', 'Sırala ve sınırla'), t('Results are combined and trimmed to fit the model.', 'Sonuçlar birleştirilir ve modele sığacak şekilde sınırlanır.')]
   ];
   const passages = [

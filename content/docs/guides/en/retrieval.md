@@ -1,6 +1,8 @@
-## Three signals, two on by default
+<a id="three-signals-two-on-by-default"></a>
 
-BM25 uses FTS5 passage/evidence text and scoped citation lookup. Vector compares compatible semantic representations and runs when an embedding model is enabled. The assertion lane considers predicate, subject, object/literal and evidence; its default fusion weight is 0.0, so it does not contribute unless you raise it. Authorized canonical ownership and eligibility are resolved before rank contribution.
+## Search signals and defaults
+
+BM25 runs by default and uses FTS5 passage/evidence text and scoped citation lookup. Vector compares compatible semantic representations and runs when an embedding model is enabled. The assertion lane considers predicate, subject, object/literal and evidence; its default fusion weight is 0.0, so it does not contribute unless you raise it. Authorized canonical ownership and eligibility are resolved before rank contribution.
 
 ## Rank fusion, not a probability
 

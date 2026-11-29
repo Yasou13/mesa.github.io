@@ -13,7 +13,9 @@ const repositoryRoot = path.dirname(scriptDirectory);
 const guideCatalog = JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'content/docs/guides.json'), 'utf8'));
 const guideByRoute = new Map(guideCatalog.guides.map(guide => [guide.route, guide]));
 
-export function buildSearchIndex() {
+export function buildSearchIndex(benchmarkCatalog = JSON.parse(
+  fs.readFileSync(path.join(repositoryRoot, 'content/benchmark/catalog.json'), 'utf8')
+)) {
   const index = [];
 
   // 1. Hub articles from content/hub.json
@@ -117,11 +119,34 @@ export function buildSearchIndex() {
     }
   }
 
+  // Version reports are generated from the same catalog as the public pages.
+  for (const release of benchmarkCatalog.releases) {
+    for (const language of ['en', 'tr']) {
+      const tr = language === 'tr';
+      const evidenceTerms = release.evidence
+        ? (tr
+          ? 'Belirli bir tarihte arama. 100.000 parçada hız. Uçtan uca yanıtlar. Yanıt yok doğruluğu. Yanıt yok kesinliği. Yanıt yok duyarlılığı.'
+          : 'Point-in-time retrieval. Speed at 100,000 chunks. End-to-end answers. Not-found accuracy. Not-found precision. Not-found recall.')
+        : '';
+      index.push({
+        id: `benchmark-${release.version}-${language}`,
+        url: `${tr ? 'tr/' : ''}benchmark/${release.version}/`,
+        title: tr ? `MESA ${release.version} benchmark raporu` : `MESA ${release.version} benchmark report`,
+        section: 'Benchmark',
+        category: 'Core',
+        summary: release.summary[language],
+        keywords: ['benchmark', release.version, ...Object.keys(release.evidence?.answers?.metrics ?? {})],
+        content: [evidenceTerms, ...release.notes.map(note => note[language])].join(' '),
+        language
+      });
+    }
+  }
+
   return index;
 }
 
-export function writeSearchIndex(outputDirectory) {
-  const index = buildSearchIndex();
+export function writeSearchIndex(outputDirectory, benchmarkCatalog) {
+  const index = buildSearchIndex(benchmarkCatalog);
   const outputPath = path.join(outputDirectory, 'search-index.json');
   fs.writeFileSync(outputPath, JSON.stringify(index, null, 2), 'utf8');
   console.log(`Generated static search index at ${outputPath} with ${index.length} items`);
