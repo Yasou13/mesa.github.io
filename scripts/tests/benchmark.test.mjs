@@ -7,7 +7,7 @@ import { benchmarkPage } from '../render_benchmark.mjs';
 
 const catalog = await loadBenchmarkCatalog();
 const [old, current] = catalog.releases;
-assert.deepEqual(catalog.releases.map(release => release.version), ['0.9.0', '0.9.2', '0.9.3', '0.9.5']);
+assert.deepEqual(catalog.releases.map(release => release.version), ['0.9.0', '0.9.2', '0.9.3', '0.9.5', '0.10.0']);
 assert.deepEqual([...new Set(catalog.releases.map(release => release.suite))], ['tier-m-v1-test', 'tier-m-v2-test']);
 
 const en = comparison(old, current, 'en');
@@ -34,8 +34,10 @@ assert.match(report('0.9.2'), /href="\.\.\/\.\.\/\.\.\/benchmark\/0\.9\.2\/metri
 // releases as a separate block with their own comparison and reports.
 for (const language of ['en', 'tr']) {
   const overview = benchmarkPage({ header: '', footer: '', language, base: '../', assetBase: '../', catalog });
-  assert.match(overview, /BENCHMARK · MESA 0\.9\.5/);
-  assert.match(overview, /id="latest"/);
+  assert.match(overview, /BENCHMARK · MESA 0\.10\.0/);
+  for (const id of ['latest', 'temporal', 'scale', 'answers']) assert.ok(overview.includes(`id="${id}"`));
+  assert.match(overview, /Qwen3\.6-27B/);
+  assert.doesNotMatch(overview, /citation_support/);
   assert.match(overview, /id="earlier"/);
   assert.match(overview, /Colab L4/);
   assert.match(overview, language === 'en' ? /not comparable with earlier A100 runs; quality metrics are/ : /A100 koşularıyla karşılaştırılamaz/);

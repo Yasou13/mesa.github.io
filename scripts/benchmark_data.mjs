@@ -37,7 +37,9 @@ export function validateBenchmarkCatalog(catalog) {
 
   const versions = new Set();
   for (const release of catalog.releases) {
-    requireValid(exactKeys(release, ['version', 'date', 'suite', 'featured', 'configs', 'summary', 'notes', 'ingest', 'citations'])
+    const keys = ['version', 'date', 'suite', 'featured', 'configs', 'summary', 'notes', 'ingest', 'citations'];
+    if (Object.hasOwn(release ?? {}, 'evidence')) keys.push('evidence');
+    requireValid(exactKeys(release, keys)
       && typeof release.version === 'string' && versionPattern.test(release.version) && !versions.has(release.version)
       && typeof release.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(release.date)
       && !Number.isNaN(Date.parse(release.date)) && new Date(release.date).toISOString().slice(0, 10) === release.date
@@ -63,6 +65,23 @@ export function validateBenchmarkCatalog(catalog) {
     requireValid(configs.has(release.featured) && !configs.get(release.featured).experiment, `featured configuration in ${release.version}`);
     requireValid(release.ingest.every(row => exactKeys(row, ['config', 'minutes', 'chunks'])
       && configs.has(row.config) && decimal(row.minutes) && count(row.chunks)), `ingestion in ${release.version}`);
+    if (Object.hasOwn(release, 'evidence')) {
+      requireValid(exactKeys(release.evidence, ['temporal', 'scale', 'answers']), `evidence in ${release.version}`);
+      const {temporal, scale, answers} = release.evidence;
+      const sample = row => exactKeys(row, ['hits', 'questions']) && count(row.questions)
+        && Number.isSafeInteger(row.hits) && row.hits >= 0 && row.hits <= row.questions;
+      const timing = row => exactKeys(row, ['p50', 'p95', 'queries']) && decimal(row.p50)
+        && decimal(row.p95) && Number(row.p50) <= Number(row.p95) && count(row.queries);
+      const metrics = ['answer_correct', 'grounded_answer_rate', 'not_found_accuracy', 'not_found_precision', 'not_found_recall'];
+      requireValid(exactKeys(temporal, ['dated', 'undated']) && Object.values(temporal).every(sample)
+        && exactKeys(scale, ['source', 'chunks', 'seconds', 'chunksPerSecond', 'retries', 'warmSearch', 'vectorLane'])
+        && typeof scale.source === 'string' && /^[\w-]+$/.test(scale.source) && count(scale.chunks) && decimal(scale.seconds) && decimal(scale.chunksPerSecond)
+        && Number.isSafeInteger(scale.retries) && scale.retries >= 0 && timing(scale.warmSearch) && timing(scale.vectorLane)
+        && exactKeys(answers, ['source', 'model', 'judge', 'questions', 'answerable', 'metrics'])
+        && typeof answers.source === 'string' && /^[\w-]+$/.test(answers.source) && [answers.model, answers.judge].every(value => typeof value === 'string' && value.trim())
+        && count(answers.questions) && count(answers.answerable) && answers.answerable <= answers.questions
+        && exactKeys(answers.metrics, metrics) && Object.values(answers.metrics).every(ratio), `metrics evidence in ${release.version}`);
+    }
     if (release.citations !== null) {
       const citations = release.citations;
       requireValid(exactKeys(citations, ['namedCount', 'naturalCount', 'rows']) && count(citations.namedCount)
