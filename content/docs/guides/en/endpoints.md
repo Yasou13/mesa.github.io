@@ -1,10 +1,10 @@
 ## Overview
 
-Generated from the OpenAPI document published with Core v0.9.5 (commit c725616). Example bodies are built from the schema to show the shape of a request; they are not recorded server responses.
+Generated from the OpenAPI document published with Core v0.10.0 (commit 8e8de69). Example bodies are built from the schema to show the shape of a request; they are not recorded server responses.
 
-Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 call may touch is limited by the roles granted to that key; see [Security & Scope](docs/core/security/).
+Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also accepts a Bearer token. What a V4 call may touch is limited by the roles granted to that key; see [Security & Scope](docs/core/security/).
 
-[Download the OpenAPI JSON](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/reference/openapi.json)
+[Download the OpenAPI JSON](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json)
 
 ## V4 · memory, catalog and sessions
 
@@ -12,7 +12,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Workspace** · Requires `X-API-Key`.
 
-**Request body** · `V4WorkspaceRequest`
+**Request body** · `application/json` · `V4WorkspaceRequest`
 
 ```json
 {
@@ -52,7 +52,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Dataset** · Requires `X-API-Key`.
 
-**Request body** · `V4DatasetRequest`
+**Request body** · `application/json` · `V4DatasetRequest`
 
 ```json
 {
@@ -96,7 +96,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Document** · Requires `X-API-Key`.
 
-**Request body** · `V4DocumentRequest`
+**Request body** · `application/json` · `V4DocumentRequest`
 
 ```json
 {
@@ -143,7 +143,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Revision** · Requires `X-API-Key`.
 
-**Request body** · `V4RevisionRequest`
+**Request body** · `application/json` · `V4RevisionRequest`
 
 ```json
 {
@@ -195,7 +195,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Source Chunk** · Requires `X-API-Key`.
 
-**Request body** · `V4SourceChunkRequest`
+**Request body** · `application/json` · `V4SourceChunkRequest`
 
 ```json
 {
@@ -255,7 +255,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Start Session** · Requires `X-API-Key`.
 
-**Request body** · `V4SessionStartRequest`
+**Request body** · `application/json` · `V4SessionStartRequest`
 
 ```json
 {
@@ -480,7 +480,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Insert Memory** · Requires `X-API-Key`.
 
-**Request body** · `V4MemoryInsertRequest`
+**Request body** · `application/json` · `V4MemoryInsertRequest`
 
 ```json
 {
@@ -523,11 +523,10 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Ingest Document** · Requires `X-API-Key`.
 
-**Request body** · `V4DocumentIngestRequest`
+**Request body** · `application/json` · `V4DocumentIngestRequest`
 
 ```json
 {
-  "session_id": "<session_id>",
   "dataset_id": "docs-dataset",
   "document_id": "archive-hours",
   "title": "Archive opening hours",
@@ -538,7 +537,10 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `session_id` | string | yes |  |
+| `session_id` | string \| null | no |  |
+| `tenant_id` | string \| null | no |  |
+| `workspace_id` | string \| null | no |  |
+| `agent_id` | string \| null | no |  |
 | `dataset_id` | string | yes |  |
 | `document_id` | string | yes |  |
 | `title` | string | yes |  |
@@ -566,23 +568,178 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 }
 ```
 
+### POST /v4/documents/upload
+
+**Upload Document** · Requires `X-API-Key`.
+
+**Request body** · `multipart/form-data` · `object`
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `session_id` | string \| null | no |  |
+| `tenant_id` | string \| null | no |  |
+| `workspace_id` | string \| null | no |  |
+| `agent_id` | string \| null | no |  |
+| `dataset_id` | string | yes |  |
+| `document_id` | string | yes |  |
+| `title` | string | yes |  |
+| `source_ref` | string | yes |  |
+| `metadata` | string \| null | no | JSON object encoded as a string |
+| `valid_from` | string \| null | no |  |
+| `valid_to` | string \| null | no |  |
+| `file` | string | yes |  |
+
+**Responses**
+
+- `202` Successful Response · `V4DocumentIngestResponse`
+- `413` File or extracted text exceeds its size limit
+- `422` Invalid fields or unsupported document
+
+*Example*
+
+```json
+{
+  "document_id": "archive-hours",
+  "revision_id": "revision-1",
+  "revision_number": 1,
+  "chunk_count": 1,
+  "mutation_ids": [
+    "string"
+  ],
+  "duplicate": true
+}
+```
+
+### GET /v4/documents/{document_id}
+
+**Get Document Status** · Requires `X-API-Key`.
+
+**Parameters**
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| `document_id` | path | string | yes |
+| `tenant_id` | query | string | yes |
+| `workspace_id` | query | string | yes |
+| `dataset_id` | query | string | yes |
+
+**Responses**
+
+- `200` Successful Response · `V4DocumentStatusResponse`
+- `422` Validation Error · `HTTPValidationError`
+
+*Example*
+
+```json
+{
+  "document_id": "archive-hours",
+  "tenant_id": "docs-tenant",
+  "dataset_id": "docs-dataset",
+  "title": "Archive opening hours",
+  "status": "string",
+  "external_ref": "string"
+}
+```
+
+### GET /v4/documents/{document_id}/text
+
+**Get Document Text** · Requires `X-API-Key`.
+
+**Parameters**
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| `document_id` | path | string | yes |
+| `tenant_id` | query | string | yes |
+| `workspace_id` | query | string | yes |
+| `dataset_id` | query | string | yes |
+| `revision_id` | query | string \| null | no |
+| `start` | query | integer \| null | no |
+| `end` | query | integer \| null | no |
+
+**Responses**
+
+- `200` Successful Response · `V4DocumentTextResponse`
+- `422` Validation Error · `HTTPValidationError`
+
+*Example*
+
+```json
+{
+  "document_id": "archive-hours",
+  "revision_id": "revision-1",
+  "revision_number": 1,
+  "status": "string",
+  "total_length": 0,
+  "start": 0
+}
+```
+
+### POST /v4/documents/{document_id}/summary
+
+**Summarize Document** · Requires `X-API-Key`.
+
+**Parameters**
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| `document_id` | path | string | yes |
+
+**Request body** · `application/json` · `V4DocumentSummaryRequest`
+
+```json
+{
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace",
+  "dataset_id": "docs-dataset"
+}
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `tenant_id` | string | yes |  |
+| `workspace_id` | string | yes |  |
+| `dataset_id` | string | yes |  |
+| `revision_id` | string \| null | no |  |
+
+**Responses**
+
+- `200` Successful Response · `V4DocumentSummaryResponse`
+- `422` Validation Error · `HTTPValidationError`
+
+*Example*
+
+```json
+{
+  "document_id": "archive-hours",
+  "revision_id": "revision-1",
+  "revision_number": 1,
+  "status": "string",
+  "summary": "string",
+  "parts": 1
+}
+```
+
 ### POST /v4/memory/search
 
 **Search Memory** · Requires `X-API-Key`.
 
-**Request body** · `V4SearchRequest`
+**Request body** · `application/json` · `V4SearchRequest`
 
 ```json
 {
-  "session_id": "<session_id>",
   "query": "When does the archive open?"
 }
 ```
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `session_id` | string | yes |  |
+| `session_id` | string \| null | no |  |
+| `tenant_id` | string \| null | no |  |
+| `workspace_id` | string \| null | no |  |
+| `agent_id` | string \| null | no |  |
 | `dataset_ids` | array<string> \| null | no |  |
+| `document_ids` | array<string> \| null | no |  |
 | `query` | string | yes |  |
 | `limit` | integer | no |  |
 | `jurisdiction` | string \| null | no |  |
@@ -606,9 +763,12 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
   ],
   "results": [
     {
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
       "revision_number": 1,
-      "valid_from": "string",
-      "valid_to": "string"
+      "chunk_id": "chunk-1",
+      "span": {},
+      "page": 1
     }
   ],
   "degraded_sources": [],
@@ -628,6 +788,66 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
     "registry_artifact_count": 0,
     "compatible_registry_artifact_count": 0
   }
+}
+```
+
+### POST /v4/ask
+
+**Ask Memory** · Requires `X-API-Key`.
+
+**Request body** · `application/json` · `V4AskRequest`
+
+```json
+{
+  "question": "string"
+}
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `question` | string | yes |  |
+| `session_id` | string \| null | no |  |
+| `tenant_id` | string \| null | no |  |
+| `workspace_id` | string \| null | no |  |
+| `agent_id` | string \| null | no |  |
+| `dataset_ids` | array<string> \| null | no |  |
+| `document_ids` | array<string> \| null | no |  |
+| `jurisdiction` | string \| null | no |  |
+| `valid_at` | string \| null | no |  |
+| `valid_from` | string \| null | no |  |
+| `valid_to` | string \| null | no |  |
+| `limit` | integer | no |  |
+| `expand` | none · neighbors · article | no |  |
+| `retrieval_mode` | single · adaptive | no |  |
+
+**Responses**
+
+- `200` Successful Response · `V4AskResponse`
+- `422` Validation Error · `HTTPValidationError`
+
+*Example*
+
+```json
+{
+  "answer": "string",
+  "citations": [
+    {
+      "source_number": 1,
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
+      "revision_number": 1,
+      "chunk_id": "chunk-1",
+      "span": {}
+    }
+  ],
+  "not_found": true,
+  "not_found_reason": "string",
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "latency_ms": 0.5
 }
 ```
 
@@ -705,6 +925,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 | `valid_from` | query | string \| null | no |
 | `valid_to` | query | string \| null | no |
 | `retrieval_mode` | query | single · adaptive | no |
+| `expand` | query | none · neighbors · article | no |
 
 **Responses**
 
@@ -735,6 +956,40 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 | Name | In | Type | Required |
 | --- | --- | --- | --- |
 | `session_id` | path | string | yes |
+
+**Responses**
+
+- `200` Successful Response
+- `422` Validation Error · `HTTPValidationError`
+
+## OpenAI-compatible chat
+
+### POST /v1/chat/completions
+
+**Chat Completions** · Requires a Bearer token or `X-API-Key`.
+
+**Request body** · `application/json` · `OpenAIChatCompletionsRequest`
+
+```json
+{
+  "messages": [
+    {
+      "role": "string"
+    }
+  ]
+}
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | no |  |
+| `messages` | array<OpenAIChatMessage> | yes |  |
+| `stream` | boolean | no |  |
+| `document_ids` | array<string> \| null | no |  |
+| `valid_at` | string \| null | no |  |
+| `limit` | integer | no |  |
+| `expand` | none · neighbors · article | no |  |
+| `retrieval_mode` | single · adaptive | no |  |
 
 **Responses**
 
@@ -781,7 +1036,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Client** · Requires `X-API-Key`.
 
-**Request body** · `ClientCreateReq`
+**Request body** · `application/json` · `ClientCreateReq`
 
 ```json
 {
@@ -863,7 +1118,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 
 **Create Policy** · Requires `X-API-Key`.
 
-**Request body** · `PolicyCreateReq`
+**Request body** · `application/json` · `PolicyCreateReq`
 
 ```json
 {
@@ -1035,7 +1290,7 @@ Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 cal
 | --- | --- | --- | --- |
 | `approval_id` | path | string | yes |
 
-**Request body** · `DecideApprovalReq`
+**Request body** · `application/json` · `DecideApprovalReq`
 
 ```json
 {

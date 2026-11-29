@@ -1,10 +1,10 @@
 ## Genel bakış
 
-Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örnek gövdeler isteğin biçimini göstermek için şemadan oluşturulur; kaydedilmiş sunucu yanıtları değildir. Alan açıklamaları kaynakta İngilizcedir.
+Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Örnek gövdeler isteğin biçimini göstermek için şemadan oluşturulur; kaydedilmiş sunucu yanıtları değildir. Alan açıklamaları kaynakta İngilizcedir.
 
-`/health/init` dışındaki her uç nokta `X-API-Key` başlığı ister. V4 çağrısının erişebileceği veri, o anahtara verilen rollerle sınırlıdır; bkz. [Güvenlik ve kapsam](docs/core/security/).
+`/health/init` dışındaki her uç nokta `X-API-Key` başlığını kabul eder. Sohbet uç noktası Bearer belirtecini de kabul eder. V4 çağrısının erişebileceği veri, o anahtara verilen rollerle sınırlıdır; bkz. [Güvenlik ve kapsam](docs/core/security/).
 
-[OpenAPI JSON dosyasını indirin](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/reference/openapi.json)
+[OpenAPI JSON dosyasını indirin](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json)
 
 ## V4 · hafıza, katalog ve oturumlar
 
@@ -12,7 +12,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Çalışma alanı oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4WorkspaceRequest`
+**İstek gövdesi** · `application/json` · `V4WorkspaceRequest`
 
 ```json
 {
@@ -52,7 +52,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Veri kümesi oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4DatasetRequest`
+**İstek gövdesi** · `application/json` · `V4DatasetRequest`
 
 ```json
 {
@@ -96,7 +96,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Belge oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4DocumentRequest`
+**İstek gövdesi** · `application/json` · `V4DocumentRequest`
 
 ```json
 {
@@ -143,7 +143,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Revizyon oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4RevisionRequest`
+**İstek gövdesi** · `application/json` · `V4RevisionRequest`
 
 ```json
 {
@@ -195,7 +195,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Kaynak parçası oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4SourceChunkRequest`
+**İstek gövdesi** · `application/json` · `V4SourceChunkRequest`
 
 ```json
 {
@@ -255,7 +255,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Oturum başlat** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4SessionStartRequest`
+**İstek gövdesi** · `application/json` · `V4SessionStartRequest`
 
 ```json
 {
@@ -480,7 +480,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Hafızaya kayıt ekle** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4MemoryInsertRequest`
+**İstek gövdesi** · `application/json` · `V4MemoryInsertRequest`
 
 ```json
 {
@@ -523,11 +523,10 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Belge yükle** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4DocumentIngestRequest`
+**İstek gövdesi** · `application/json` · `V4DocumentIngestRequest`
 
 ```json
 {
-  "session_id": "<session_id>",
   "dataset_id": "docs-dataset",
   "document_id": "archive-hours",
   "title": "Archive opening hours",
@@ -538,7 +537,10 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 | Alan | Tür | Zorunlu | Açıklama |
 | --- | --- | --- | --- |
-| `session_id` | string | evet |  |
+| `session_id` | string \| null | hayır |  |
+| `tenant_id` | string \| null | hayır |  |
+| `workspace_id` | string \| null | hayır |  |
+| `agent_id` | string \| null | hayır |  |
 | `dataset_id` | string | evet |  |
 | `document_id` | string | evet |  |
 | `title` | string | evet |  |
@@ -566,23 +568,178 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 }
 ```
 
+### POST /v4/documents/upload
+
+**Belge yükle** · `X-API-Key` gerekir.
+
+**İstek gövdesi** · `multipart/form-data` · `object`
+
+| Alan | Tür | Zorunlu | Açıklama |
+| --- | --- | --- | --- |
+| `session_id` | string \| null | hayır |  |
+| `tenant_id` | string \| null | hayır |  |
+| `workspace_id` | string \| null | hayır |  |
+| `agent_id` | string \| null | hayır |  |
+| `dataset_id` | string | evet |  |
+| `document_id` | string | evet |  |
+| `title` | string | evet |  |
+| `source_ref` | string | evet |  |
+| `metadata` | string \| null | hayır | JSON object encoded as a string |
+| `valid_from` | string \| null | hayır |  |
+| `valid_to` | string \| null | hayır |  |
+| `file` | string | evet |  |
+
+**Yanıtlar**
+
+- `202` Başarılı yanıt · `V4DocumentIngestResponse`
+- `413` File or extracted text exceeds its size limit
+- `422` Invalid fields or unsupported document
+
+*Örnek*
+
+```json
+{
+  "document_id": "archive-hours",
+  "revision_id": "revision-1",
+  "revision_number": 1,
+  "chunk_count": 1,
+  "mutation_ids": [
+    "string"
+  ],
+  "duplicate": true
+}
+```
+
+### GET /v4/documents/{document_id}
+
+**Belgenin durumunu getir** · `X-API-Key` gerekir.
+
+**Parametreler**
+
+| Ad | Yer | Tür | Zorunlu |
+| --- | --- | --- | --- |
+| `document_id` | path | string | evet |
+| `tenant_id` | query | string | evet |
+| `workspace_id` | query | string | evet |
+| `dataset_id` | query | string | evet |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt · `V4DocumentStatusResponse`
+- `422` Doğrulama hatası · `HTTPValidationError`
+
+*Örnek*
+
+```json
+{
+  "document_id": "archive-hours",
+  "tenant_id": "docs-tenant",
+  "dataset_id": "docs-dataset",
+  "title": "Archive opening hours",
+  "status": "string",
+  "external_ref": "string"
+}
+```
+
+### GET /v4/documents/{document_id}/text
+
+**Belge metnini getir** · `X-API-Key` gerekir.
+
+**Parametreler**
+
+| Ad | Yer | Tür | Zorunlu |
+| --- | --- | --- | --- |
+| `document_id` | path | string | evet |
+| `tenant_id` | query | string | evet |
+| `workspace_id` | query | string | evet |
+| `dataset_id` | query | string | evet |
+| `revision_id` | query | string \| null | hayır |
+| `start` | query | integer \| null | hayır |
+| `end` | query | integer \| null | hayır |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt · `V4DocumentTextResponse`
+- `422` Doğrulama hatası · `HTTPValidationError`
+
+*Örnek*
+
+```json
+{
+  "document_id": "archive-hours",
+  "revision_id": "revision-1",
+  "revision_number": 1,
+  "status": "string",
+  "total_length": 0,
+  "start": 0
+}
+```
+
+### POST /v4/documents/{document_id}/summary
+
+**Belgeyi özetle** · `X-API-Key` gerekir.
+
+**Parametreler**
+
+| Ad | Yer | Tür | Zorunlu |
+| --- | --- | --- | --- |
+| `document_id` | path | string | evet |
+
+**İstek gövdesi** · `application/json` · `V4DocumentSummaryRequest`
+
+```json
+{
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace",
+  "dataset_id": "docs-dataset"
+}
+```
+
+| Alan | Tür | Zorunlu | Açıklama |
+| --- | --- | --- | --- |
+| `tenant_id` | string | evet |  |
+| `workspace_id` | string | evet |  |
+| `dataset_id` | string | evet |  |
+| `revision_id` | string \| null | hayır |  |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt · `V4DocumentSummaryResponse`
+- `422` Doğrulama hatası · `HTTPValidationError`
+
+*Örnek*
+
+```json
+{
+  "document_id": "archive-hours",
+  "revision_id": "revision-1",
+  "revision_number": 1,
+  "status": "string",
+  "summary": "string",
+  "parts": 1
+}
+```
+
 ### POST /v4/memory/search
 
 **Hafızada ara** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `V4SearchRequest`
+**İstek gövdesi** · `application/json` · `V4SearchRequest`
 
 ```json
 {
-  "session_id": "<session_id>",
   "query": "When does the archive open?"
 }
 ```
 
 | Alan | Tür | Zorunlu | Açıklama |
 | --- | --- | --- | --- |
-| `session_id` | string | evet |  |
+| `session_id` | string \| null | hayır |  |
+| `tenant_id` | string \| null | hayır |  |
+| `workspace_id` | string \| null | hayır |  |
+| `agent_id` | string \| null | hayır |  |
 | `dataset_ids` | array<string> \| null | hayır |  |
+| `document_ids` | array<string> \| null | hayır |  |
 | `query` | string | evet |  |
 | `limit` | integer | hayır |  |
 | `jurisdiction` | string \| null | hayır |  |
@@ -606,9 +763,12 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
   ],
   "results": [
     {
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
       "revision_number": 1,
-      "valid_from": "string",
-      "valid_to": "string"
+      "chunk_id": "chunk-1",
+      "span": {},
+      "page": 1
     }
   ],
   "degraded_sources": [],
@@ -628,6 +788,66 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
     "registry_artifact_count": 0,
     "compatible_registry_artifact_count": 0
   }
+}
+```
+
+### POST /v4/ask
+
+**Hafızaya soru sor** · `X-API-Key` gerekir.
+
+**İstek gövdesi** · `application/json` · `V4AskRequest`
+
+```json
+{
+  "question": "string"
+}
+```
+
+| Alan | Tür | Zorunlu | Açıklama |
+| --- | --- | --- | --- |
+| `question` | string | evet |  |
+| `session_id` | string \| null | hayır |  |
+| `tenant_id` | string \| null | hayır |  |
+| `workspace_id` | string \| null | hayır |  |
+| `agent_id` | string \| null | hayır |  |
+| `dataset_ids` | array<string> \| null | hayır |  |
+| `document_ids` | array<string> \| null | hayır |  |
+| `jurisdiction` | string \| null | hayır |  |
+| `valid_at` | string \| null | hayır |  |
+| `valid_from` | string \| null | hayır |  |
+| `valid_to` | string \| null | hayır |  |
+| `limit` | integer | hayır |  |
+| `expand` | none · neighbors · article | hayır |  |
+| `retrieval_mode` | single · adaptive | hayır |  |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt · `V4AskResponse`
+- `422` Doğrulama hatası · `HTTPValidationError`
+
+*Örnek*
+
+```json
+{
+  "answer": "string",
+  "citations": [
+    {
+      "source_number": 1,
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
+      "revision_number": 1,
+      "chunk_id": "chunk-1",
+      "span": {}
+    }
+  ],
+  "not_found": true,
+  "not_found_reason": "string",
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "total_tokens": 0
+  },
+  "latency_ms": 0.5
 }
 ```
 
@@ -705,6 +925,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 | `valid_from` | query | string \| null | hayır |
 | `valid_to` | query | string \| null | hayır |
 | `retrieval_mode` | query | single · adaptive | hayır |
+| `expand` | query | none · neighbors · article | hayır |
 
 **Yanıtlar**
 
@@ -735,6 +956,40 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 | Ad | Yer | Tür | Zorunlu |
 | --- | --- | --- | --- |
 | `session_id` | path | string | evet |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt
+- `422` Doğrulama hatası · `HTTPValidationError`
+
+## OpenAI uyumlu sohbet
+
+### POST /v1/chat/completions
+
+**Sohbet yanıtları** · Bearer belirteci veya `X-API-Key` gerekir.
+
+**İstek gövdesi** · `application/json` · `OpenAIChatCompletionsRequest`
+
+```json
+{
+  "messages": [
+    {
+      "role": "string"
+    }
+  ]
+}
+```
+
+| Alan | Tür | Zorunlu | Açıklama |
+| --- | --- | --- | --- |
+| `model` | string | hayır |  |
+| `messages` | array<OpenAIChatMessage> | evet |  |
+| `stream` | boolean | hayır |  |
+| `document_ids` | array<string> \| null | hayır |  |
+| `valid_at` | string \| null | hayır |  |
+| `limit` | integer | hayır |  |
+| `expand` | none · neighbors · article | hayır |  |
+| `retrieval_mode` | single · adaptive | hayır |  |
 
 **Yanıtlar**
 
@@ -781,7 +1036,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **İstemci oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `ClientCreateReq`
+**İstek gövdesi** · `application/json` · `ClientCreateReq`
 
 ```json
 {
@@ -863,7 +1118,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 
 **Politika oluştur** · `X-API-Key` gerekir.
 
-**İstek gövdesi** · `PolicyCreateReq`
+**İstek gövdesi** · `application/json` · `PolicyCreateReq`
 
 ```json
 {
@@ -1035,7 +1290,7 @@ Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örn
 | --- | --- | --- | --- |
 | `approval_id` | path | string | evet |
 
-**İstek gövdesi** · `DecideApprovalReq`
+**İstek gövdesi** · `application/json` · `DecideApprovalReq`
 
 ```json
 {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the static HTTP endpoint reference from the pinned Core OpenAPI file.
 
-Input:  content/docs/openapi-0.9.5.json (Core v0.9.5, docs/reference/openapi.json at c725616)
+Input:  content/docs/openapi-0.10.0.json (Core v0.10.0, docs/reference/openapi.json at 8e8de69)
 Output: content/docs/guides/{en,tr}/endpoints.md
 
 Examples are built from the schema (types, defaults, enums and declared examples).
@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = json.loads((ROOT / "content/docs/openapi-0.9.5.json").read_text(encoding="utf-8"))
+SPEC = json.loads((ROOT / "content/docs/openapi-0.10.0.json").read_text(encoding="utf-8"))
 SCHEMAS = SPEC["components"]["schemas"]
 
 # Placeholder values that match the IDs used throughout the quickstart.
@@ -28,33 +28,42 @@ NAMED = {
 
 GROUPS = [
     ("v4-full-cognitive", ("V4 · memory, catalog and sessions", "V4 · hafıza, katalog ve oturumlar")),
+    ("openai-compatible", ("OpenAI-compatible chat", "OpenAI uyumlu sohbet")),
     ("-", ("Health and metrics", "Sağlık ve metrikler")),
     ("mcp-control", ("MCP control plane", "MCP kontrol düzlemi")),
 ]
 
 LABELS = {
     "en": {
-        "title_note": "Generated from the OpenAPI document published with Core v0.9.5 (commit c725616). Example bodies are built from the schema to show the shape of a request; they are not recorded server responses.",
+        "title_note": "Generated from the OpenAPI document published with Core v0.10.0 (commit 8e8de69). Example bodies are built from the schema to show the shape of a request; they are not recorded server responses.",
         "download": "Download the OpenAPI JSON",
-        "auth": "Every endpoint except `/health/init` needs the `X-API-Key` header. What a V4 call may touch is limited by the roles granted to that key; see [Security & Scope](docs/core/security/).",
+        "auth": "Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also accepts a Bearer token. What a V4 call may touch is limited by the roles granted to that key; see [Security & Scope](docs/core/security/).",
         "params": "Parameters", "body": "Request body", "fields": "Fields", "responses": "Responses",
         "example": "Example", "name": "Name", "in": "In", "type": "Type", "required": "Required", "yes": "yes", "no": "no",
         "field": "Field", "description": "Description", "auth_required": "Requires `X-API-Key`.", "public": "No API key required.",
+        "chat_auth": "Requires a Bearer token or `X-API-Key`.",
         "contents": "Endpoints in this group",
     },
     "tr": {
-        "title_note": "Core v0.9.5 (commit c725616) ile yayımlanan OpenAPI belgesinden üretildi. Örnek gövdeler isteğin biçimini göstermek için şemadan oluşturulur; kaydedilmiş sunucu yanıtları değildir. Alan açıklamaları kaynakta İngilizcedir.",
+        "title_note": "Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Örnek gövdeler isteğin biçimini göstermek için şemadan oluşturulur; kaydedilmiş sunucu yanıtları değildir. Alan açıklamaları kaynakta İngilizcedir.",
         "download": "OpenAPI JSON dosyasını indirin",
-        "auth": "`/health/init` dışındaki her uç nokta `X-API-Key` başlığı ister. V4 çağrısının erişebileceği veri, o anahtara verilen rollerle sınırlıdır; bkz. [Güvenlik ve kapsam](docs/core/security/).",
+        "auth": "`/health/init` dışındaki her uç nokta `X-API-Key` başlığını kabul eder. Sohbet uç noktası Bearer belirtecini de kabul eder. V4 çağrısının erişebileceği veri, o anahtara verilen rollerle sınırlıdır; bkz. [Güvenlik ve kapsam](docs/core/security/).",
         "params": "Parametreler", "body": "İstek gövdesi", "fields": "Alanlar", "responses": "Yanıtlar",
         "example": "Örnek", "name": "Ad", "in": "Yer", "type": "Tür", "required": "Zorunlu", "yes": "evet", "no": "hayır",
         "field": "Alan", "description": "Açıklama", "auth_required": "`X-API-Key` gerekir.", "public": "API anahtarı gerekmez.",
+        "chat_auth": "Bearer belirteci veya `X-API-Key` gerekir.",
         "contents": "Bu gruptaki uç noktalar",
     },
 }
 
 
 TR_TEXT = {
+    "Upload Document": "Belge yükle",
+    "Get Document Status": "Belgenin durumunu getir",
+    "Get Document Text": "Belge metnini getir",
+    "Summarize Document": "Belgeyi özetle",
+    "Ask Memory": "Hafızaya soru sor",
+    "Chat Completions": "Sohbet yanıtları",
     "Create Workspace": "Çalışma alanı oluştur",
     "List Workspaces": "Çalışma alanlarını listele",
     "Create Dataset": "Veri kümesi oluştur",
@@ -193,21 +202,25 @@ def render(lang: str) -> str:
                 continue
             ops[(op.get("tags") or ["-"])[0]].append((path, method.upper(), op))
     lines = [f"## {'Overview' if lang == 'en' else 'Genel bakış'}", "", L["title_note"], "", L["auth"], "",
-             f"[{L['download']}](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/docs/reference/openapi.json)", ""]
+             f"[{L['download']}](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json)", ""]
     for key, names in GROUPS:
         group = ops.get(key) or []
         if not group:
             continue
         lines += [f"## {names[0 if lang == 'en' else 1]}", ""]
         for path, method, op in group:
-            lines += [f"### {method} {path}", "", f"**{localized(op.get('summary', ''), lang)}** · " + (L["auth_required"] if op.get("security") else L["public"]), ""]
+            lines += [f"### {method} {path}", "", f"**{localized(op.get('summary', ''), lang)}** · " + (L["chat_auth"] if key == "openai-compatible" else L["auth_required"] if op.get("security") else L["public"]), ""]
             params = op.get("parameters", [])
             if params:
                 lines += [f"**{L['params']}**", "", table([L["name"], L["in"], L["type"], L["required"]], [[f"`{p['name']}`", p["in"], type_name(p.get("schema", {})), L["yes"] if p.get("required") else L["no"]] for p in params]), ""]
-            body = op.get("requestBody", {}).get("content", {}).get("application/json", {}).get("schema")
+            bodies = op.get("requestBody", {}).get("content", {})
+            media_type = "multipart/form-data" if "multipart/form-data" in bodies else "application/json"
+            body = bodies.get(media_type, {}).get("schema")
             if body:
                 resolved = resolve(body)
-                lines += [f"**{L['body']}** · `{type_name(body)}`", "", "```json", json.dumps(example(body), ensure_ascii=False, indent=2), "```", ""]
+                lines += [f"**{L['body']}** · `{media_type}` · `{type_name(body)}`", ""]
+                if media_type == "application/json":
+                    lines += ["```json", json.dumps(example(body), ensure_ascii=False, indent=2), "```", ""]
                 props = resolved.get("properties", {})
                 if props:
                     required = set(resolved.get("required", []))

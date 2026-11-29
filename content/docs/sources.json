@@ -60,16 +60,22 @@
         "title_tr": "V4 arama görünümlerini yeniden oluşturma"
       },
       {
+        "src": "docs/release-notes-0.10.0.md",
+        "slug": "release-notes-0.10.0",
+        "title": "MESA 0.10.0 release notes",
+        "title_tr": "MESA 0.10.0 sürüm notları"
+      },
+      {
         "src": "CHANGELOG.md",
         "slug": "release-notes",
-        "title": "Release Notes v0.9.5",
-        "title_tr": "Sürüm Notları v0.9.5"
+        "title": "Core release history",
+        "title_tr": "Core sürüm geçmişi"
       },
       {
         "src": "docs/release-notes-0.9.5.md",
         "slug": "release-notes-0.9.5",
-        "title": "MESA 0.9.5 release notes",
-        "title_tr": "MESA 0.9.5 sürüm notları"
+        "title": "MESA 0.9.5 release notes (history)",
+        "title_tr": "MESA 0.9.5 sürüm notları (geçmiş)"
       },
       {
         "src": "docs/README.md",
@@ -156,10 +162,10 @@
         "title_tr": "Uyarlanabilir sorgu planlama"
       }
     ],
-    "commit": "c725616364f3931249bd05a62676f132b65768e1",
+    "commit": "8e8de69e556d7b902f23fab0e16727d750f456ef",
     "version_source": "pyproject.toml",
-    "release_tag": "v0.9.5",
-    "release_date": "2026-11-24"
+    "release_tag": "v0.10.0",
+    "release_date": "2026-11-29"
   },
   "lore": {
     "repo_url": "https://github.com/Yasou13/MESA_Lore.git",
