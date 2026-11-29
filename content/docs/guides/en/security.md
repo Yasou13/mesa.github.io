@@ -14,6 +14,6 @@ Source-linked context is not independently verified truth. `UNTRUSTED_MEMORY_EVI
 
 Purge erases the document’s owned source and extracted text while retaining audit IDs and hashes. Shared assertion/entity text remains while another document owns it. Protect local credentials and generated MCP configuration.
 
-## Bounded request work in v0.9.5
+## Request rate limits
 
-Legal rule extraction, citation resolution, scope construction and heavy token scoring bound caller-text work and yield thread execution so health requests can run during measured heavy repros. In v0.9.5, per-minute and daily rate limits are not enforced for `/v4/*` and `/control/*`. Stores upgraded from earlier versions may still hold the old graph database directory; 0.9.5 no longer opens it, but treat it as sensitive until you delete it. See [current limitations](docs/core/limitations/). Legal names, identities and exact-match promotion are resolved within the authorized tenant/dataset/agent/time scope.
+With `MESA_RATE_LIMIT_ENABLED=true`, each authenticated principal is limited to 60 requests per minute and 10,000 per day by default on `/v4/*`, `/v1/chat/completions` and `/control/*`. Set `MESA_RATE_LIMIT_PER_MINUTE` and `MESA_DAILY_REQUEST_LIMIT` to change the limits. Local `mesa start` defaults to off and the self-hosted Docker profile defaults to on. Daily counts persist in SQLite. An over-limit request returns HTTP 429 with `Retry-After`.

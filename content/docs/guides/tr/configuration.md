@@ -4,13 +4,7 @@
 
 ## İsteğe bağlı modeller ve doğrulama
 
-`MESA_LLM_MODEL=provider:model` ve `MESA_EMBEDDING_MODEL=provider:model` kullanın. Örneğin:
-
-```bash
-MESA_MODEL_ENABLED=true
-MESA_LLM_MODEL=ollama:qwen2.5:7b
-MESA_EMBEDDING_MODEL=ollama:bge-m3
-```
+Gömme ve sohbet modellerini seçip doğrulamak için `mesa setup` çalıştırın. Ayarlar bir sonraki `mesa start` için kaydedilir. Sohbet için `MESA_LLM_MODEL`, gerekirse `MESA_LLM_BASE_URL` ve `MESA_LLM_API_KEY` ayarlayın. Yerel Ollama sunucusu için OpenAI uyumlu `http://127.0.0.1:11434/v1` adresini ve sunucudaki model adını kullanın.
 
 Yerel ayarları `~/.mesa/.env` dosyasına koyup sunucuyu yeniden başlatın. Seçilen sağlayıcı kurulu ve çalışır olmalıdır. `MESA_EMBEDDING_ENABLED`, model bayrağını izler. Modeller açık olsa da varsayılan `MESA_EXTRACTION_ENABLED=false` değeridir; açık uçlu SPO çıkarımı için açıkça `true` yapın. İkisi kapalıyken de veri alımı ve BM25 araması çalışır; VECTOR adımları SKIPPED olur ve eksik olarak bildirilir. Embedding sonradan açılırsa atlanan vektörler combined başlangıcında tamamlanır.
 

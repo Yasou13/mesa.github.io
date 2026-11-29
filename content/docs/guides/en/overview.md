@@ -4,8 +4,8 @@ MESA Core stores durable, scoped memory with source evidence. SQLite owns canoni
 
 ## Start locally
 
-Follow the [local quickstart](docs/core/getting-started/) using the verified PyPI package `mesa-memory==0.9.5`. Run `mesa start`, then `mesa add` and `mesa search`. BM25 needs no model. OpenAI/Ollama are in the base package; Anthropic needs `[adapters]` and local ML/reranking needs `[ml]`.
+Follow the [local quickstart](docs/core/getting-started/) with `mesa-memory==0.10.0`. Use `mesa start`, `mesa add` and `mesa search` for BM25 search. Use `mesa setup` to add a chat model for answers and summaries.
 
 ## Release baseline
 
-These guides follow tag [v0.9.5](https://github.com/Yasou13/MESA/tree/v0.9.5), commit `c725616364f3931249bd05a62676f132b65768e1`. The changelog dates this release 24 November 2026; the tag and the PyPI wheel and sdist were verified the same day. Search runs BM25 with prefix matching, adds vector search when an embedding model is set, applies the built-in Turkish legal rules by default and can rerank optionally. The assertion fusion weight is 0.0. Versioned documents carry `metadata.valid_from`/`valid_to` and can be searched at a point in time with `valid_at`. The graph store was removed in 0.9.5; see [graph store removed](docs/core/graph/). Models remain off by default. Alpha / production NO-GO remains. See [release notes and limits](docs/core/release-notes/).
+These guides follow [Core v0.10.0](https://github.com/Yasou13/MESA/tree/v0.10.0). Search uses BM25 with prefix matching and optional vectors and reranking. It applies Turkish legal rules by default. Versioned documents support point-in-time search with `valid_at`. See the [release notes](docs/core/release-notes-0.10.0/) for file uploads, grounded answers and the other changes. Production certification is still pending.

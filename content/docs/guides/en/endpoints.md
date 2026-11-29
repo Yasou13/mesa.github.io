@@ -531,7 +531,9 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
   "document_id": "archive-hours",
   "title": "Archive opening hours",
   "source_ref": "demo://archive-hours",
-  "content": "The archive opens at nine on weekdays."
+  "content": "The archive opens at nine on weekdays.",
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace"
 }
 ```
 
@@ -728,7 +730,12 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 
 ```json
 {
-  "query": "When does the archive open?"
+  "query": "When does the archive open?",
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace",
+  "dataset_ids": [
+    "docs-dataset"
+  ]
 }
 ```
 
@@ -799,7 +806,12 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 
 ```json
 {
-  "question": "string"
+  "question": "When does the archive open?",
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace",
+  "dataset_ids": [
+    "docs-dataset"
+  ]
 }
 ```
 
@@ -974,9 +986,11 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 {
   "messages": [
     {
-      "role": "string"
+      "role": "user",
+      "content": "When does the archive open?"
     }
-  ]
+  ],
+  "model": "mesa"
 }
 ```
 

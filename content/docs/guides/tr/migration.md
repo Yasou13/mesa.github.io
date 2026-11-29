@@ -2,17 +2,17 @@
 
 Sistemi çevrimdışına alıp yedekleyin. V4 tek combined süreciyle çalışır; modeller isteğe bağlıdır. V4 öncesi depolama biçimindeki veri ayrı bir kök gerektirir. Geri dönüş için sakladığınız yedeği yeni ve boş bir dizine yükleyin; dönüştürülen dizinin sürümünü yerinde düşürmeyin.
 
-## v0.9.5 geçişini hazırlayın
+## Yükseltmeye hazırlanın
 
-Eski kökün şema ve embedding kimliğini kaydedip v0.9.5’in kilitlenmiş ortamını kullanın. Aşağıdaki kaynak eki önceki v0.8.0 yükseltmesini anlatır; tarihsel geçiş rehberidir. Yükseltmeden önce yerel kimlik bilgilerini, isteğe bağlı model ayarlarını ve tam belge sürüm davranışını inceleyin. [İşletim](docs/core/operations/), [API](docs/core/api-reference/) ve [sürüm sınırları](docs/core/limitations/) belgelerine bakın.
+Eski kökün şema ve embedding kimliğini kaydedip v0.10.0’ın kilitlenmiş ortamını kullanın. Aşağıdaki kaynak eki önceki v0.8.0 yükseltmesini anlatır; tarihsel geçiş rehberidir. Yükseltmeden önce yerel kimlik bilgilerini, isteğe bağlı model ayarlarını ve tam belge sürüm davranışını inceleyin. [İşletim](docs/core/operations/), [API](docs/core/api-reference/) ve [sürüm sınırları](docs/core/limitations/) belgelerine bakın.
 
-## v0.9.4’ten v0.9.5’e yükseltme
+## v0.10.0’a yükseltin
+
+Yazıcı sürecini durdurup SQLite deposunu çevrimdışı yedekleyin, ardından `pip install --upgrade mesa-memory==0.10.0` çalıştırın. Yükseltme revizyonları korur ve atıf konumlarını geriye dönük doldurur. Sürümün geçiş testleri 0.9.3, 0.9.4 ve 0.9.5 depolarını kapsar. 0.9.3 ile aynı sıralamayı karşılaştırmak için `MESA_RRF_ASSERTION_WEIGHT=1.0` değerini koruyun. Sohbet için `MESA_LLM_MODEL`, yerel veya özel sunucu için ayrıca `MESA_LLM_BASE_URL` kullanın. MCP istemcilerini `mesa mcp config <client>` ile ayarlayın. [Sürüm notlarına](docs/core/release-notes-0.10.0/) bakın.
+
+## Önceki v0.9.4 → v0.9.5 yükseltmesi
 
 Önce tek depolama sahibini durdurun ve tam çevrimdışı yedek alın. Ardından paketi yükseltin:
-
-```bash
-pip install --upgrade mesa-memory==0.9.5
-```
 
 - Başlangıç, yalnızca ileri yönlü `f9c0d1e2f3a4` migration’ını uygular. Bu migration eski çizge satırlarını görünüm ve çıktı kayıt tablolarından siler; görünümleri tamamlanmış değişiklikleri `COMMITTED` olarak işaretler. Geri dönmek için v0.9.4’ü yükseltme öncesi depo anlık görüntüsüyle çalıştırın.
 - Çizge deposu kaldırıldı. Eski `kuzu_db` dosyaları yok sayılır; yedeğinizi doğruladıktan sonra elle silin. `MESA_GRAPH_ENABLED`, `MESA_RRF_GRAPH_WEIGHT` ve `MESA_V4_GRAPH_TIMEOUT_SECONDS` yok sayılır; her anahtar için başlangıçta bir uyarı yazılır. Bkz. [çizge deposu kaldırıldı](docs/core/graph/).
@@ -26,7 +26,7 @@ v0.9.3’ten v0.9.4’e yükseltme, yalnızca ileri yönlü `f7a8b9c0d1e2` ve `f
 
 ## Mevcut v0.9.1 veri alımı indeksleri
 
-Normal başlangıç `e6f7a8b9c0d1` migration’ını uygular. Yükseltmeden önce tek depolama sahibini durdurun ve tam çevrimdışı yedek alın. [Yedek ve geri yükleme](docs/core/operations/) ile [tek sahipli kurtarma](docs/core/rebuild-runbook/) prosedürünü izleyin. Doğrulanmış PyPI paketiyle `pip install --upgrade mesa-memory==0.9.5` kullanarak yükseltin; [kuruluma](docs/core/installation/) bakın. Yeni sürümlerde önceki parçalama planı için `MESA_CHUNKING=plain`, önceki vektör ağırlığı için `MESA_RRF_VECTOR_WEIGHT=1` kullanın. Mevcut ACTIVE sürümler değişmez.
+Normal başlangıç `e6f7a8b9c0d1` migration’ını uygular. Yükseltmeden önce tek depolama sahibini durdurun ve tam çevrimdışı yedek alın. [Yedek ve geri yükleme](docs/core/operations/) ile [tek sahipli kurtarma](docs/core/rebuild-runbook/) prosedürünü izleyin. Doğrulanmış PyPI paketiyle `pip install --upgrade mesa-memory==0.10.0` kullanarak yükseltin; [kuruluma](docs/core/installation/) bakın. Yeni sürümlerde önceki parçalama planı için `MESA_CHUNKING=plain`, önceki vektör ağırlığı için `MESA_RRF_VECTOR_WEIGHT=1` kullanın. Mevcut ACTIVE sürümler değişmez.
 
 ## Yükseltirken değişen varsayılanları inceleyin
 

@@ -232,7 +232,7 @@ audit must remain `NOT EXECUTED`, never converted to a simulated success.
 
 ## Upgrading to v0.8.0
 
-Current package metadata is 0.9.5. The v0.8.1 publication was owner-approved with the limitations in
+Current package metadata is 0.10.0. The v0.8.1 publication was owner-approved with the limitations in
 the [release notes](docs/core/release-notes/#v081-publication); it does not certify production
 readiness. Confirm actual tags in GitHub Releases. This guide describes changes
 since v0.7.1, not a completed production migration.

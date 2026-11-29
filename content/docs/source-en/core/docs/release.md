@@ -1,6 +1,6 @@
 # Release procedure
 
-The pinned source describes V4 package `0.9.5`. The owner previously authorized the v0.8.1 source release exception recorded below. See the website release notes for verified v0.9.5 tag and PyPI publication. Production qualification
+The pinned source describes V4 package `0.10.0`. The owner previously authorized the v0.8.1 source release exception recorded below. See the website release notes for Core v0.10.0. Production qualification
 is still assessed as a release candidate. The production decision stays `NO-GO`
 until Final MVP Certification is complete. Assigning a version number or a tag
 does not on its own mean production GO. Old V3 tags/release records are read in their historical context.
@@ -38,9 +38,10 @@ uv run ruff check .
 uv run mypy mesa_memory mesa_storage mesa_workers mesa_api mesa_client \
   --ignore-missing-imports --explicit-package-bases --follow-imports=skip
 make test-local
-# Separate adapter-inclusive gate: make test-all after installing dev + adapters
 uv build --wheel
 ```
+
+The empty `adapters` extra remains for compatibility. The OpenAI client is a base dependency.
 
 Compose contracts:
 
@@ -108,6 +109,13 @@ Release artifacts carry together:
 - the retained backup location and the cutover rollback procedure;
 - v4 API/OpenAPI, SDK/MCP contract test results;
 - benchmark and soak evidence.
+
+## Upgrade from 0.9.3–0.9.5
+
+1. Stop MESA and any workers writing to the same store. Back up the MESA home and any separate `MESA_STORAGE_ROOT`, including SQLite, access policy, configuration and projections.
+2. Install the new wheel and run `mesa start --home` with the previous home and storage settings. Startup applies outstanding migrations.
+3. Check `/health/init` and the startup log. Repeat undated searches with models off and compare ranks, IDs, passages and scores under the same settings. For 0.9.3 parity, carry forward `MESA_RRF_ASSERTION_WEIGHT=1.0`. Removed graph settings issue warnings.
+4. To roll back, stop the new process, install the earlier wheel and restore the pre-upgrade backup to a separate directory.
 
 Restore never overwrites an existing target. If a parity or health gate fails, there is
 no cutover. The previous storage backup and compatible code and configuration are kept for rollback.

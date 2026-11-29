@@ -1,11 +1,7 @@
-## İki bağlantı seçeneğini ayırın
+## Yerel MCP istemcisi bağlayın
 
-Doğrudan V4 stdio sunucusu ile HTTP geçidi ve yerel köprü farklı biçimde çalışır. Belirli veri kümeleriyle sınırlı köprü, sunucunun verdiği erişim kapsamını korur; tüm sistemi değiştiren yeniden oluşturma işlemini açmaz. Bir aracın kullanılabilir olması, sistemin yetenek bildirimine bağlıdır. MCP kullanmak kimlik doğrulamayı atlamaz.
+`mesa start` ile MESA’yı başlatın, ardından `mesa mcp config codex` çalıştırıp çıktıyı MCP istemcinizin yapılandırmasına yapıştırın. Diğer istemciler için `codex` yerine `claude-code`, `claude-desktop`, `cursor`, `gemini` veya `antigravity` yazın. Çıktı MESA API anahtarını içerir, gizli saklayın.
 
-## Ayrıntılara geçin
+## Araçlar ve yetkiler
 
-Tam bağlantı kuralları aşağıdaki özgün kaynakta bulunur. Ayrıca [mimariyi](architecture/), [API’yi](docs/core/api-reference/), [işletim koşullarını](docs/core/operations/) ve [sürümün sınırlarını](docs/core/limitations/) okuyun.
-
-## v0.9.5 ile çalışma
-
-Doğrudan V4 stdio, MCP istemcisinin araç onaylarını ve API anahtarının yetkilerini kullanır; gateway onay/denetimi ayrı bir bağlantıdır. Önce `mesa start`, sonra `mesa mcp-config` çalıştırın; üretilen yapılandırmayı özel tutun.
+Yerel `mesa-mcp` sunucusu stdio kullanır. Araç onaylarını istemci yönetir, anahtarın yetkilerini MESA denetler. `mesa_recall` oturumla veya veri kümesi kapsamında arar ve `document_ids` ile filtreleyebilir. `mesa_ask` ve `mesa_summarize` sunucudaki sohbet modelini kullanır. İsteğe bağlı HTTP ağ geçidinin kendi bağlantı, onay ve denetim ayarları vardır.

@@ -116,27 +116,27 @@ function validateMediaData() {
 validateMediaData();
 
 const docs = {
-  readme: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/README.md`,
-  gettingStarted: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/getting-started.md`,
-  architecture: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/architecture-v4.md`,
-  concepts: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/concepts-and-ingestion.md`,
-  configuration: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/configuration.md`,
-  retrieval: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/retrieval-and-graph.md`,
-  api: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/api-reference.md`,
-  cli: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/api-reference.md#cli-commands`,
-  mcp: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/README_MCP.md`,
-  installation: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/getting-started.md#installation`,
-  migration: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/RUNBOOK.md#upgrade-v080`,
-  releaseNotes: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#095---2026-11-24`,
-  releasePolicy: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/release.md`,
-  rebuild: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/v4-rebuild-runbook.md`,
-  security: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/SECURITY.md`,
-  troubleshooting: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/RUNBOOK.md#troubleshooting`,
-  limitations: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/architecture-v4.md#limitations`,
-  contributing: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/CONTRIBUTING.md`,
-  openapi: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/reference/openapi.json`,
-  retrievalFixture: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/tests/test_v4_independent_retrieval_audit.py`,
-  retrievalAudit: `${repos.core}/blob/c725616364f3931249bd05a62676f132b65768e1/docs/testing.md`,
+  readme: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/README.md`,
+  gettingStarted: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md`,
+  architecture: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/architecture-v4.md`,
+  concepts: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/concepts-and-ingestion.md`,
+  configuration: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/configuration.md`,
+  retrieval: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/retrieval-and-graph.md`,
+  api: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/api-reference.md`,
+  cli: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/api-reference.md#cli-commands`,
+  mcp: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/README_MCP.md`,
+  installation: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md#installation`,
+  migration: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/RUNBOOK.md#upgrade-v080`,
+  releaseNotes: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/release-notes-0.10.0.md`,
+  releasePolicy: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/release.md`,
+  rebuild: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/v4-rebuild-runbook.md`,
+  security: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/SECURITY.md`,
+  troubleshooting: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/RUNBOOK.md#troubleshooting`,
+  limitations: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/architecture-v4.md#limitations`,
+  contributing: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CONTRIBUTING.md`,
+  openapi: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json`,
+  retrievalFixture: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/tests/test_v4_independent_retrieval_audit.py`,
+  retrievalAudit: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/testing.md`,
   certificationAudit: `${repos.certification}/blob/3b7562cb65800cde27877dc3a7cd505a70822bf8/reports/profile-b-comprehensive-repair/FINAL_AUDIT_AND_REPAIR_REPORT.md`,
   dataGuide: `${repos.data}/blob/main/docs/KULLANIM_KILAVUZU.md`,
   lawStatus: `${repos.law}/blob/b791be27a5d9d2e0306057529f6a5dce222673a4/docs/mvp-final-verification.md`
@@ -255,7 +255,7 @@ function footer() {
   const link = (path, label) => `<a href="${route(path)}">${label}</a>`;
   return `
     <footer class="site-footer">
-      <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>v${project.version}</span> · <span>${chrome('Alpha', 'Alfa')}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
+      <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>v${project.version}</span> · <span>${project.maturity}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
         <div class="footer-actions"><a class="footer-pill" href="${repos.core}" target="_blank" rel="noopener noreferrer">${navigationIcon('github')}<span>GitHub</span></a><a class="footer-pill" href="${route('early-access/')}">${chrome('Early access', 'Erken erişim')}</a></div></div>
       <div class="footer-groups">
         ${group(chrome('Product', 'Ürün'), [link('how-it-works/', chrome('How it works', 'Nasıl çalışır')), link('architecture/', chrome('Architecture', 'Mimari')), link('ecosystem/', chrome('Ecosystem', 'Ekosistem')), link('#use-cases', chrome('Use cases', 'Kullanım alanları')), link('lore/', 'MESA Lore'), link('law/', 'MESA Law'), link('data/', 'MESA Data'), link('benchmark/', 'Benchmark')])}
@@ -264,7 +264,7 @@ function footer() {
         ${group(chrome('Project', 'Proje'), [link('about/', chrome('About', 'Hakkında')), link('status/', chrome('Status', 'Durum')), link('changelog/', chrome('Changelog', 'Değişiklik günlüğü')), link('account/', chrome('My account', 'Hesabım')), external(repos.issues, chrome('Open an issue', 'Issue açın')), external(projectLicenseUrl, chrome('Apache License 2.0', 'Apache 2.0 Lisansı'))])}
       </div>
       <nav class="footer-legal" aria-label="${chrome('Legal', 'Yasal')}">${[['privacy/', chrome('Privacy Policy', 'Gizlilik Politikası')], ['legal/kvkk/', chrome('KVKK Notice', 'KVKK Aydınlatma Metni')], ['legal/cookies/', chrome('Cookie Policy', 'Çerez Politikası')], ['legal/terms/', chrome('Terms of Use', 'Kullanım Koşulları')], ['legal/commercial-messages/', chrome('Commercial Messages', 'Ticari İleti Onayı')]].map(([path, label]) => link(path, label)).join('')}</nav>
-      <div class="footer-bottom"><span>© 2026 MESA contributors</span><span>${chrome('Docs match Core v0.9.5', 'Belgeler Core v0.9.5 ile uyumlu')}</span></div>
+      <div class="footer-bottom"><span>© 2026 MESA contributors</span><span>${chrome(`Docs match Core v${project.version}`, `Belgeler Core v${project.version} ile uyumlu`)}</span></div>
       <div class="footer-wordmark" aria-hidden="true"></div>
     </footer>`.trim();
 }
@@ -324,7 +324,7 @@ function actionExample(compact = false) {
   </div>`;
 }
 
-const productHelpers = () => ({header,footer,route,cta,actionExample,repos,language:currentLanguage});
+const productHelpers = () => ({header,footer,route,cta,actionExample,repos,language:currentLanguage,project});
 function home() { return productHome(productHelpers()); }
 function architecture() { return architecturePage(productHelpers()); }
 function retrieval() { return retrievalPage(productHelpers()); }
@@ -711,7 +711,7 @@ function mcpPage() {
       <header class="docs-article-header">
         <p class="eyebrow">MODEL CONTEXT PROTOCOL</p>
         <h1>Two integration paths.<br><em>Different runtime contracts.</em></h1>
-        <p>MESA v0.9.5 supports direct V4 stdio with mesa mcp-config, plus a separately managed HTTP gateway and local bridge.</p>
+        <p>${chrome('Connect a local MCP client over stdio or use the optional HTTP gateway.', 'Yerel MCP istemcisini stdio üzerinden bağlayın veya isteğe bağlı HTTP ağ geçidini kullanın.')}</p>
         <div class="actions">
           ${cta('Source guide', docs.mcp, 'primary', true)}
           ${cta('Core repository', repos.core, 'secondary', true)}
@@ -722,13 +722,13 @@ function mcpPage() {
         <article>
           <p class="eyebrow">DIRECT V4 · LOCAL</p>
           <h2>Direct stdio server</h2>
-          <p><code>mesa_mcp.server</code> runs a V4 JSON-RPC stdio stream against the HTTP API. Run mesa start, then mesa mcp-config to generate the private client configuration. Tool approvals come from the MCP client and access comes from the API key’s grants.</p>
+          <p>${chrome('Run mesa start, then mesa mcp config codex to print the private client configuration. Tool approvals come from the MCP client and the API key sets the access scope.', 'Önce mesa start, sonra gizli istemci yapılandırmasını yazdırmak için mesa mcp config codex çalıştırın. Araç onaylarını istemci yönetir, erişim kapsamını API anahtarı belirler.')}</p>
           <div class="tag-row"><span>stdio</span><span>HTTP API</span><span>project scope</span></div>
         </article>
         <article class="highlight">
           <p class="eyebrow">CURRENT V4 PATH</p>
-          <h2>Gateway + local bridge</h2>
-          <p>A separately supervised HTTP gateway owns credentials, policy, approvals, operation state, and connections. Codex can connect directly to its <code>/mcp</code> endpoint; Antigravity uses a binding-scoped stdio bridge.</p>
+          <h2>${chrome('Optional HTTP gateway', 'İsteğe bağlı HTTP ağ geçidi')}</h2>
+          <p>${chrome('The optional HTTP gateway manages server-side policies, approvals and audit records for multiple clients.', 'İsteğe bağlı HTTP ağ geçidi birden çok istemci için sunucu tarafındaki kuralları, onayları ve denetim kayıtlarını yönetir.')}</p>
           <div class="tag-row"><span>V4</span><span>approvals</span><span>binding-scoped</span></div>
         </article>
       </section>
@@ -738,18 +738,18 @@ function mcpPage() {
       <section id="bridge-tools" class="tool-section">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">V4 BRIDGE TOOLS</p>
-            <h2>Operations expose<br><em>their real state.</em></h2>
+            <p class="eyebrow">${chrome('V4 STDIO TOOLS', 'V4 STDIO ARAÇLARI')}</p>
+            <h2>${chrome('Search and answer', 'Arayın, yanıt alın')}<br><em>${chrome('with source evidence.', 've kaynağı görün.')}</em></h2>
           </div>
-          <p>Writes return durable operation IDs. Default policy may return PENDING_APPROVAL rather than holding stdio open.</p>
+          <p>${chrome('Recall works with models off. Ask and summarize use the server’s configured chat model.', 'Modeller kapalıyken arama çalışır. Yanıt ve özet sunucuda ayarlanan sohbet modelini kullanır.')}</p>
         </div>
         <div class="tool-list">
-          <div><code>mesa_health</code><span>Bridge, gateway, MESA, and spool health</span></div>
-          <div><code>mesa_recall</code><span>Scoped V4 search or token-bounded context</span></div>
-          <div><code>mesa_remember</code><span>Durable write operation</span></div>
-          <div><code>mesa_improve</code><span>Revision operation with idempotency key</span></div>
-          <div><code>mesa_forget</code><span>Purge operation; never queued offline</span></div>
-          <div><code>mesa_get_operation_status</code><span>Approval and mutation progress</span></div>
+          <div><code>mesa_health</code><span>${chrome('Check API health and capabilities', 'API sağlığını ve yeteneklerini denetleyin')}</span></div>
+          <div><code>mesa_recall</code><span>${chrome('Search authorized passages', 'Yetkili pasajlarda arayın')}</span></div>
+          <div><code>mesa_ask</code><span>${chrome('Answer with citations', 'Atıflı yanıt alın')}</span></div>
+          <div><code>mesa_summarize</code><span>${chrome('Summarize one document revision', 'Tek belge revizyonunu özetleyin')}</span></div>
+          <div><code>mesa_remember</code><span>${chrome('Store document memory', 'Belgeyi hafızaya kaydedin')}</span></div>
+          <div><code>mesa_forget</code><span>${chrome('Purge a document from the catalog', 'Belgeyi katalogdan kalıcı olarak silin')}</span></div>
         </div>
       </section>
 
@@ -757,10 +757,8 @@ function mcpPage() {
         <p class="eyebrow">BOUNDARY NOTES</p>
         <ul class="check-list">
           <li>stdout is reserved for MCP JSON-RPC; logs go to stderr</li>
-          <li>bridges do not import or access storage backends</li>
-          <li>credentials live outside project configuration</li>
-          <li>missing client/workspace bindings fail closed</li>
-          <li>the exact supported host depends on the selected integration path</li>
+          <li>${chrome('Keep the API key in the generated snippet private', 'Üretilen yapılandırmadaki API anahtarını gizli saklayın')}</li>
+          <li>${chrome('The server checks the API key’s grants on each call', 'Sunucu her çağrıda API anahtarının yetkilerini denetler')}</li>
         </ul>
       </section>
 `;
@@ -774,19 +772,19 @@ function statusPage() {
       <section class="page-hero compact page-hero--operational status-accent">
         <p class="eyebrow">PROJECT STATUS</p>
         <h1>Transparent by default.<br><em>No borrowed confidence.</em></h1>
-        <p>Core release information was verified on ${project.statusAsOf}. Independent repository reports retain their own dates and source pins.</p>
+        <p>${chrome(`Core release status as of ${project.statusAsOf}. Independent reports use their own dates and source commits.`, `Core sürüm durumu ${project.statusAsOf} itibarıyladır. Bağımsız raporlarda kendi tarihleri ve kaynak commit’leri geçerlidir.`)}</p>
       </section>
       ${statusStrip()}
 
       <section class="section status-timeline">
         <article>
           <span>CORE</span>
-          <h2>${project.runtime} ${project.maturity.toLowerCase()}</h2>
-          <p>MESA package line v${project.version}. Production remains ${project.production} pending final MVP certification and required production-like gates.</p>
+          <h2>${project.maturity}</h2>
+          <p>MESA package line v${project.version}. Production remains ${project.production} pending production qualification.</p>
           ${external(docs.architecture, 'Canonical architecture')}
-          ${external(docs.releaseNotes, 'v0.9.5 Release notes')}
-          <p>${chrome('GitHub v0.9.5 tag and PyPI publication verified on 24 November 2026. Install mesa-memory==0.9.5.', 'GitHub v0.9.5 etiketi ve PyPI yayını 24 Kasım 2026’da doğrulandı. mesa-memory==0.9.5 kurun.')}</p>
-          ${external('https://github.com/Yasou13/MESA/tree/v0.9.5', 'Official v0.9.5 tag')}
+          ${external(docs.releaseNotes, chrome('Core release notes', 'Core sürüm notları'))}
+          <p>${chrome(`Published on PyPI on 29 November 2026. Install mesa-memory==${project.version}.`, `29 Kasım 2026’da PyPI’da yayımlandı. mesa-memory==${project.version} kurun.`)}</p>
+          ${external(`${repos.core}/tree/v${project.version}`, chrome('Official Core tag', 'Resmî Core etiketi'))}
         </article>
         <article>
           <span>MESA LORE</span>

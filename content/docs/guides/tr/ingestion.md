@@ -27,3 +27,7 @@ Yeni kabul edilen parçalarda hukuk kuralları varsayılan açık; model tabanl�
 ## Sürümlü belgeler
 
 Değişen bir belgenin (değiştirilen bir kanun, güncellenen bir politika) her sürümünü aynı `document_id` altında, saat dilimi içeren bir `metadata.valid_from` ve isteğe bağlı `metadata.valid_to` ile yükleyin. Yalnız tarih içeren veya saat dilimi olmayan değerler ve `valid_from >= valid_to` hiçbir parça yazılmadan HTTP 422 ile reddedilir. Sürümler herhangi bir sırayla gelebilir: hangi sürümün ACTIVE olacağına ve `[valid_from, valid_to)` geçmiş zincirinin nasıl bağlanacağına yükleme sırası değil, geçerlilik sırası karar verir. Sonradan yüklenen eski bir sürüm doğrudan geçmiş olarak saklanır. Aynı `valid_from` ile ikinci bir sürüm HTTP 409, tarihli sürümleri olan bir belgeye tarihsiz sürüm HTTP 422 döndürür. Bkz. [belirli bir andaki hâliyle arama](docs/core/retrieval-and-graph/#guide-belirli-bir-andaki-haliyle-arama).
+
+## Desteklenen dosyalar
+
+Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin veya Markdown için `mesa add FILE`, SDK’daki `add_file` veya `POST /v4/documents/upload` kullanın. Dosya sınırı 50 MB, çıkarılan metin sınırı 5.000.000 UTF-8 bayttır. Revizyonun ilerleyişini [belge durumu uç noktasından](docs/core/api-reference/) izleyin.

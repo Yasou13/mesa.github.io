@@ -12309,7 +12309,7 @@
                 },
                 {
                   "kind": "code",
-                  "code": "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install mesa-memory==0.9.5\nmesa start"
+                  "code": "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install mesa-memory==0.10.0\nmesa start"
                 }
               ]
             },
@@ -12556,7 +12556,7 @@
                 },
                 {
                   "kind": "code",
-                  "code": "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install mesa-memory==0.9.5\nmesa start"
+                  "code": "python3 -m venv .venv\n. .venv/bin/activate\npython -m pip install mesa-memory==0.10.0\nmesa start"
                 }
               ]
             },

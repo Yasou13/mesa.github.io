@@ -30,4 +30,20 @@ HTTP 202 yalnızca isteğin kabul edildiğini bildirir. Başarılı bir yazma `C
 
 ## Tam belge alımı
 
-`POST /v4/documents`; `session_id`, `dataset_id`, `document_id`, `title`, `source_ref`, `content` ve isteğe bağlı `metadata` alır. Yanıt `revision_id`, `revision_number`, `chunk_count`, `mutation_ids` ve `duplicate` içerir. Her mutasyon için COMMITTED bekleyin. Aynı ACTIVE içerik kimliklerini yeniden kullanır; değişen içerik yeni sürüm oluşturur. Sınır 5.000.000 UTF-8 bayttır; boş metin 422 döndürür ve silinmiş belge kimliği yeniden kullanılamaz. `Mesa().add()` bu uç noktayı kullanır.
+`POST /v4/documents`; `dataset_id`, `document_id`, `title`, `source_ref`, `content` ve isteğe bağlı `metadata` alır. Kapsam için `session_id` veya `tenant_id` ile `workspace_id` gönderin. Yanıt `revision_id`, `revision_number`, `chunk_count`, `mutation_ids` ve `duplicate` içerir. Her mutasyon için COMMITTED bekleyin. Aynı ACTIVE içerik kimliklerini yeniden kullanır; değişen içerik yeni sürüm oluşturur. Sınır 5.000.000 UTF-8 bayttır; boş metin 422 döndürür ve silinmiş belge kimliği yeniden kullanılamaz. `Mesa().add()` bu uç noktayı kullanır.
+
+## Yükleyin, durumu izleyin ve pasajı okuyun
+
+Dosya için çok parçalı form verisiyle `POST /v4/documents/upload`, JSON metni için `POST /v4/documents` kullanın. İkisi de HTTP 202 kabul kaydı döndürür. Her revizyonun aşaması, parça sayıları ve varsa hata mesajı için `GET /v4/documents/{document_id}` kullanın. `GET /v4/documents/{document_id}/text` etkin revizyonu açar. Önceki bir revizyon için `revision_id`, arama atfındaki karakter aralığı için `start` ve `end` gönderin. İki GET uç noktası da üst alan, çalışma alanı ve veri kümesi kimliklerini ve veri kümesinde okuma yetkisini ister.
+
+Oturumsuz alım ve arama için üst alan, çalışma alanı ve veri kümesi kapsamını gönderin. Alım `WRITER`, arama `READER` rolü gerektirir. Her iki işlem için de anahtarın ajana yönelik `SESSION_CREATE` izni gerekir. Doğrudan HTTP istemcisinde önce katalog kapsamını oluşturun. Arama, sıralamadan önce 1–64 `document_ids` ile filtreleyebilir. Sonuçlar revizyon, parça ve karakter aralığını, PDF için sayfayı, XLSX için sayfa adını ve satır aralığını içerir.
+
+## Soru sorun, özet alın ve OpenAI uyumlu sohbeti kullanın
+
+[`mesa setup`](docs/core/configuration/) ile sohbet modeli ayarlayın. `POST /v4/ask`, bir soru ve yetkili oturum ya da veri kümesi kapsamı alır. Atıflı yanıt döndürür, kanıt yetersizse `not_found: true` verir. `POST /v4/documents/{document_id}/summary` varsayılan olarak etkin revizyonu özetler. Başka bir revizyon için `revision_id` gönderin.
+
+MESA API anahtarını Bearer belirteci veya `X-API-Key` olarak `POST /v1/chat/completions` adresine gönderin. `model` alanını `mesa` veya `mesa:<tenant>/<workspace>/<dataset>` olarak ayarlayın. Uç nokta son metin içeren kullanıcı mesajını yanıtlar ve numaralı atıflar ile `mesa_citations` döndürür. `stream: true` seçilirse tamamlanmış yanıt tek bir SSE parçasında, ardından `[DONE]` gönderilir. Sohbet modeli ayarlanmamışsa bu üç uç nokta HTTP 409 döndürür.
+
+## Modelinize arama araçları verin
+
+`mesa_client.get_openai_tools()`, `MESA_OPENAI_TOOLS` içindeki `search`, `read_text` ve `list_documents` tanımlarını OpenAI biçiminde döndürür. Araç çağrılarını `execute_tool_call` veya `aexecute_tool_call` ile çalıştırın. Okuma kapsamını MESA API anahtarı ve veri kümesi yetkileri belirler.

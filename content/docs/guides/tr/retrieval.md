@@ -31,3 +31,9 @@ Tarih veya yargı yeri filtresi olmayan, tüm veri kümesini kapsayan aramalar v
 Hukuk kuralları açıkken izinli başlıklar ve ilk parça kanun başlıkları, `K.` dâhil kapsam önbellekli kanun adları öğretir. Tam kanun/madde veya kararın kendi esas/karar numarası, birleştirme ve isteğe bağlı yeniden sıralamadan sonra belge sırasıyla en fazla üç konumu başa alabilir; diğer sonuçlar düzenini korur. Karar kimliği sıfırıncı parçanın ilk 300 karakterinde başlamalıdır. Sonraki alıntılar sayılmaz. Yalnızca AYM gibi mahkeme adları Anayasa’yı seçmez.
 
 `retrieval_provenance.legal_items`, özgün parça konumlarıyla sürümlü öğeleri döndürür; SPO kayıtlarından ayrıdır ve birleştirme skoruna eklenmez. `MESA_LEGAL_RULES_ENABLED=false`, hukuki işlemeyi atlar, sonuç kopyalarındaki mevcut hukuki ekleri gizler ve genel aramayı açık tutar. Kalıcı anlık görüntüler/kimlikler saklanır.
+
+## Aramayı daraltın ve atıfları açın
+
+Mevcut bir oturumla veya üst alan, çalışma alanı ve veri kümesi kapsamında arama yapın. `document_ids` sıralamayı seçtiğiniz belgelerle sınırlar. Her sonuçta revizyon kimliği, parça kimliği ve karakter aralığı bulunur. Bu aralığı aynı revizyonda [belge metni uç noktasıyla](docs/core/api-reference/) açın.
+
+Soru yanıtlama ve oturum bağlamı varsayılan olarak `expand=none` ve `retrieval_mode=single` kullanır. Yakındaki metni eklemek için `neighbors` veya `article` seçin. Ayarlanmış sohbet modeliyle sorgu planlaması için `adaptive` seçin. Atıflar özgün pasajı göstermeye devam eder.

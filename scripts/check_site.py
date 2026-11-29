@@ -227,10 +227,12 @@ class PageParser(HTMLParser):
 
 
 # Core 0.9.5 removed the graph store (Kùzu, graph lane, PageRank telemetry, graph
-# settings); 0.9.4 removed V3, LLM consolidation and Tier 3 validation. Current
-# pages must not present them. Matching is case-insensitive on visible text.
+# settings); 0.9.4 removed legacy runtime modes. Core 0.10.0 removed the
+# standalone chat adapters and their selector. Ollama remains an endpoint.
 REMOVED_FEATURE_TERMS = re.compile(
-    r"k[uù]zu|pagerank|graph[ -]lane|\bV3\b|consolidation|\bTier[ -]?3\b|MESA_GRAPH_ENABLED",
+    r"k[uù]zu|pagerank|graph[ -]lane|\bV3\b|consolidation|\bTier[ -]?3\b|MESA_GRAPH_ENABLED"
+    r"|\bMESA_LLM_PROVIDER\b|\b(?:Claude|native Ollama|yerel Ollama) (?:adapters?|bağdaştırıcı\w*)\b"
+    r"|\b(?:Anthropic|Ollama) SDK\w*\b|\banthropic:[\w.-]+",
     re.IGNORECASE,
 )
 
@@ -256,6 +258,7 @@ REMOVED_FEATURE_ALLOWLIST = {
     # Removal notes: they must name what was removed and how to upgrade.
     "docs/core/graph/": "graph store removed in 0.9.5 note",
     "docs/core/migration/": "upgrade guide (old files and ignored settings)",
+    "docs/core/release-notes-0.10.0/": "release notes document adapter removals",
     "docs/core/release-notes-0.9.5/": "Core 0.9.5 release notes mirrored from the tag",
     "research/why-mesa-removed-its-graph-store/": "removal rationale with measurements",
     # Redirect stubs whose only text is the retired URL.
@@ -443,7 +446,7 @@ def main() -> int:
             for anchor in ("the-problem", "why-mesa", "mesa-in-action", "how-it-works", "ecosystem"):
                 if anchor not in parsed.ids:
                     errors.append(f"missing preserved homepage anchor at {relative}: {anchor}")
-            for fixture_field in ("pip install", "mesa-memory==0.9.5", "mesa start", "MESA Core", "MESA"):
+            for fixture_field in ("pip install", "mesa-memory==0.10.0", "mesa start", "MESA Core", "MESA"):
                 if fixture_field not in parsed.visible_text:
                     errors.append(f"missing homepage installation or document example at {relative}: {fixture_field}")
             for scene_id, hidden, state in parsed.scene_media:
@@ -597,7 +600,7 @@ def main() -> int:
                 errors.append(f"missing static marker at /{route}: {marker}")
 
     turkish_markers = {
-        "tr/": ("Modelinize doğru bilgi çıkar.", "pip install", "Alfa"),
+        "tr/": ("Modelinize doğru bilgi çıkar.", "pip install", "MVP (0.10.0)"),
         "tr/how-it-works/": ("archive-tr.txt", "Bir metin dosyası eklersiniz.", "MESA metni aranabilir hâle getirir.", "Uygulamanız bir soru sorar."),
         "tr/docs/lore/": ("MESA Lore nedir?", "Bir oturum nasıl işler?"),
         "tr/guides/": ("Kodlama ajanları", "Belge hafızası", "Hukukta yapay zekâ"),

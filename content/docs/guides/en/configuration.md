@@ -4,13 +4,7 @@
 
 ## Optional models and validation
 
-Use `MESA_LLM_MODEL=provider:model` and `MESA_EMBEDDING_MODEL=provider:model`. For example:
-
-```bash
-MESA_MODEL_ENABLED=true
-MESA_LLM_MODEL=ollama:qwen2.5:7b
-MESA_EMBEDDING_MODEL=ollama:bge-m3
-```
+Run `mesa setup` to select and verify embeddings and chat. It saves settings for the next `mesa start`. For chat, set `MESA_LLM_MODEL` and optionally `MESA_LLM_BASE_URL` and `MESA_LLM_API_KEY`. For a local Ollama server, use the OpenAI-compatible base URL `http://127.0.0.1:11434/v1` and the model name it serves.
 
 Put local settings in `~/.mesa/.env` and restart the local server. The selected provider must be installed and running. `MESA_EMBEDDING_ENABLED` defaults to the model flag. `MESA_EXTRACTION_ENABLED=false` is the default even when models are enabled; set it explicitly to `true` for open-ended SPO extraction. Both off still allows ingestion and BM25 search; disabled VECTOR lanes are SKIPPED and reported as degraded. Enabling embeddings later backfills skipped vectors on combined startup.
 

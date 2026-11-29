@@ -23,7 +23,26 @@ NAMED = {
     "agent_id": "docs-agent", "session_id": "<session_id>", "document_id": "archive-hours",
     "revision_id": "revision-1", "chunk_id": "chunk-1", "title": "Archive opening hours",
     "source_ref": "demo://archive-hours", "content": "The archive opens at nine on weekdays.",
-    "query": "When does the archive open?", "mutation_id": "<mutation_id>", "operation_id": "<operation_id>",
+    "query": "When does the archive open?", "question": "When does the archive open?",
+    "mutation_id": "<mutation_id>", "operation_id": "<operation_id>",
+}
+
+# These fields are optional individually in OpenAPI. Together they show how to
+# make a scoped request and specify a user message.
+REQUEST_EXAMPLES = {
+    "/v4/documents": {"tenant_id": NAMED["tenant_id"], "workspace_id": NAMED["workspace_id"]},
+    "/v4/memory/search": {
+        "tenant_id": NAMED["tenant_id"], "workspace_id": NAMED["workspace_id"],
+        "dataset_ids": [NAMED["dataset_id"]],
+    },
+    "/v4/ask": {
+        "tenant_id": NAMED["tenant_id"], "workspace_id": NAMED["workspace_id"],
+        "dataset_ids": [NAMED["dataset_id"]],
+    },
+    "/v1/chat/completions": {
+        "model": "mesa",
+        "messages": [{"role": "user", "content": NAMED["question"]}],
+    },
 }
 
 GROUPS = [
@@ -220,7 +239,10 @@ def render(lang: str) -> str:
                 resolved = resolve(body)
                 lines += [f"**{L['body']}** · `{media_type}` · `{type_name(body)}`", ""]
                 if media_type == "application/json":
-                    lines += ["```json", json.dumps(example(body), ensure_ascii=False, indent=2), "```", ""]
+                    request = example(body)
+                    if path in REQUEST_EXAMPLES:
+                        request.update(REQUEST_EXAMPLES[path])
+                    lines += ["```json", json.dumps(request, ensure_ascii=False, indent=2), "```", ""]
                 props = resolved.get("properties", {})
                 if props:
                     required = set(resolved.get("required", []))

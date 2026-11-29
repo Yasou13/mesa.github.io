@@ -4,8 +4,8 @@ MESA Core, bilgiyi kaynağı ve erişim kapsamıyla kalıcı olarak saklar. Ası
 
 ## Yerelde başlayın
 
-Doğrulanan PyPI paketi `mesa-memory==0.9.5` ile [yerel hızlı başlangıcı](docs/core/getting-started/) izleyin. `mesa start`, ardından `mesa add` ve `mesa search` kullanın. BM25 için model gerekmez. OpenAI/Ollama temel pakettedir; Anthropic `[adapters]`, yerel ML/yeniden sıralama `[ml]` gerektirir.
+`mesa-memory==0.10.0` ile [yerel hızlı başlangıcı](docs/core/getting-started/) izleyin. BM25 araması için `mesa start`, `mesa add` ve `mesa search` kullanın. Yanıt ve özet üretmek için `mesa setup` ile sohbet modeli ayarlayın.
 
 ## Sürüm temeli
 
-Rehberler [v0.9.5](https://github.com/Yasou13/MESA/tree/v0.9.5) etiketini, `c725616364f3931249bd05a62676f132b65768e1` commit’ini izler. Changelog sürümü 24 Kasım 2026 olarak tarihler; etiket ile PyPI wheel ve sdist dosyaları aynı gün doğrulandı. Arama, önek eşleşmeli BM25 ile çalışır; embedding modeli ayarlıysa vektör aramasını ekler, yerleşik Türk hukuku kurallarını varsayılan olarak uygular ve isteğe bağlı olarak yeniden sıralar. Bilgi kaydı füzyon ağırlığı 0.0’dır. Sürümlü belgeler `metadata.valid_from`/`valid_to` taşır ve `valid_at` ile belirli bir andaki hâliyle aranabilir. Çizge deposu 0.9.5’te kaldırıldı; bkz. [çizge deposu kaldırıldı](docs/core/graph/). Modeller varsayılan olarak kapalıdır. Alfa / üretim NO-GO sürer. [Sürüm notları ve sınırlara](docs/core/release-notes/) bakın.
+Bu rehberler [Core v0.10.0](https://github.com/Yasou13/MESA/tree/v0.10.0) sürümünü izler. Arama önek eşlemeli BM25, isteğe bağlı vektör araması ve yeniden sıralama kullanır. Türk hukuk kuralları varsayılan olarak açıktır. Sürümlü belgelerde `valid_at` ile belirli bir tarihte arama yapabilirsiniz. Dosya yükleme, kaynaklı yanıtlar ve diğer değişiklikler için [sürüm notlarına](docs/core/release-notes-0.10.0/) bakın. Üretim sertifikasyonu henüz tamamlanmadı.

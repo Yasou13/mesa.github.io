@@ -1,6 +1,6 @@
 ## Publication and production qualification
 
-These docs follow Core v0.9.5, tag commit `c725616364f3931249bd05a62676f132b65768e1`. GitHub tag and PyPI wheel/sdist availability (not yanked) were verified on 24 November 2026. Alpha / production NO-GO remains.
+These guides follow Core v0.10.0, tag commit `8e8de69e556d7b902f23fab0e16727d750f456ef`. The release is available on PyPI. Core is at MVP (0.10.0) and production qualification remains NO-GO.
 
 ## Releases wait for CI
 

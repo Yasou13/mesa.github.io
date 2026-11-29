@@ -1,11 +1,7 @@
-## Purpose and boundaries
+## Connect a local MCP client
 
-Run `mesa start` then `mesa mcp-config` for the direct V4 stdio configuration. This path uses client-side tool approval and the API key’s grants without a local control database. The HTTP gateway/bridge has its own bindings, policy and audit lifecycle. A dataset-bound bridge keeps server-authorized scope and does not expose mutating global rebuild. Tool availability is capability-dependent; it does not bypass authentication.
+Start MESA with `mesa start`, then run `mesa mcp config codex` and paste the printed snippet into your MCP client configuration. Replace `codex` with `claude-code`, `claude-desktop`, `cursor`, `gemini` or `antigravity` for those clients. Keep the snippet private because it contains the MESA API key.
 
-## Continue with the maintained contracts
+## Tools and permissions
 
-Use the pinned source reference below for complete tables and operator details. Related guides: [architecture](architecture/), [API](docs/core/api-reference/), [operations](docs/core/operations/) and [release limits](docs/core/limitations/).
-
-## v0.9.5 operation
-
-Direct V4 stdio uses the MCP client’s tool approvals and API key grants; gateway approval/audit is a separate integration. Keep generated mcp-config output private.
+The local `mesa-mcp` server uses stdio. The client handles tool approvals, and MESA checks key permissions. `mesa_recall` searches with a session or a dataset scope and can filter by `document_ids`. `mesa_ask` and `mesa_summarize` use the server’s chat model. The optional HTTP gateway has its own binding, approval and audit settings.

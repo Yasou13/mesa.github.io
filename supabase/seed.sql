@@ -4233,7 +4233,7 @@ Run this in a new folder and keep the terminal open.
 ```text
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.9.5
+python -m pip install mesa-memory==0.10.0
 mesa start
 ```
 
@@ -4372,7 +4372,7 @@ Bunu yeni bir klasörde çalıştırın ve terminali açık bırakın.
 ```text
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.9.5
+python -m pip install mesa-memory==0.10.0
 mesa start
 ```
 

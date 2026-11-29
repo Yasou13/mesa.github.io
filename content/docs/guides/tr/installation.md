@@ -1,49 +1,43 @@
-## Yayımlanmış paketi kurun
+## Yayımlanan paketi kurun
 
-CI, Python 3.11–3.13’ü test eder. 0.9.5 wheel’inin kurulumu temiz bir Python 3.14 ortamında da denetlendi; LanceDB 0.41.0 kurulur, çizge veritabanı kurulmaz. Linux/macOS üzerinde doğrudan; Windows üzerinde Docker veya WSL ile çalışır. Rehberlerle aynı sürümü kurun:
+MESA, Python 3.12–3.14 ile Windows 10/11 ve Apple silicon macOS’ta, Python 3.11 veya üzeriyle Linux’ta doğrudan çalışır. [PowerShell ve Bash adımlarına](docs/core/getting-started/) bakın.
 
 ```bash
-pip install mesa-memory==0.9.5
+pip install mesa-memory==0.10.0
 mesa start
 ```
 
-CLI; yerel kataloğu, yetkileri, depolamayı ve kimlik bilgilerini hazırlar. Modeller varsayılan olarak kapalıdır; belgeler alınabilir ve BM25 ile aranabilir. İsteğe bağlı `adapters` ve `ml` ekleri seçilen model sağlayıcılarını destekler. Ayrı veritabanı sunucusu gerekmez.
+CLI yerel depoyu, kimlik bilgilerini, varsayılan çalışma alanını ve veri kümesini oluşturur. BM25 araması model kapalıyken çalışır.
 
-## Sabitlenmiş kaynak kodunu kullanın
+## Kendi sunucunuzda Docker ile çalıştırın
 
-Geliştirme için sürümün Git nesnesini ve kilit dosyasını kullanın:
+Docker Engine ve Compose v2 bulunan bir Linux sunucuda bu sürüme ait profili başlatın:
 
 ```bash
-git clone --branch v0.9.5 --depth 1 https://github.com/Yasou13/MESA.git
+git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
-uv sync --locked --python 3.11
-uv pip check
+docker compose -f docker-compose.v4.yml up -d --build
+docker compose -f docker-compose.v4.yml ps
 ```
 
-## Yerel Docker çalıştırın
+Kapsayıcı root yetkisi olmadan ve salt okunur bir kök dosya sistemiyle çalışır. Ana makinede yalnızca yerel adrese bağlanır ve veriyi `mesa-v4-data` biriminde tutar. İlk açılışta başlangıç API anahtarını bir kez yazdırır. Anahtarı gizli saklayın. Bu profilde istek sınırları varsayılan olarak açıktır. Sağlık kontrolü, yedekleme ve yükseltme için [bu sürümün Docker rehberine](https://github.com/Yasou13/MESA/blob/v0.10.0/docs/self-hosted-docker.md) bakın.
+
+## Asgari donanım
+
+100.000 parçaya kadar, modeller kapalıyken 2 vCPU ve 4 GB RAM ayırın. 1.024 boyutlu harici bir gömme sunucusuyla 6 GB RAM, BGE-M3 MESA sürecinde çalışıyorsa 8 GB RAM (önerilen 16 GB) gerekir. Docker rehberi bu üç seçenek için sırasıyla 5, 10 ve 15 GB boş SSD alanı belirtir.
+
+## Paket dizini ve isteğe bağlı ekler
+
+Çevrimdışı yedek aldıktan sonra yayımlanan paketi yükseltin:
 
 ```bash
-docker compose -f docker-compose.v4.yml up --build -d
-docker compose -f docker-compose.v4.yml exec -T mesa-v4 mesa add - --source file://document.txt < document.txt
-docker compose -f docker-compose.v4.yml exec mesa-v4 mesa search "archive"
+pip install --upgrade mesa-memory==0.10.0
 ```
 
-Compose komutlarını sabitlenmiş kaynak klasöründen, kendi `document.txt` dosyanız hazırken çalıştırın. Konteyner `mesa start` çalıştırır, içeride `0.0.0.0` adresine bağlanır ve yalnızca ana makinenin loopback adresinde yayımlanır. Volume, verileri ve `/var/lib/mesa/credentials.json` kimlik dosyasını korur. Her depolama kökünün tek bir combined yazma sahibi vardır. Hazır olma ve yerel başlangıç üretim yeterliliği sağlamaz.
-
-## Paket indeksi ve isteğe bağlı ekler
-
-24 Kasım 2026’da GitHub `v0.9.5` etiketi ve PyPI 0.9.5 yayını doğrulandı. Wheel ve sdist mevcut ve geri çekilmemiştir. Temel kurulum ve yükseltme:
+MESA sürecinde çalışan gömme modeli veya BGE yeniden sıralama için `[ml]` ekini kurun:
 
 ```bash
-pip install mesa-memory==0.9.5
-pip install --upgrade mesa-memory==0.9.5
+pip install "mesa-memory[ml]==0.10.0"
 ```
 
-OpenAI ve Ollama SDK’ları temel pakete dahildir. Anthropic için `[adapters]`; yerel embedding ve BGE yeniden sıralama için `[ml]` gerekir. Seçtiğiniz sağlayıcının gerektirdiği ekleri kurun:
-
-```bash
-pip install "mesa-memory[adapters]==0.9.5"
-pip install "mesa-memory[ml]==0.9.5"
-```
-
-Yayın, Alfa / üretim NO-GO durumunu değiştirmez.
+Modelleri ayarlamak ve doğrulamak için [`mesa setup`](docs/core/configuration/) komutunu çalıştırın. Üretim sertifikasyonu henüz tamamlanmadı.

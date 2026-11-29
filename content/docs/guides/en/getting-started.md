@@ -1,35 +1,41 @@
 ## Check the prerequisites
 
-This is a local evaluation. You will add text and retrieve a result with its source; no model account is required. MESA does not write the final answer. A terminal is the application where you enter commands; open Terminal on Linux or macOS.
+Use Python 3.11 or later on Linux, or Python 3.12–3.14 on Apple silicon macOS or Windows 10/11. This first search uses BM25 and needs no model account. See [minimum hardware and Docker setup](docs/core/installation/).
 
-### Linux and macOS
+### Windows PowerShell
 
-You need Python 3.11 or newer and pip. CI tests 3.11–3.13; installing the 0.9.5 package was also checked on Python 3.14. Check the version first:
+In a new working folder, run:
 
-```bash
-python3 --version
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install mesa-memory==0.10.0
+.\.venv\Scripts\mesa.exe start
 ```
 
-**Success:** the output shows `Python 3.11` or newer. If Python is missing or a different version is installed, use the [official Python downloads](https://www.python.org/downloads/). If venv is missing on Linux, install your distribution’s Python venv package.
+Keep that window open. In a second PowerShell window in the same folder, run:
 
-### Windows: WSL
+```powershell
+'The Atlas archive opens at 09:00 on weekdays.' | Set-Content -Encoding utf8 archive-en.txt
+.\.venv\Scripts\mesa.exe add archive-en.txt
+.\.venv\Scripts\mesa.exe search "archive"
+```
 
-`mesa start` does not run in native Windows PowerShell. Follow [Microsoft’s WSL installation guide](https://learn.microsoft.com/windows/wsl/install), open a Linux terminal and use the Linux commands below there. Check Python inside WSL.
+The remaining examples use Bash on Linux or macOS.
 
-### Docker path
+## Docker path
 
 If you prefer containers, [install Docker](https://docs.docker.com/get-started/get-docker/) and skip to [Docker setup](#docker-setup).
 
-## Install v0.9.5
+## Install v0.10.0
 
 Run these commands in a new working directory. The virtual environment keeps MESA packages separate from your other Python projects.
 
-The v0.9.5 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).
+The v0.10.0 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.9.5
+python -m pip install mesa-memory==0.10.0
 mesa --help
 ```
 
@@ -126,7 +132,7 @@ Core v0.9.5 recorded CLI output:
 This path needs Git, Docker Engine/Desktop and Compose. Open the pinned source release:
 
 ```bash
-git clone --branch v0.9.5 --depth 1 https://github.com/Yasou13/MESA.git
+git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
 docker compose -f docker-compose.v4.yml up --build -d
 docker compose -f docker-compose.v4.yml exec mesa-v4 mesa status
@@ -147,15 +153,19 @@ Skip virtual-environment activation in this shell. Create the sample file, then 
 After your first successful search, open the [Python SDK examples](docs/core/examples/) or [MCP guide](docs/mcp/). Generate MCP settings with:
 
 ```bash
-mesa mcp-config
+mesa mcp config codex
 ```
 
-The output contains your local API key; keep it private. MESA returns context; your application and its model write the final answer.
+The output contains your local API key; keep it private. Search returns evidence. Configure a chat model if you want MESA to answer or summarize.
 
 ## Enable optional models
 
 You do not need this for your first search. For semantic search and extraction, review [model configuration](docs/core/configuration/) and [providers](docs/core/embedding-providers/). External providers can transmit data and incur usage charges. Enabling embeddings later backfills skipped vectors at startup. Local success does not establish production qualification; production checks remain incomplete.
 
-## v0.9.5 waiting behavior
+## Waiting for activation
 
 `mesa add` returns successfully after the revision becomes ACTIVE. `--no-wait` returns admission only. Receipts and CLI output above were recorded with the PyPI v0.9.5 package on 24 November 2026. The completion script remains an optional verification step.
+
+## Ask a question or summarize a document
+
+Stop the server, run `mesa setup` to choose and verify a chat model, then restart with `mesa start`. Try `mesa ask "When does the archive open?"` or run `mesa summarize DOCUMENT_ID` with the ID from your upload. A grounded answer links to its sources. If the retrieved evidence cannot support an answer, MESA returns `not_found`. See [model setup](docs/core/configuration/) and the [API guide](docs/core/api-reference/).

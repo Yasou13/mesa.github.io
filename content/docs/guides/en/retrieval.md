@@ -31,3 +31,9 @@ Dataset-wide searches without a date or jurisdiction filter use the dataset's pe
 With legal rules enabled, authorized titles and first-chunk law headers teach scope-cached law names, including `K.`. An exact law/article or decision’s own docket/decision reference can occupy at most three leading positions in document order after fusion and optional reranking; remaining results retain their order. A decision identity must start within the first 300 characters of chunk zero. Later quotations do not count. Court-name mentions such as AYM alone do not select the Constitution.
 
 `retrieval_provenance.legal_items` returns versioned items with original chunk offsets; these are separate from SPO facts and do not add fusion score. `MESA_LEGAL_RULES_ENABLED=false` skips legal processing, hides stored legal annotations in result copies and leaves generic retrieval available. Existing snapshots/identities remain stored.
+
+## Limit the search and reopen citations
+
+Search with an existing session or with tenant, workspace and dataset scope. Use `document_ids` to restrict ranking to the selected documents. Each hit includes a revision ID, chunk ID and a character span. Open that span in the same revision through the [document text endpoint](docs/core/api-reference/).
+
+Ask and session context default to `expand=none` and `retrieval_mode=single`. To add nearby text, choose `neighbors` or `article`. Choose `adaptive` to allow query planning with a configured chat model. Citations still point to the original passage.

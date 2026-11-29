@@ -1,5 +1,5 @@
 {
-  "baseline": "c725616364f3931249bd05a62676f132b65768e1",
+  "baseline": "8e8de69e556d7b902f23fab0e16727d750f456ef",
   "guides": [
     {
       "id": "overview",
@@ -123,8 +123,9 @@
         "tr": "Yapılandırma"
       },
       "appendixExclude": [
-        "Providers and capacity",
-        "Minimal V4 provider setup"
+        "Local model setup",
+        "Chat models",
+        "Embedding providers"
       ]
     },
     {
@@ -173,8 +174,9 @@
         "tr": "Embedding ve model sağlayıcıları"
       },
       "appendixSections": [
-        "Providers and capacity",
-        "Minimal V4 provider setup"
+        "Local model setup",
+        "Chat models",
+        "Embedding providers"
       ]
     },
     {
@@ -278,8 +280,8 @@
         "docs/RUNBOOK.md"
       ],
       "title": {
-        "en": "Upgrade to v0.9.5",
-        "tr": "v0.9.5 yükseltmesi"
+        "en": "Upgrade to v0.10.0",
+        "tr": "v0.10.0 yükseltmesi"
       },
       "appendixSections": [
         "Upgrading to v0.8.0"
@@ -293,8 +295,21 @@
         "CHANGELOG.md"
       ],
       "title": {
-        "en": "v0.9.5 release notes",
-        "tr": "v0.9.5 sürüm notları"
+        "en": "Core release history",
+        "tr": "Core sürüm geçmişi"
+      }
+    },
+    {
+      "id": "release-notes-0100",
+      "route": "docs/core/release-notes-0.10.0/",
+      "group": "release",
+      "sources": [
+        "docs/release-notes-0.10.0.md",
+        "CHANGELOG.md"
+      ],
+      "title": {
+        "en": "MESA 0.10.0 release notes",
+        "tr": "MESA 0.10.0 sürüm notları"
       }
     },
     {
@@ -306,8 +321,8 @@
         "CHANGELOG.md"
       ],
       "title": {
-        "en": "MESA 0.9.5 release notes",
-        "tr": "MESA 0.9.5 sürüm notları"
+        "en": "MESA 0.9.5 release notes (history)",
+        "tr": "MESA 0.9.5 sürüm notları (geçmiş)"
       }
     },
     {

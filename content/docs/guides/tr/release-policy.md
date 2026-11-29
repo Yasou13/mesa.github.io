@@ -1,6 +1,6 @@
 ## Yayın ve üretim doğrulaması
 
-Bu belgeler Core v0.9.5, `c725616364f3931249bd05a62676f132b65768e1` etiket commit’ini izler. GitHub etiketi ve PyPI wheel/sdist dosyalarının mevcut ve geri çekilmemiş olması 24 Kasım 2026’da doğrulandı. Alfa / üretim NO-GO sürer.
+Bu rehberler Core v0.10.0 sürümünü, `8e8de69e556d7b902f23fab0e16727d750f456ef` etiket commit’ini izler. Sürüm PyPI’da yayımlandı. Core, MVP (0.10.0) aşamasında ve üretim onayı hâlâ NO-GO.
 
 ## Yayınlar CI sonucunu bekler
 

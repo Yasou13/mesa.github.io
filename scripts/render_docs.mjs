@@ -124,7 +124,12 @@ export function renderDocPage(item, language = 'en', { base = './', assetBase = 
   const guide = guideByRoute.get(page.route);
   const appendixInclude = guide?.appendixSections;
   const appendixMarkdown = appendixInclude && !appendixInclude.length ? '' : scopeSourceMarkdown(sourceMarkdownFor(repoKey, page, language), {include: appendixInclude, exclude: guide?.appendixExclude || []});
-  const sourceRendered = renderMarkdown(appendixMarkdown, {base, route, skipH1: true, language, tableLabelPrefix: isTr ? 'Kaynak · ' : 'Source · '});
+  // Keep the upstream GitHub fragment, which retains underscores in code spans.
+  const sourceMarkdown = page.src === 'docs/api-reference.md'
+    ? appendixMarkdown.replace('### Document text: `GET /v4/documents/{document_id}/text`',
+      '<a id="document-text-get-v4documentsdocument_idtext"></a>\n\n### Document text: `GET /v4/documents/{document_id}/text`')
+    : appendixMarkdown;
+  const sourceRendered = renderMarkdown(sourceMarkdown, {base, route, skipH1: true, language, tableLabelPrefix: isTr ? 'Kaynak · ' : 'Source · '});
   const translatedSource = language === 'en' && sourceMarkdownFor(repoKey, page, 'en') !== page.raw_markdown;
   const movedHtml = (guide?.appendixExclude || []).length ? `<div class="docs-moved"><strong>${isTr ? 'Kendi sayfasına taşınan bölümler' : 'Sections that moved to their own page'}</strong><ul>${excludedAnchors(page.raw_markdown, guide.appendixExclude).map(({title, ids}) => {
     const home = guideCatalog.guides.find(other => other.sources[0] === page.src && (other.appendixSections || []).includes(title));
@@ -244,7 +249,7 @@ export function renderMcpGuide(language = 'en', {base = './', headerHtml, body})
   const isTr = language === 'tr';
   const headings = [
     {id: 'integration-paths', title: isTr ? 'Entegrasyon yolları' : 'Integration paths', level: 2},
-    {id: 'bridge-tools', title: isTr ? 'V4 köprü araçları' : 'V4 bridge tools', level: 2},
+    {id: 'bridge-tools', title: isTr ? 'V4 stdio araçları' : 'V4 stdio tools', level: 2},
     {id: 'boundary-notes', title: isTr ? 'Sınırlar ve güvenlik' : 'Boundaries & security', level: 2}
   ];
   const content = `<article class="docs-article docs-mcp-content" data-doc-copy-content>${body.replace(/<h1>([\s\S]*?)<\/h1>/, (_, title) => `<div class="docs-title-row"><h1>${title}</h1>${docsCopyButton(isTr)}</div>`)}</article>`;

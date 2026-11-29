@@ -22,11 +22,6 @@ Sıcak vektör kanalı tek başına 100.820 parçada 286,7 / 342,8 ms (p50 / p95
 
 Etiketli 0.9.4 changelog’u, modeller ve yeniden sıralama kapalıyken paylaşılan Tier M DEV deposunda pasaj Hit@5 değerinin 50/112’den 61/112’ye, MRR’nin 0,3411’den 0,3955’e çıktığını, medyan arama gecikmesinin 361,3 ms’den 233,9 ms’ye indiğini bildirir. 5 MB’lık modelsiz fikstürde uçtan uca hazır olma 249,99 sn’den 172,61 sn’ye indi. Bunlar DEV ve yerel ölçümlerdir; ayrılmış test sonucu veya hizmet garantisi değildir.
 
-## Hâlâ açık olan bilinen sorunlar
+## Güncel asgari donanım ve istek sınırları
 
-v0.9.5 changelog’u bu 0.9.3 sorunlarını düzeltilmiş olarak işaretlemez.
-
-- `/v4/*` ve `/control/*` için dakikalık ve günlük hız sınırları uygulanmaz.
-- ASCII `yargitay`, `Yargıtay` ile eşleşmez; dizin tarafında Türkçe harf katlama ertelenmiştir.
-
-Üretim NO-GO sürer. Tarihsel arama ölçümleri [sürüm notlarında](docs/core/release-notes/) korunur; hangi sonucun hangi sürümü anlattığı için [benchmark sayfasına](benchmark/) bakın.
+Model ayarına göre asgari donanım için [kurulum rehberine](docs/core/installation/), istek sınırları için [güvenlik rehberine](docs/core/security/) bakın. [0.10.0 benchmark raporu](benchmark/0.10.0/) 100.000 parçada ölçülen güncel arama ve alım hızını gösterir. Üretim sertifikasyonu henüz tamamlanmadı.

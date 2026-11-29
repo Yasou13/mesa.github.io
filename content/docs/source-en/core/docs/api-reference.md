@@ -1,10 +1,12 @@
 # API reference
 
-MESA exposes the V4 tenant/dataset-authorized API. This English source copy follows the v0.9.5 V4 contracts; the [website release notes](docs/core/release-notes/) record verified GitHub and PyPI publication. Production qualification remains separate.
+V4 provides tenant- and dataset-scoped routes for document ingestion, search
+and agent memory. The optional chat adapter serves grounded answers and
+summaries. Package version 0.10.0 is subject to the release gates.
 
 Versioned memory, health and metrics calls require `X-API-Key`. `/health/init`, OpenAPI, Swagger and ReDoc are public surfaces and need a network/reverse-proxy policy. The V4 key is
 generated with `mesa-v4-admin issue-key`; only a salted scrypt hash is stored.
-The working source of the OpenAPI contract is `mesa_api/v4_router.py`.
+The running server publishes request and response schemas at `/openapi.json`.
 
 ## V4 capability
 
@@ -17,15 +19,14 @@ response must not be used as a fixed feature promise.
 |---|---|
 | `canonical_ledger`, `projection_outbox`, `idempotent_ingestion` | Durable canonical work and projection contracts |
 | `vector_retrieval` | Operational embedding generation, not merely configured identity |
-| `lexical_retrieval`, `assertion_relational_lane` | SQLite lexical/assertion retrieval; not graph traversal |
+| `lexical_retrieval`, `assertion_relational_lane` | SQLite lexical and assertion retrieval |
 | `graph_projection`, `graph_neighbor_retrieval` | Always `false`; kept for client compatibility after the graph store was removed |
 | `validity_interval_filtering` | Validity filtering, not bitemporal semantics |
 | `durable_rebuild` | Enabled by `MESA_V4_REBUILD_ENABLED`; still offline and full-root |
 | `associative_ppr`, `bitemporal_query`, `human_review` | Not advertised as implemented Core capabilities |
 
 Rebuild limits are `rebuild_kind=projection`, `rebuild_scope=storage_root`, and
-`requires_offline_runner=true`. A projection-only graph adapter does not supply
-neighbor retrieval. Custom embedding providers are non-operational until a
+`requires_offline_runner=true`. Custom embedding providers are non-operational until a
 successful embedding call. Configured backend failure is surfaced explicitly;
 see [retrieval behavior](docs/core/retrieval-and-graph/) and [troubleshooting](docs/core/operations/#troubleshooting).
 
@@ -73,13 +74,13 @@ aliases. Revision/chunk identity, finalization and the distinction between
 `declared_content_hash`, `manifest_hash` and chunk `content_hash` are defined in
 [concepts and ingestion](docs/core/concepts-and-ingestion/).
 
-## V4 session and memory
+## V4 sessions and agent memory
 
 | Method | Path | Purpose |
 |---|---|---|
 | `POST` | `/v4/sessions/start` | Starts a server-generated session whose dataset scope cannot change |
 | `POST` | `/v4/memory/insert` | Admits exact source and creates a mutation and pipeline run |
-| `POST` | `/v4/memory/search` | Runs vector/BM25/assertion/graph RRF search over authorized datasets |
+| `POST` | `/v4/memory/search` | Ranks authorized passages with BM25 and configured vector or assertion lanes |
 | `GET` | `/v4/mutations/{mutation_id}` | Returns state, pipeline, artifact and projection status |
 | `POST` | `/v4/mutations/{mutation_id}/replay` | Re-queues authorized DLQ/retry work |
 | `POST` | `/v4/mutations/{mutation_id}/rollback` | Starts a source-owned rollback |
@@ -104,18 +105,129 @@ through the bounded legal aliases. Caller metadata cannot supply trusted
 
 Search includes `degraded_sources`: `vector` when embeddings are off or any scoped committed record has an incomplete VECTOR lane. Otherwise it is empty.
 
-Search and context both accept `jurisdiction`, `valid_at`, `valid_from` and
+Search and context accept `jurisdiction`, `valid_at`, `valid_from` and
 `valid_to`. Context uses query parameters and defaults to `token_budget=2048`,
-`retrieval_mode=single`. Opt-in `adaptive` permits at most one planner call and
-two additional scoped searches. Scores, graph provenance, proof packing and
-offline token counting are defined in [retrieval and graph](docs/core/retrieval-and-graph/).
-Raw `/v4/memory/search` remains the single-query primitive.
+`retrieval_mode=single` and `expand=none`. The context route uses the adaptive
+planner when extraction is enabled and retrieval needs reformulation.
+[Retrieval and context packing](docs/core/retrieval-and-graph/)
+
+## LLM answers and summaries
+
+Ingestion, search and context work with the chat model unset. Authorized calls
+to ask, summarize or chat return HTTP `409` with `detail: "no LLM configured"`
+when the server has no chat model. Run `mesa setup` or configure the server's
+OpenAI-compatible adapter to enable these routes. [Configuration](docs/core/configuration/#local-model-setup)
+
+### Ask with citations
+
+Send `POST /v4/ask` with a `question` and either an authorized `session_id`
+or `tenant_id`, `workspace_id` and `dataset_ids`. Sessionless calls use the
+dataset read grant and the actor's `SESSION_CREATE` permission. You can supply
+`agent_id` in the sessionless request. Optional filters include `document_ids`,
+`jurisdiction`, `valid_at`, `valid_from` and `valid_to`. Date values use ISO 8601
+with a time zone offset. `limit` sets the number of passages, from 1 to 50
+with a default of 8.
+
+The response includes `answer`, `citations`, `not_found`, `not_found_reason`,
+`usage`, `latency_ms`, `model` and `degraded_sources`. MESA treats the retrieved
+text as untrusted data in the model prompt and only accepts citations from the
+supplied context. An abstention returns `not_found: true` with an empty answer
+and citations. Usage and latency describe answer generation. Citations carry
+a document ID, revision ID and revision number,
+character span and available validity bounds or PDF/XLSX location. Reopen the
+original passage through the document text endpoint using `revision_id`,
+`span.start` and `span.end`. [Document text API](#document-text-get-v4documentsdocument_idtext)
+
+Both ask and session context accept `expand=none` (default), `neighbors` or
+`article`. Expansion supplies the adjacent chunks or, when available, the
+legal article after ranking. The original passage span remains the citation
+target. `retrieval_mode=single` is the default. `adaptive` can make one planner
+call on weak retrieval and run up to two additional scoped searches. Search
+at `/v4/memory/search` uses single-query retrieval. [Retrieval details](docs/core/retrieval-and-graph/)
+
+Use `Mesa.ask`, `MesaV4Client.ask`, `AsyncMesaV4Client.ask`, `mesa ask`, or
+`mesa_ask` over MCP. [Runnable example](docs/core/getting-started/#set-up-a-model-and-ask-a-question)
+
+### Summarize a document
+
+Send `POST /v4/documents/{document_id}/summary` with `tenant_id`,
+`workspace_id` and `dataset_id`. Use `revision_id` to select a specific
+revision. The active revision is the default. The request needs read access
+to the dataset. MESA prompts the model to name relevant articles, sections or
+pages in the summary text.
+
+MESA makes one call when the text fits the configured token budget. For
+longer text, it summarizes up to eight ordered parts and combines them in
+one final call. A document that needs more than eight parts returns HTTP
+`422` with `detail: "document too long to summarize"`. The response includes
+the selected revision, `summary`, `parts`, `llm_calls`, token `usage`,
+`latency_ms` and `model`.
+
+Use `Mesa.summarize`, `MesaV4Client.summarize_document`,
+`AsyncMesaV4Client.summarize_document`, `mesa summarize`, or `mesa_summarize`
+over MCP. [Runnable example](docs/core/getting-started/#summarize-a-document)
+
+### OpenAI-compatible chat
+
+Send `POST /v1/chat/completions` with the MESA API key as a Bearer token or
+in `X-API-Key`. Set `model` to `mesa` for the server's default scope or
+`mesa:<tenant>/<workspace>/<dataset>` for one named dataset. MESA answers the
+last user message that contains text through the same authorized ask path.
+Optional MESA fields are `document_ids`, `valid_at`, `limit`, `expand` and
+`retrieval_mode`.
+
+The response includes an assistant message with a numbered source list,
+top-level `mesa_citations` and `mesa_not_found`, and token `usage`. With
+`stream: true`, the server sends one SSE chunk containing the assembled answer
+and the same metadata, followed by `[DONE]`.
+[Runnable example](docs/core/getting-started/#use-the-chat-endpoint)
 
 ## V4 Python SDK
 
-This example assumes a model-enabled V4 server, a provisioned `credential`, an existing
-`tenant-a/workspace-a/dataset-a` catalog and session permission for `agent-a`.
-For an example that also sets these up, use [Getting started](docs/core/getting-started/).
+For document ingestion and search without a session (recommended for apps and
+document loaders; requires dataset `WRITER` to ingest and `READER` to search):
+
+```python
+from mesa_client import MesaV4Client
+
+with MesaV4Client("http://127.0.0.1:8000", api_key=credential) as client:
+    ingested = client.add_document(
+        tenant_id="tenant-a",
+        workspace_id="workspace-a",
+        dataset_id="dataset-a",
+        document_id="doc-a",
+        title="Neutral source example",
+        source_ref="demo://source-a",
+        content="Exact source text",
+    )
+    client.wait_until_revision_active(
+        tenant_id="tenant-a",
+        workspace_id="workspace-a",
+        dataset_id="dataset-a",
+        document_id="doc-a",
+        revision_id=ingested["revision_id"],
+        mutation_ids=ingested["mutation_ids"],
+    )
+    result = client.search(
+        tenant_id="tenant-a",
+        workspace_id="workspace-a",
+        dataset_ids=["dataset-a"],
+        document_ids=[ingested["document_id"]],
+        query="Exact source",
+    )
+```
+
+For a local file, use `add_file(path, …)` with the same metadata and scope
+arguments in place of `add_document(content=…)`. Both `MesaV4Client` and
+`AsyncMesaV4Client` expose `add_file`, `get_document`, and
+`get_document_text`. When a search result cites a span, pass its
+`revision_id`, `span["start"]`, and `span["end"]` to
+`get_document_text` to fetch the cited passage.
+
+For agent memory sessions (`/v4/memory/insert`, context, and session end), start
+a server-owned session first. The example uses an authorized `credential`, an
+existing `tenant-a/workspace-a/dataset-a` catalog and `SESSION_CREATE` for
+`agent-a`. It also works with models off. [Getting started](docs/core/getting-started/)
 
 ```python
 from mesa_client import MesaV4Client
@@ -180,6 +292,20 @@ offer the control-plane methods `submit_rebuild`, `operation_status`,
 `cancel_operation` and `retry_operation`. The dataset-bound MCP surface offers no
 mutating global rebuild tool.
 
+### OpenAI-format retrieval tools
+
+`mesa_client.get_openai_tools()` returns a copy of the definitions in
+`MESA_OPENAI_TOOLS`. Pass them to your application's model as its `tools`.
+The functions are `search`, `read_text` and `list_documents`.
+
+Call `execute_tool_call(client, tool_call)` for a model's tool call and pass
+the returned JSON-compatible result back to your application. A `Mesa`
+client supplies its configured scope. With `MesaV4Client` or
+`aexecute_tool_call` and `AsyncMesaV4Client`, explicitly pass `tenant_id`,
+`workspace_id` and `dataset_id`. The configured MESA API key and its read
+permissions govern all three tools. The MESA runtime can serve them without
+a chat model. [Runnable example](docs/core/getting-started/#give-your-application-llm-retrieval-tools)
+
 ## V4 authorization
 
 The route layer resolves this context on the server:
@@ -203,12 +329,12 @@ own schema version in the policy database, independently of Alembic migrations
 for canonical storage. Lost grants from an old database cannot be inferred or
 recreated automatically.
 
-Internal DAO ownership, projection and Graph V2 structure belong in the
-[architecture](docs/core/architecture/); they are not separate public HTTP methods.
+The architecture guide covers internal DAO ownership and vector projections.
+[Architecture](docs/core/architecture/)
 
 ## Health and metrics
 
-- `/health`: `status`, `maintenance`, `rebuild_state` summary with an API key
+- `/health`: `status`, `version` (package version), `maintenance`, `rebuild_state` summary with an API key
 - `/health/init`: public readiness; `200 {"status":"ready"}` when ready, otherwise `503`
 - `/metrics`: Prometheus counters and gauges with an API key
 
@@ -229,26 +355,52 @@ parity-missing, staging bytes and rollback counts. Alert rules are in
 HTTP and the sync/async SDK `insert` support the optional `legal_identity` parameter.
 Use the running OpenAPI for differences between public/source ID validators.
 
-A search request requires `session_id` and `query`; the query is 1..4096 characters,
-`limit` defaults to 10 within 1..50, `dataset_ids`, when given, is 1..64 and a subset of the
-session, and `graph_mode` is accepted as a compatibility no-op. ISO timestamp strings must include a
-timezone offset. `valid_from > valid_to` is rejected. The response carries `session_id`,
-`dataset_ids`, `results` and optional `scope_audit` and `vector_lane`.
-The presence of result provenance does not guarantee source truth.
+Search requests can run **without a session** by passing `tenant_id`,
+`workspace_id`, `dataset_ids` (1..64 dataset IDs), and `query` (optional
+`agent_id` defaults to `local-agent`, matching CLI-ingested data); access is
+authorized via dataset `READER` role plus the principal's `SESSION_CREATE`
+permission for that `agent_id`, the same agent check as `/v4/sessions/start`.
+Session-based search continues to work by
+passing `session_id` (with optional `dataset_ids` subset). Mixing `session_id`
+with disagreeing explicit scope fields returns HTTP 422. Optional
+`document_ids` (1..64 caller document IDs) restricts every search lane to those
+documents before ranking; unknown document IDs match nothing. `query` is 1..4096
+characters, `limit` defaults to 10 (1..50), and `graph_mode` is accepted as a
+compatibility no-op. ISO timestamp strings must include a timezone offset, and
+`valid_from > valid_to` is rejected. Response carries `session_id` (`null` when
+sessionless), `dataset_ids`, `results`, optional `scope_audit`, and
+`vector_lane`. Result provenance does not establish source truth.
 
-The SDK sync/async client defaults to a 10 s timeout and max_retries 3; only the safe
-network retry boundary applies. API HTTP error responses become `MesaAPIError`,
-network errors `MesaNetworkError`, SDK schema errors `MesaValidationError`. Status
-400/401/403/404/409/413/422/429/503 varies by endpoint; OpenAPI and the contract
-tests are the source of authority. Honour Retry-After for queue saturation and rebuild
-maintenance. Per-minute (60/minute) and daily (10000) limits are not enforced for `/v4/*` and `/control/*` in v0.9.3.
+The sync and async SDK clients default to a 10-second timeout and 3 retries on
+safe network failures. HTTP errors raise `MesaAPIError`, network errors
+`MesaNetworkError`, and schema errors `MesaValidationError`. Consult the
+OpenAPI schema and contract tests for endpoint-specific status codes. Queue saturation, rebuild maintenance, and rate limiting return `Retry-After`.
+Per-minute (`MESA_RATE_LIMIT_PER_MINUTE`, default `60`) and daily
+(`MESA_DAILY_REQUEST_LIMIT`, default `10000`) request limits are enforced on
+`/v4/*`, `/v1/chat/completions`, and `/control/*` when
+`MESA_RATE_LIMIT_ENABLED=true` (off by default for localhost `mesa start`; on
+by default in `docker-compose.v4.yml`).
 
 ### Whole documents: `POST /v4/documents`
 
-Send `session_id`, `dataset_id`, `document_id`, `title`, `source_ref`, `content`
-and optional `metadata`. The session requires WRITE access to the dataset and
-the runtime must own the combined consumer, just as for `/v4/memory/insert`.
-With `MESA_CHUNKING=auto` (default), at least three line-start Turkish article headings preserve article boundaries. Long pieces remain at most 512 cl100k tokens; `plain` uses paragraph, sentence and hard-cut splitting. Joining the slices
+A direct HTTP client must create the workspace and dataset through the catalog
+routes before its first sessionless call: `POST /v4/catalog/workspaces`, then
+`POST /v4/catalog/datasets`. Until they exist, sessionless ingest, upload and
+search return HTTP 404 for the unknown workspace or dataset. The SDK's `Mesa`
+client does this on first use, and a `409` from either route means the scope
+already exists.
+
+Sessionless form (recommended for document loaders and apps): send `tenant_id`,
+`workspace_id`, `dataset_id`, `document_id`, `title`, `source_ref`, `content`,
+optional `agent_id` (defaults to `local-agent`), and optional `metadata`. Access
+requires the dataset `WRITER` role and `SESSION_CREATE` for that `agent_id`
+(HTTP 403 otherwise). Session-based form continues to work by
+sending `session_id` instead of `tenant_id`/`workspace_id` (the session requires
+WRITE access to the dataset). Mixing `session_id` with disagreeing explicit
+scope fields returns HTTP 422. The runtime must own the combined consumer, just
+as for `/v4/memory/insert`.
+The server splits content into consecutive slices of at most 512 cl100k tokens,
+preferring blank lines, then sentence ends, then hard cuts. Joining the slices
 reproduces the input exactly, including whitespace.
 
 HTTP 202 returns `document_id`, `revision_id`, `revision_number`, `chunk_count`,
@@ -271,6 +423,55 @@ Errors: 409 `document is purged`; 413 for content over 5,000,000 UTF-8 bytes;
 validation and errors as `/v4/memory/insert`. Queue and maintenance failures
 use the existing admission errors below. See [Versioned documents](#versioned-documents)
 for validity dates and out-of-order history rules.
+
+### Upload a file with `POST /v4/documents/upload`
+
+Send `multipart/form-data` with one `file` and the same scope, document ID,
+title, and source fields as `POST /v4/documents`. Pass `metadata` as a
+JSON-encoded object. You can also pass `valid_from` and `valid_to` as
+individual form fields. Sessionless uploads require dataset `WRITER` access and
+`SESSION_CREATE` for the `agent_id`.
+The response is the same HTTP 202 admission receipt as for text documents.
+
+Supported extensions are `.pdf`, `.docx`, `.udf`, `.xlsx`, `.txt`, and
+`.md`. PDF uses the existing text layer. DOCX preserves paragraph and table
+order. XLSX uses the first populated row of each sheet as headers and
+renders subsequent cells as `Header: value` lines using stored cell values.
+TXT and Markdown use UTF-8. The file limit is 50 MB and the extracted text
+limit is 5,000,000 UTF-8 bytes. Exceeding either limit returns HTTP 413.
+Unsupported, encrypted, malformed, and textless files return HTTP 422.
+
+### Document status: `GET /v4/documents/{document_id}`
+
+Returns document metadata (`document_id`, `tenant_id`, `dataset_id`, `title`,
+`status`, `created_at`) and every revision with its `status`, validity dates
+(`valid_from`, `valid_to`), chunk counts by state (`total_chunks`,
+`chunks_by_state`), high-level `stage` (one of `admitted`, `processing`,
+`indexed`, `active`, `failed`, `superseded`), and, when failed,
+`error: {"code": ..., "message": ...}` carrying a plain-English message mapped
+from the failure class (never stack traces or internal IDs). Pass query
+parameters `tenant_id`, `workspace_id`, and `dataset_id`. Requires dataset
+`READER` role. To delete/purge a document, use
+`DELETE /v4/catalog/documents/{document_id}` (see [V4 catalog](#v4-catalog)).
+
+### Document text: `GET /v4/documents/{document_id}/text`
+
+Returns a revision's full text (default: `ACTIVE`) or a character slice
+(`start` / `end`), rebuilt from `source_chunks` in ordinal order. Pass query
+parameters `tenant_id`, `workspace_id`, `dataset_id`, optional `revision_id`
+(including historical `SUPERSEDED` revisions), and optional `start` / `end`
+non-negative character offsets (`start <= end`). Requires dataset `READER`
+role. Purged documents return HTTP 409; unknown documents or revisions return
+HTTP 404. To delete/purge a document, use
+`DELETE /v4/catalog/documents/{document_id}` (see [V4 catalog](#v4-catalog)).
+
+Each search result and context source item carries stable citation fields:
+`document_id`, `revision_id`, `revision_number`, `chunk_id`, and
+`span` (`{"start": int, "end": int}` character offsets inside the revision's
+full text so `text[span.start:span.end]` reproduces the passage). Chunks
+written through `/v4/memory/insert` carry `span` `0..len(chunk)`. PDF citations
+include a 1-based `page` number. XLSX citations include `sheet` and the
+inclusive 1-based `row_start` and `row_end` from the original workbook.
 
 ### Versioned documents
 
@@ -340,7 +541,7 @@ errors. For example, a non-string search query returns HTTP 422:
 | 409 `IDEMPOTENCY_CONFLICT` | Reuse the original payload with that key, or use a new key for new content |
 | 422 `VALIDATION_ERROR` | Correct the named field/format; timestamps need a timezone |
 | 503 `BACKEND_UNAVAILABLE`, detail `canonical_processing_unavailable` | Run one combined owner; non-combined profiles cannot ingest V4 |
-| 503, detail `vector_backend_unavailable` / `graph_backend_unavailable` | Check provider credentials, embedding identity and backend readiness; an empty result is not a substitute |
+| 503, detail `vector_backend_unavailable` | Check provider credentials, embedding identity and backend readiness |
 | 503, detail `queue_over_capacity` / `maintenance_pending` | Respect `Retry-After` when present and wait for capacity/maintenance |
 
 Failed background processing is reported by mutation status even when the insert
@@ -380,9 +581,8 @@ The entry points are declared in `pyproject.toml`. Run `.venv/bin/<command>
 | `mesa-recovery` | Trusted-root checksummed backup, validate and new-root restore |
 | `mesa-v4-rebuild` | Offline full-root projection rebuild/adoption; never an online worker |
 | `mesa-mcp` | Direct V4 stdio server; client tool approval and API key grants, no local control-plane database |
-| `mesa-mcp-gateway` | Independently supervised HTTP/Streamable HTTP control gateway |
-| `mesa-antigravity-bridge` | Binding-scoped stdio bridge with encrypted write spool |
-| `mesa` | Local start, add, search, delete, status and mcp-config; also client integration operations |
+| `mesa-mcp-gateway` | Optional advanced HTTP/Streamable HTTP control gateway (policies, approvals, audit) |
+| `mesa` | Local CLI (`start`, `setup`, `add`, `search`, `ask`, `summarize`, `delete`, `status`, `mcp-config`, `mcp config <client>`, `operations`) |
 
 ### Admin bootstrap
 

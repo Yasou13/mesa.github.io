@@ -22,11 +22,6 @@ The warm vector lane alone took 286.7 / 342.8 ms (p50 / p95) at 100,820 chunks, 
 
 The tagged 0.9.4 changelog reports, on the shared Tier M DEV store with models and reranking off, passage Hit@5 rising from 50/112 to 61/112, MRR from 0.3411 to 0.3955 and median search latency falling from 361.3 ms to 233.9 ms. For a 5 MB models-off fixture, end-to-end readiness fell from 249.99 s to 172.61 s. These are DEV and local measurements, not held-out test results or service guarantees.
 
-## Known issues still open
+## Current minimum hardware and request limits
 
-The v0.9.5 changelog does not mark these 0.9.3 issues as fixed.
-
-- Per-minute and daily rate limits are not enforced for `/v4/*` and `/control/*`.
-- ASCII `yargitay` does not match `Yargıtay`; index-side Turkish folding remains deferred.
-
-Production NO-GO remains. Historical search measurements are retained in [release notes](docs/core/release-notes/); see the [benchmark page](benchmark/) for which release each result describes.
+See [installation](docs/core/installation/) for the minimum hardware by model setup and [security](docs/core/security/) for rate limits. The [0.10.0 benchmark](benchmark/0.10.0/) reports current measured search and ingest speed at 100,000 chunks. Production qualification remains pending.

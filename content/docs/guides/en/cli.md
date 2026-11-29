@@ -1,11 +1,11 @@
 ## Local single-user commands
 
-MESA CLI is the command-line interface included with the `mesa-memory` package. No separate CLI package is needed. Install v0.9.5 and start the local server:
+MESA CLI is the command-line interface included with the `mesa-memory` package. No separate CLI package is needed. Install v0.10.0 and start the local server:
 
-The v0.9.5 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).
+The v0.10.0 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).
 
 ```bash
-pip install mesa-memory==0.9.5
+pip install mesa-memory==0.10.0
 mesa start
 ```
 
@@ -15,10 +15,10 @@ Storage and credentials are provisioned automatically. Keep this terminal runnin
 mesa add document.txt --source file://document.txt
 mesa search "archive"
 mesa status
-mesa mcp-config
+mesa mcp config codex
 ```
 
-`mesa delete DOCUMENT_ID` purges a document under the key’s permissions. Purge erases source/extracted text while retaining audit state and hashes; another owning document can retain shared text. `mesa mcp-config` prints an API key: store its output privately. In Docker, run these commands with `docker compose -f docker-compose.v4.yml exec mesa-v4` so they can read volume credentials.
+`mesa delete DOCUMENT_ID` purges a document under the key’s permissions. Purge erases source/extracted text while retaining audit state and hashes; another owning document can retain shared text. `mesa mcp config codex` prints an API key: store its output privately. In Docker, run these commands with `docker compose -f docker-compose.v4.yml exec mesa-v4` so they can read volume credentials.
 
 ## Advanced operator tools
 
@@ -26,7 +26,7 @@ mesa mcp-config
 
 ## Wait for activation and delete by source
 
-`mesa add` waits for ACTIVE by default. In the tagged v0.9.5 SDK, `Mesa.add` defaults to `wait=False`; pass `wait=True` explicitly to wait for ACTIVE. Use `mesa add document.txt --source file://document.txt --no-wait` or `Mesa.add(..., wait=False)` to return after admission. A terminal chunk failure is reported early with mutation ID, state and error class. `RETRY_PENDING` is not terminal.
+`mesa add` waits for ACTIVE by default. In the tagged v0.10.0 SDK, `Mesa.add` defaults to `wait=False`; pass `wait=True` explicitly to wait for ACTIVE. Use `mesa add document.txt --source file://document.txt --no-wait` or `Mesa.add(..., wait=False)` to return after admission. A terminal chunk failure is reported early with mutation ID, state and error class. `RETRY_PENDING` is not terminal.
 
 ```bash
 mesa delete --source file://document.txt
@@ -43,3 +43,7 @@ with Mesa() as mesa:
 ```
 
 ID-based deletion is retained. Deletion still requires the owning scope and purge permissions.
+
+## Set up a model and ask
+
+Run `mesa setup` to verify and save model settings. Restart with `mesa start`, then run `mesa ask "When does the archive open?"` for an answer with citations or `mesa summarize DOCUMENT_ID` for a single-document summary. Add `--revision-id` to summarize an older revision. See [model configuration](docs/core/configuration/).

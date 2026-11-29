@@ -14,6 +14,6 @@ Kaynağı belli bir kayıt, bağımsız olarak doğrulanmış gerçek anlamına 
 
 Silme, denetim kimlikleri ve özetler korunurken belgenin sahip olduğu kaynak ve çıkarım metnini temizler. Başka bir belgenin sahip olduğu ortak bilgi/varlık metni kalır. Yerel kimlik bilgilerini ve üretilen MCP yapılandırmasını koruyun.
 
-## v0.9.5’te sınırlı istek işi
+## İstek sınırları
 
-Hukuki kural çıkarımı, atıf çözümleme, kapsam hazırlama ve yoğun token puanlama; kullanıcı metni üzerinde yapılan işi sınırlar ve thread yürütmesini paylaşır. Böylece ölçülen yoğun örnekler sürerken sağlık istekleri çalışabilir. v0.9.5’te `/v4/*` ve `/control/*` için dakikalık ve günlük hız sınırları uygulanmaz. Önceki sürümlerden yükseltilen depolarda eski çizge veritabanı dizini kalmış olabilir; 0.9.5 bu dizini açmaz, ancak silene kadar hassas veri gibi koruyun. [Güncel sınırlara](docs/core/limitations/) bakın. Kanun adları, kimlikler ve tam eşleşme önceliği izinli kurum/veri kümesi/ajan/zaman kapsamında çözülür.
+`MESA_RATE_LIMIT_ENABLED=true` olduğunda, kimliği doğrulanan her erişim kimliği için `/v4/*`, `/v1/chat/completions` ve `/control/*` yollarında varsayılan sınırlar dakikada 60 ve günde 10.000 istektir. Sınırları `MESA_RATE_LIMIT_PER_MINUTE` ve `MESA_DAILY_REQUEST_LIMIT` ile değiştirin. Yerel `mesa start` varsayılan olarak sınırları kapalı, Docker profili açık başlatır. Günlük sayaçlar SQLite’ta saklanır. Sınır aşılırsa HTTP 429 ve `Retry-After` döner.

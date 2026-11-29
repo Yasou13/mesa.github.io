@@ -1,35 +1,41 @@
 ## Ön koşulları kontrol edin
 
-Bu rehber bir yerel denemedir. Metin belgesi ekleyip kaynaklı arama sonucu alacaksınız; model hesabı gerekmez. MESA son yanıtı yazmaz. Terminal, komut yazdığınız uygulamadır; Linux’ta Terminal’i, macOS’ta Terminal uygulamasını açın.
+Linux’ta Python 3.11 veya üzerini, Apple silicon macOS ya da Windows 10/11’de Python 3.12–3.14’ü kullanın. İlk arama BM25 kullanır ve model hesabı gerektirmez. [Asgari donanıma ve Docker kurulumuna](docs/core/installation/) bakın.
 
-### Linux ve macOS
+### Windows PowerShell
 
-Python 3.11 veya daha yenisi ve pip gerekir. CI 3.11–3.13’ü test eder; 0.9.5 paketinin kurulumu Python 3.14’te de denetlendi. Önce sürümü kontrol edin:
+Yeni bir çalışma klasöründe şu komutları çalıştırın:
 
-```bash
-python3 --version
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install mesa-memory==0.10.0
+.\.venv\Scripts\mesa.exe start
 ```
 
-**Başarı ölçütü:** çıktı `Python 3.11` veya daha yeni bir sürüm göstermelidir. Python yoksa veya sürüm farklıysa [resmî Python indirme sayfasını](https://www.python.org/downloads/) kullanın. Linux’ta venv bileşeni eksikse dağıtımınızın Python venv paketini kurun.
+Bu pencereyi açık tutun. Aynı klasörde açtığınız ikinci bir PowerShell penceresinde şu komutları çalıştırın:
 
-### Windows: WSL
+```powershell
+'Atlas arşivi hafta içi saat 09:00’da açılır.' | Set-Content -Encoding utf8 archive-tr.txt
+.\.venv\Scripts\mesa.exe add archive-tr.txt
+.\.venv\Scripts\mesa.exe search "arşiv"
+```
 
-Windows’un yerel PowerShell penceresinde `mesa start` çalışmaz. [Microsoft’un WSL kurulum rehberini](https://learn.microsoft.com/windows/wsl/install) izleyip Linux terminali açın; aşağıdaki Linux komutlarını o terminalde uygulayın. Python sürümünü WSL içinde kontrol edin.
+Kalan örnekler Linux veya macOS’ta Bash kullanır.
 
-### Docker yolu
+## Docker yolu
 
 Python kurulumunu kullanmayacaksanız [Docker kurulumunu](https://docs.docker.com/get-started/get-docker/) tamamlayıp [Docker ile kurulum bölümüne](#docker-ile-kurulum) geçin.
 
-## v0.9.5 sürümünü kurun
+## v0.10.0 sürümünü kurun
 
 Yeni bir çalışma klasöründe bu komutları çalıştırın. Sanal ortam, MESA paketlerini diğer Python projelerinizden ayırır.
 
-v0.9.5 paketi PyPI’da yayımlandı; komut doğrulanan bu sürümü sabitler. [Kurulum ve eklere](docs/core/installation/) bakın.
+v0.10.0 paketi PyPI’da yayımlandı; komut doğrulanan bu sürümü sabitler. [Kurulum ve eklere](docs/core/installation/) bakın.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.9.5
+python -m pip install mesa-memory==0.10.0
 mesa --help
 ```
 
@@ -126,7 +132,7 @@ Core v0.9.5 kaydından gerçek CLI çıktısı:
 Bu yol için Git, Docker Engine/Desktop ve Compose gerekir. Sabitlenmiş kaynak sürümünü açın:
 
 ```bash
-git clone --branch v0.9.5 --depth 1 https://github.com/Yasou13/MESA.git
+git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
 docker compose -f docker-compose.v4.yml up --build -d
 docker compose -f docker-compose.v4.yml exec mesa-v4 mesa status
@@ -147,7 +153,7 @@ Konteyner kabuğunda sanal ortam etkinleştirme adımını atlayın; örnek dosy
 İlk aramanız başarılı olduktan sonra [Python SDK örneklerine](docs/core/examples/) veya [MCP rehberine](docs/mcp/) geçin. MCP ayarını üretmek için:
 
 ```bash
-mesa mcp-config
+mesa mcp config codex
 ```
 
 Çıktı yerel API anahtarını içerir; paylaşmayın. MESA bağlam metnini döndürür, son yanıtı uygulamanız ve onun modeli üretir.
@@ -156,6 +162,10 @@ mesa mcp-config
 
 Bu ilk arama için gerekli değildir. Anlamsal arama ve bilgi çıkarımı için [model yapılandırmasını](docs/core/configuration/) ve [sağlayıcıları](docs/core/embedding-providers/) inceleyin. Dış sağlayıcılar veri aktarımı ve kullanım ücreti doğurabilir. Embedding sonradan açılırsa atlanan vektörler başlangıçta tamamlanır. Yerel başarı üretim yeterliliği sağlamaz; canlı kullanım doğrulamaları tamamlanmadı.
 
-## v0.9.5 bekleme davranışı
+## Etkinleşmeyi bekleme
 
 `mesa add`, başarılı dönüşten önce ACTIVE belge sürümünü bekler. `--no-wait` yalnız kabul alındısını döndürür. Yukarıdaki alındı ve CLI çıktıları 24 Kasım 2026’da PyPI v0.9.5 paketiyle kaydedildi. Ek durum kontrolü isteğe bağlı doğrulama olarak kullanılabilir.
+
+## Soru sorun veya belgeyi özetleyin
+
+Sunucuyu durdurun, sohbet modelini seçip doğrulamak için `mesa setup` çalıştırın, sonra `mesa start` ile yeniden başlatın. `mesa ask "Arşiv ne zaman açılır?"` komutunu deneyin veya yükleme kaydındaki kimlikle `mesa summarize DOCUMENT_ID` çalıştırın. Kaynağa dayalı yanıt, kullanılan pasajlara atıf verir. Bulunan kanıt yanıtı desteklemiyorsa MESA `not_found` döndürür. [Model ayarlarına](docs/core/configuration/) ve [API rehberine](docs/core/api-reference/) bakın.
