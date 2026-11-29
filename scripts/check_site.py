@@ -600,7 +600,7 @@ def main() -> int:
                 errors.append(f"missing static marker at /{route}: {marker}")
 
     turkish_markers = {
-        "tr/": ("Modelinize doğru bilgi çıkar.", "pip install", "MVP (0.10.0)"),
+        "tr/": ("Modelinize doğru bilgi çıkar.", "pip install", "v0.10.0 · Alfa"),
         "tr/how-it-works/": ("archive-tr.txt", "Bir metin dosyası eklersiniz.", "MESA metni aranabilir hâle getirir.", "Uygulamanız bir soru sorar."),
         "tr/docs/lore/": ("MESA Lore nedir?", "Bir oturum nasıl işler?"),
         "tr/guides/": ("Kodlama ajanları", "Belge hafızası", "Hukukta yapay zekâ"),

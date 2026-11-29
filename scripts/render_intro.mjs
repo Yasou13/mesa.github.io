@@ -103,7 +103,7 @@ export function beginnerHome({header, footer, route, cta, repos, language, proje
       <p class="home-hero__lead">${t('MESA searches your documents and gives your AI relevant passages with their sources and versions.', 'MESA belgelerinizde arar ve yapay zekânıza ilgili pasajları kaynakları ve sürümleriyle verir.')}</p>
       <div class="actions">${cta(t('Try it on your computer', 'Bilgisayarınızda deneyin'), route('get-started/'))}${cta(t('See how it works', 'Nasıl çalıştığını görün'), '#how-it-works', 'secondary')}</div>
       <div class="home-hero__connects"><span class="home-hero__label">${t('CONNECTS THROUGH', 'BAĞLANMA YOLLARI')}</span><ul><li><a href="${route('docs/core/cli-reference/')}">MESA CLI</a></li><li><a href="${route('docs/core/examples/')}">Python SDK</a></li><li><a href="${route('docs/core/api-reference/')}">HTTP API</a></li><li><a href="${route('docs/mcp/')}">MCP</a></li></ul></div>
-      <div class="home-release"><span class="chip chip--accent">${project.maturity}</span><p>${t('Not production certified.', 'Üretim sertifikasyonu henüz tamamlanmadı.')}</p><a href="${route('status/')}">${t('Project status →', 'Proje durumu →')}</a></div>
+      <div class="home-release"><span class="chip chip--accent">${t(`v${project.version} · ${project.maturity}`, `v${project.version} · Alfa`)}</span><p>${t('Not production certified.', 'Üretim sertifikasyonu henüz tamamlanmadı.')}</p><a href="${route('status/')}">${t('Project status →', 'Proje durumu →')}</a></div>
     </section>
 
     <section class="band band--graphite home-flow" id="mesa-in-action" data-home-section="flow" aria-labelledby="flow-title">

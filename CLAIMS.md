@@ -241,7 +241,7 @@ Current Core source is the committed `v0.10.0` tree at
 `8e8de69e556d7b902f23fab0e16727d750f456ef`. The annotated tag and owner-provided
 PyPI publication date are 29 November 2026 in Istanbul. The tagged CHANGELOG
 entry is dated 28 November. Its 0.9.6 entry is an unpublished candidate included
-in 0.10.0. The MVP label is the owner’s decision. The tagged getting-started
+in 0.10.0. The Alpha label follows the owner’s decision. The tagged getting-started
 guide and release policy retain production NO-GO.
 
 | Public claim | Evidence at tag v0.10.0 |

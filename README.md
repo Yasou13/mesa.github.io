@@ -435,7 +435,7 @@ The current Core baseline is tag `v0.9.5`, commit `c725616364f3931249bd05a62676f
 
 ## Core v0.10.0 website refresh
 
-The current Core baseline is tag `v0.10.0`, commit `8e8de69e556d7b902f23fab0e16727d750f456ef`. The November 29 publication includes the unpublished 0.9.6 changes. Public installation and upgrade commands pin `mesa-memory==0.10.0`. The site labels Core **MVP (0.10.0)** and retains its production qualification notice.
+The current Core baseline is tag `v0.10.0`, commit `8e8de69e556d7b902f23fab0e16727d750f456ef`. The November 29 publication includes the unpublished 0.9.6 changes. Public installation and upgrade commands pin `mesa-memory==0.10.0`. The site labels Core v0.10.0 **Alpha** and retains its production qualification notice.
 
 Refresh the Core cache from a checkout containing the committed tag, copy the tagged OpenAPI snapshot, and generate both endpoint guides:
 

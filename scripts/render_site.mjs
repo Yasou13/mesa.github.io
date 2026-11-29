@@ -255,7 +255,7 @@ function footer() {
   const link = (path, label) => `<a href="${route(path)}">${label}</a>`;
   return `
     <footer class="site-footer">
-      <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>v${project.version}</span> · <span>${project.maturity}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
+      <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>v${project.version}</span> · <span>${chrome(project.maturity, 'Alfa')}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
         <div class="footer-actions"><a class="footer-pill" href="${repos.core}" target="_blank" rel="noopener noreferrer">${navigationIcon('github')}<span>GitHub</span></a><a class="footer-pill" href="${route('early-access/')}">${chrome('Early access', 'Erken erişim')}</a></div></div>
       <div class="footer-groups">
         ${group(chrome('Product', 'Ürün'), [link('how-it-works/', chrome('How it works', 'Nasıl çalışır')), link('architecture/', chrome('Architecture', 'Mimari')), link('ecosystem/', chrome('Ecosystem', 'Ekosistem')), link('#use-cases', chrome('Use cases', 'Kullanım alanları')), link('lore/', 'MESA Lore'), link('law/', 'MESA Law'), link('data/', 'MESA Data'), link('benchmark/', 'Benchmark')])}
@@ -272,7 +272,7 @@ function footer() {
 function statusStrip() {
   return `<section class="status-strip" aria-label="Current project status">
       <div><small>CORE LINE</small><strong>v${project.version} / ${project.runtime}</strong></div>
-      <div><small>MATURITY</small><strong>${project.maturity}</strong></div>
+      <div><small>MATURITY</small><strong>${chrome(project.maturity, 'Alfa')}</strong></div>
       <div><small>FINAL MVP CERTIFICATION</small><strong>${project.certification}</strong></div>
       <div><small>PRODUCTION</small><strong class="status-no-go">${project.production}</strong></div>
     </section>`;
@@ -690,7 +690,7 @@ function aboutPage() {
       <div class="development-note">
         <div>
           <p class="eyebrow">CURRENT STATUS</p>
-          <strong>Core v${project.version} · ${project.maturity}</strong>
+          <strong>${chrome(`Core v${project.version} · ${project.maturity}`, `Core v${project.version} · Alfa`)}</strong>
           <p>Certification is ${project.certification.toLowerCase()}; production remains ${project.production}.</p>
         </div>
         ${cta('Review status and limits', route('status/'), 'secondary')}
@@ -779,7 +779,7 @@ function statusPage() {
       <section class="section status-timeline">
         <article>
           <span>CORE</span>
-          <h2>${project.maturity}</h2>
+          <h2>${chrome(project.maturity, 'Alfa')}</h2>
           <p>MESA package line v${project.version}. Production remains ${project.production} pending production qualification.</p>
           ${external(docs.architecture, 'Canonical architecture')}
           ${external(docs.releaseNotes, chrome('Core release notes', 'Core sürüm notları'))}

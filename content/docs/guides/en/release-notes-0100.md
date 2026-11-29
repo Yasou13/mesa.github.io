@@ -1,6 +1,6 @@
 ## Core 0.10.0 · 29 November 2026
 
-MESA Core is at MVP (0.10.0). It is not production certified. The PyPI release includes the changes from the unpublished 0.9.6 candidate.
+MESA Core v0.10.0 is an alpha release. It is not production certified. The PyPI release includes the changes from the unpublished 0.9.6 candidate.
 
 ## Ask, summarize and connect a model
 

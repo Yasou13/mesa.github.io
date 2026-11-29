@@ -1,6 +1,6 @@
 ## Core 0.10.0 · 29 Kasım 2026
 
-MESA Core, MVP (0.10.0) aşamasındadır. Üretim sertifikasyonu henüz tamamlanmadı. PyPI sürümü, yayımlanmayan 0.9.6 adayındaki değişiklikleri de içerir.
+MESA Core v0.10.0 bir alfa sürümüdür. Üretim sertifikasyonu henüz tamamlanmadı. PyPI sürümü, yayımlanmayan 0.9.6 adayındaki değişiklikleri de içerir.
 
 ## Soru sorun, özet alın ve model bağlayın
 
