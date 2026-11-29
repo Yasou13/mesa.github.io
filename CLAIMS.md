@@ -234,3 +234,38 @@ Current Core source: tag `v0.9.5`, commit `c725616364f3931249bd05a62676f132b6576
 | Document search guide outputs | Re-run on 0.9.5 on 24 November; identical IDs, scores, errors and Turkish query behaviour. |
 
 The public benchmark page shows MESA 0.9.5 on benchmark v2 from run `20261124T194729Z_v095_v2_release` (complete 25 November 2026), imported by `scripts/import_benchmark_release.py` from its `test-metrics.json`, `dev-metrics.json`, `dev-rank-check.json`, `test-evidence/gpu.json` and `RESULTS.md`; no number was typed by hand. Test split, 173 questions (149 answerable), evaluator v2.1, PyPI wheel `cee695f8…`, release defaults, T2 reranker depth 20. The run used a Colab NVIDIA L4 (23034 MiB) after A100 allocation failed; the page names the GPU in every speed row and repeats the run's note that search and ingest times are not comparable with earlier A100 runs while quality metrics are. DEV fresh-store ranks were identical on 128/128 questions for T0, T1b and T2. The v2 test split has now been opened in four release runs (0.9.3, 0.9.4 twice, 0.9.5), stated in the suite limits. Benchmark v1 releases (0.9.0–0.9.3) stay on the page as a separate block and are not compared with v2. No production readiness, certification or competitor comparison is claimed.
+
+## Core v0.10.0 website refresh
+
+Current Core source is the committed `v0.10.0` tree at
+`8e8de69e556d7b902f23fab0e16727d750f456ef`. The annotated tag and owner-provided
+PyPI publication date are 29 November 2026 in Istanbul. The tagged CHANGELOG
+entry is dated 28 November. Its 0.9.6 entry is an unpublished candidate included
+in 0.10.0. The MVP label is the owner’s decision. The tagged getting-started
+guide and release policy retain production NO-GO.
+
+| Public claim | Evidence at tag v0.10.0 |
+| --- | --- |
+| Released package pin, native Windows 10/11 and Apple silicon macOS with Python 3.12–3.14, Linux Python 3.11+ | `CHANGELOG.md` 0.10.0 (D111), `docs/getting-started.md#installation` |
+| Local startup provisions the default scope and credentials. `mesa setup` verifies chat and embedding choices, saves settings for restart, and downloads missing local BGE-M3 for offline runtime use | 0.10.0 (D107, D120), `docs/configuration.md#local-model-setup`, `docs/getting-started.md` |
+| `mesa ask` returns citations and `not_found` for insufficient evidence. A single-document summary can target an older revision. SDK, CLI and MCP expose both | 0.10.0 (D101, D103, D105), `docs/api-reference.md#llm-answers-and-summaries`, `docs/getting-started.md` |
+| Chat accepts MESA key auth, a default or named scope, citations and one-chunk SSE. SDK tool definitions and dispatch cover search, text and document listing | 0.10.0 (D104), `docs/api-reference.md#openai-compatible-chat` and `#openai-format-retrieval-tools`, `docs/reference/openapi.json` |
+| Multipart upload supports text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text/Markdown. File and extracted text limits are 50 MB and 5,000,000 UTF-8 bytes | 0.9.6 (D95, D99), `docs/api-reference.md#upload-a-file-with-post-v4documentsupload` |
+| Session-optional ingest/search still checks roles and agent permission. `document_ids` filters before ranking. Revision status, exact text slices, character spans, PDF page and XLSX locations are available | 0.9.6 (D94–D96), `docs/api-reference.md` V4 authorization, request details, document status and document text, `docs/reference/openapi.json` |
+| Answer and context defaults are none/single. Expansion and adaptive planning are opt-in | 0.10.0 (D106), `docs/retrieval-and-graph.md`, `docs/api-reference.md#ask-with-citations` |
+| `mesa mcp config <client>` prints private stdio settings. The HTTP gateway remains optional. The old installer and Antigravity bridge were removed | 0.9.6 (D97), `docs/release-notes-0.10.0.md`, `docs/configuration.md` MCP and operator variables |
+| A single OpenAI-compatible adapter replaces the standalone Claude and native Ollama adapters. The legacy selector is ignored. Ollama can still serve a compatible endpoint | 0.10.0 (D102), `docs/release-notes-0.10.0.md` breaking changes, `docs/configuration.md#chat-models` |
+| Self-hosted Docker uses non-root, loopback, persistent data and a one-time bootstrap key. Rate limits are 60/min and 10,000/day per authenticated principal by default when enabled, with daily counts in SQLite. Docker enables them by default and local CLI leaves them off | 0.10.0 (D114, D115), `docs/self-hosted-docker.md`, `docs/security-and-privacy.md`, `docs/api-reference.md` |
+| Minimum hardware by model setup and corpus size, with separate SSD guidance | `docs/getting-started.md#installation`, `docs/self-hosted-docker.md#prerequisites-and-minimum-hardware` |
+| Back up before upgrading. Existing revisions are preserved and citation offsets are backfilled. The tagged migration tests cover 0.9.3–0.9.5 and matching 0.9.3 rankings require its assertion weight | `docs/release-notes-0.10.0.md`, `docs/release.md`, 0.9.6 (D95) |
+| Large ingests can still return retryable HTTP 503 `queue_over_capacity` and the SDK retries | 0.10.0 (D112), `docs/release-notes-0.10.0.md`, `docs/concepts-and-ingestion.md` |
+
+Benchmark evidence is from the D119 table in Core `.agents/PROGRESS.md` and
+its run folders. The catalog importer publishes aggregates only.
+
+| Public benchmark claim | D119 evidence and scope |
+| --- | --- |
+| Retrieval quality matches 0.9.5 across T0, T1b and T2. The 173-question TEST split has 149 answerable questions for ranking. Retrieval used an NVIDIA L4 with 23,034 MiB GPU memory and 52.96 GiB system RAM | `20261127T223459Z_v0100_v2_release` `RESULTS.md`, `test-metrics.json`, `dev-metrics.json`, `dev-rank-check.json`, `test-evidence/gpu.json` |
+| Point-in-time retrieval ranks the correct version first on 18/18 dated and 8/8 undated questions | Same run, `temporal_v1/metrics.json` |
+| At 100,820 chunks, the separate local scale run measured warm models-off search, deterministic vector-lane times and fresh ingest speed | `20261127T235254Z_d77_v0100_100k` `RESULTS.md`, `t0.json`, `vector.json`. These artifacts record no host CPU, system RAM or GPU specifications. The L4 above belongs to the retrieval run. |
+| DEV correctness 76.79%, grounded answers 75.89%, and not-found accuracy/precision/recall 92.19%/100.00%/37.50% | `20261127T202301Z_e2e_r27_a3_l4_resume` `baseline/JUDGMENTS.md` and `baseline/metrics.json`. The pre-release Qwen3-8B evaluation used none/single. `RESULTS.md` records Qwen3.6-27B BF16 and AWQ LLM judgments. D119 gives the denominators. The audit found inflated citation support, so the public report excludes it. |

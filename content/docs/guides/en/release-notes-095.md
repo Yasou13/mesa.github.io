@@ -1,3 +1,5 @@
+**Historical release.** These notes describe Core 0.9.5.
+
 ## What 0.9.5 adds
 
 MESA 0.9.5 lets you search a document as it stood at a point in time. Upload each version under the same `document_id` with a timezone-aware `metadata.valid_from`, then search with `valid_at`. Versions can arrive in any order, intervals are half-open, and results carry `revision_number`, `valid_from` and `valid_to`. See [versioned documents](docs/core/concepts-and-ingestion/#guide-versioned-documents).

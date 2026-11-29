@@ -1,3 +1,9 @@
+## Latest release
+
+[MESA 0.10.0 release notes](docs/core/release-notes-0.10.0/)
+
+**Historical release.** The sections below describe the versions named in their headings.
+
 ## v0.9.5 · 24 November 2026
 
 The [tagged changelog](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#095---2026-11-24) dates this release 24 November. GitHub tag `v0.9.5` resolves to `c725616364f3931249bd05a62676f132b65768e1`. [PyPI 0.9.5](https://pypi.org/project/mesa-memory/0.9.5/) wheel and sdist were verified present, not yanked and hash-identical to the GitHub release files on 24 November 2026; the pull-request CI, push CI, external release gates and release workflow passed on the tagged commit. Upgrade with `pip install --upgrade mesa-memory==0.9.5` after an offline backup; see the [upgrade guide](docs/core/migration/). Alpha / production NO-GO remains.

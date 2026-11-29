@@ -1,6 +1,52 @@
 {
-  "sourceCommit": "c725616364f3931249bd05a62676f132b65768e1",
+  "sourceCommit": "8e8de69e556d7b902f23fab0e16727d750f456ef",
   "releases": [
+    {
+      "version": "0.10.0",
+      "date": "2026-11-29",
+      "sourceDate": "2026-11-28",
+      "anchor": "0100---2026-11-28",
+      "summary": {
+        "en": "MESA adds grounded answers, document summaries and OpenAI-compatible chat. It also ships the file uploads and document-level search tools from the unpublished 0.9.6 candidate.",
+        "tr": "MESA kaynaklı yanıtlar, belge özetleri ve OpenAI uyumlu sohbet ekliyor. Yayımlanmayan 0.9.6 adayındaki dosya yükleme ve belgeye göre arama araçları da bu sürümde geliyor."
+      },
+      "new": [
+        {
+          "en": "Use mesa setup to verify a chat model, then run mesa ask or mesa summarize. The SDK also offers OpenAI-format tools for search, reading text and listing documents.",
+          "tr": "Sohbet modelini mesa setup ile doğrulayın, ardından mesa ask veya mesa summarize çalıştırın. SDK ayrıca arama, metin okuma ve belge listeleme için OpenAI biçiminde araçlar sunar."
+        },
+        {
+          "en": "Upload text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text and Markdown. Ingest and search with or without a session, filter by document IDs and reopen the cited text span.",
+          "tr": "Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin ve Markdown yükleyin. Oturumla veya oturumsuz belge alın ve arayın, belge kimlikleriyle filtreleyin ve atıf verilen metin aralığını açın."
+        },
+        {
+          "en": "Install natively on Windows 10/11, Apple silicon macOS or Linux. The self-hosted Docker profile provides persistent storage, one-time bootstrap credentials and default request limits.",
+          "tr": "Windows 10/11, Apple silicon macOS veya Linux’a doğrudan kurun. Kendi sunucunuz için Docker profili kalıcı depolama, bir kez gösterilen başlangıç anahtarı ve varsayılan istek sınırları sağlar."
+        }
+      ],
+      "upgrade": [
+        {
+          "en": "Back up SQLite before upgrading. The migration preserves existing revisions and backfills citation offsets.",
+          "tr": "Yükseltmeden önce SQLite’ı yedekleyin. Geçiş mevcut revizyonları korur ve atıf konumlarını geriye dönük doldurur."
+        },
+        {
+          "en": "A single OpenAI-compatible adapter replaces separate Claude and native Ollama adapters. Use MESA_LLM_MODEL and optional MESA_LLM_BASE_URL. MESA_LLM_PROVIDER is ignored.",
+          "tr": "Ayrı Claude ve yerel Ollama bağdaştırıcılarının yerini tek OpenAI uyumlu bağdaştırıcı alır. MESA_LLM_MODEL ve gerekirse MESA_LLM_BASE_URL kullanın. MESA_LLM_PROVIDER yok sayılır."
+        },
+        {
+          "en": "Use mesa mcp config <client> for direct stdio configuration. The optional HTTP gateway remains available.",
+          "tr": "Doğrudan stdio için mesa mcp config <client> kullanın. İsteğe bağlı HTTP ağ geçidi kullanılabilir."
+        }
+      ],
+      "limits": [
+        {
+          "en": "Large ingests can still briefly return HTTP 503 queue_over_capacity. The Python SDK retries it.",
+          "tr": "Büyük alımlarda kısa süreli HTTP 503 queue_over_capacity görülebilir. Python SDK isteği yeniden dener."
+        }
+      ],
+      "notes": "docs/core/release-notes-0.10.0/",
+      "benchmark": "benchmark/0.10.0/"
+    },
     {
       "version": "0.9.5",
       "date": "2026-11-24",

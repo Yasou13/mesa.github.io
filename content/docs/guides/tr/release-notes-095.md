@@ -1,3 +1,5 @@
+**Geçmiş sürüm.** Bu notlar Core 0.9.5’i anlatır.
+
 ## 0.9.5 neler ekliyor?
 
 MESA 0.9.5, bir belgeyi belirli bir anda olduğu hâliyle aramanızı sağlar. Her sürümü aynı `document_id` altında, saat dilimi içeren bir `metadata.valid_from` ile yükleyin, ardından `valid_at` ile arayın. Sürümler herhangi bir sırayla gelebilir, aralıklar yarı açıktır ve sonuçlar `revision_number`, `valid_from` ve `valid_to` taşır. Bkz. [sürümlü belgeler](docs/core/concepts-and-ingestion/#guide-surumlu-belgeler).

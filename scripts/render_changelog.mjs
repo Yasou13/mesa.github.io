@@ -28,12 +28,13 @@ export function changelogPage({ header, footer, language, base, changelog, coreR
         </section>`).join('');
     const links = [
       `<a href="${escapeHtml(sourceUrl(coreRepo, changelog, release))}" target="_blank" rel="noopener noreferrer">${L('Full technical changelog', 'Tüm teknik değişiklikler')}</a>`,
+      release.notes ? `<a href="${href(release.notes)}">${L('Release notes', 'Sürüm notları')}</a>` : '',
       release.benchmark ? `<a href="${href(release.benchmark)}">${L(`Benchmark ${release.version}`, `${release.version} benchmark sonuçları`)}</a>` : ''
     ].filter(Boolean).join('');
     return `<article class="changelog-release" id="${id}" aria-labelledby="${id}-title">
       <div class="changelog-meta">
-        <time datetime="${release.date}">${formatDate(release.date, language)}</time>
-        ${index === 0 ? `<span class="changelog-latest">${L('Latest', 'Güncel')}</span>` : ''}
+        <time datetime="${release.date}">${formatDate(release.date, language)}</time>${index === 0 ? `
+        <span class="changelog-latest">${L('Latest', 'Güncel')}</span>` : ''}
       </div>
       <div class="changelog-body">
         <h2 id="${id}-title"><a href="#${id}">v${release.version}</a></h2>
@@ -52,7 +53,7 @@ export function changelogPage({ header, footer, language, base, changelog, coreR
       <p class="changelog-actions"><a href="${href('changelog/feed.xml')}">${L('Follow with RSS', 'RSS ile takip et')}</a><a href="${href('status/')}">${L('Project status', 'Proje durumu')}</a></p>
     </section>
     <section class="section changelog-list" aria-label="${L('Releases', 'Sürümler')}">
-      <p class="changelog-notice">${L('MESA is alpha software and is not yet recommended for production use.', 'MESA alfa aşamasındadır ve henüz canlı kullanım için önerilmez.')}</p>
+      <p class="changelog-notice">${L('MESA Core is at MVP (0.10.0). It is not production certified.', 'MESA Core, MVP (0.10.0) aşamasındadır. Üretim sertifikasyonu henüz tamamlanmadı.')}</p>
       ${releases}
     </section>
   </main>${footer}`;

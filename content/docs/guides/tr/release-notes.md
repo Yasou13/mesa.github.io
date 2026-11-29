@@ -1,3 +1,9 @@
+## Güncel sürüm
+
+[MESA 0.10.0 sürüm notları](docs/core/release-notes-0.10.0/)
+
+**Sürüm geçmişi.** Aşağıdaki bölümler başlıklarında belirtilen sürümleri anlatır.
+
 ## v0.9.5 · 24 Kasım 2026
 
 [Etiketli changelog](https://github.com/Yasou13/MESA/blob/c725616364f3931249bd05a62676f132b65768e1/CHANGELOG.md#095---2026-11-24) sürümü 24 Kasım olarak tarihler. GitHub `v0.9.5` etiketi `c725616364f3931249bd05a62676f132b65768e1` commit’ine çözülür. [PyPI 0.9.5](https://pypi.org/project/mesa-memory/0.9.5/) wheel ve sdist dosyalarının mevcut, geri çekilmemiş ve GitHub sürüm dosyalarıyla aynı özete sahip olduğu 24 Kasım 2026’da doğrulandı; pull request CI, push CI, dış yayın kontrolleri ve yayın iş akışı etiketli commit’te başarılı oldu. Çevrimdışı yedekten sonra `pip install --upgrade mesa-memory==0.9.5` ile yükseltin; [yükseltme rehberine](docs/core/migration/) bakın. Alfa / üretim NO-GO sürer.

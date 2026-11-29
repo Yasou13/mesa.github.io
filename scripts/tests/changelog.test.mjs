@@ -19,7 +19,7 @@ test('releases run newest first and every text exists in both languages', () => 
   assert.equal(new Set(changelog.releases.map(release => release.version)).size, changelog.releases.length);
   for (const release of changelog.releases) {
     assert.match(release.date, /^\d{4}-\d{2}-\d{2}$/);
-    assert.equal(release.anchor, `${release.version.replaceAll('.', '')}---${release.date}`);
+    assert.equal(release.anchor, `${release.version.replaceAll('.', '')}---${release.sourceDate ?? release.date}`);
     const items = [release.summary, ...['new', 'improved', 'fixed', 'upgrade', 'limits'].flatMap(key => release[key] ?? [])];
     for (const item of items) assert.ok(item.en?.trim() && item.tr?.trim(), `Missing translation in ${release.version}`);
   }
