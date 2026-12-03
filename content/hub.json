@@ -11330,7 +11330,7 @@
       "slug": "claude-code-persistent-memory",
       "path": "guides/claude-code-persistent-memory/",
       "publishedAt": "2026-11-23",
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-12-04",
       "author": "MESA contributors",
       "tags": [
         "claude-code",
@@ -11345,18 +11345,18 @@
       "seo": {
         "en": {
           "title": "How to Add Persistent Memory to Claude Code — MESA",
-          "description": "Use CLAUDE.md, auto memory and a local MCP memory server together so Claude Code can keep rules and find work from earlier sessions."
+          "description": "Keep project rules in their instruction file and use MESA Core MCP to save and recall selected notes."
         },
         "tr": {
           "title": "Claude Code’a Kalıcı Hafıza Nasıl Eklenir? — MESA",
-          "description": "CLAUDE.md, otomatik hafıza ve yerel MCP hafıza sunucusunu birlikte kullanarak Claude Code’un kuralları korumasını ve eski oturumları bulmasını sağlayın."
+          "description": "Proje kurallarını talimat dosyasında tutun; seçtiğiniz notları MESA Core MCP ile kaydedip arayın."
         }
       },
       "locales": {
         "en": {
           "title": "How do you add persistent memory to Claude Code?",
-          "summary": "Combine CLAUDE.md, auto memory and searchable session history without loading everything into every conversation.",
-          "shortAnswer": "Put stable project rules in CLAUDE.md and let auto memory keep learned preferences. If you also need to find decisions and failed attempts from older sessions, add a local MCP memory server such as MESA Lore.",
+          "summary": "Keep project rules in their instruction file and use MESA Core MCP to save and recall selected notes.",
+          "shortAnswer": "Start MESA Core 0.11.0 and run mesa mcp config claude-code --profile write to let the client save and recall notes.",
           "category": "Coding agents",
           "sections": [
             {
@@ -11365,7 +11365,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Each Claude Code session starts with a fresh context window. Three layers can carry useful information forward, and they solve different problems."
+                  "text": "Each Claude Code session starts with a fresh context window. Project instructions, auto memory and explicit notes can each carry useful information forward."
                 },
                 {
                   "kind": "table",
@@ -11386,9 +11386,9 @@
                       "Rules your whole team must follow"
                     ],
                     [
-                      "MESA Lore",
-                      "Searchable past sessions, decisions and handoffs",
-                      "A replacement for project instructions"
+                      "MESA Core",
+                      "Selected notes and decisions you save through MCP",
+                      "A transcript archive"
                     ]
                   ]
                 }
@@ -11408,7 +11408,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Run `/context all` in a session and check `Memory files` to confirm that it loaded."
+                  "text": "Open a new project session and check that Claude Code follows the project rules."
                 }
               ]
             },
@@ -11418,7 +11418,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Auto memory is on by default in local sessions. Open `/memory` to view it or use its toggle. At session start, Claude Code loads up to the first 200 lines or 25KB of `MEMORY.md`."
+                  "text": "Claude Code’s built-in auto memory can carry preferences forward. Use it for short, reusable guidance."
                 },
                 {
                   "kind": "callout",
@@ -11429,33 +11429,32 @@
             },
             {
               "id": "history",
-              "title": "4. Add searchable session history",
+              "title": "4. Connect MESA Core with the write profile",
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Built-in memory is not a search index for everything that happened before. MESA Lore imports past transcripts into one local SQLite file. A new session gets a short index and can search for details when needed."
-                },
-                {
-                  "kind": "code",
-                  "code": "git clone https://github.com/Yasou13/MESA_Lore.git\ncd MESA_Lore\npython3 -m venv .venv\n.venv/bin/pip install .\n.venv/bin/mesa-lore install\n.venv/bin/mesa-lore doctor"
+                  "text": "Install the pinned package in a virtual environment. Keep the server running and generate the MCP settings in a second terminal using the same environment."
                 },
                 {
                   "kind": "paragraph",
-                  "text": "`mesa-lore doctor` reports each connection. On a machine where nothing is configured yet, it prints:"
-                },
-                {
-                  "kind": "code",
-                  "language": "text",
-                  "code": "Schema version: v12\nDB: ~/.local/share/mesa-lore/lore.db (4096 B), Last ingest: never\nClaude Code MCP: missing | hooks: missing\nCodex MCP: missing | hooks: missing\nAntigravity MCP: missing | Claude Desktop MCP: missing\nWarnings: none (0)"
+                  "text": "```bash pip install mesa-memory==0.11.0 mesa start ```"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "After a successful install, the Claude Code line changes to `Claude Code MCP: OK | hooks: OK` and `Last ingest` shows a time."
+                  "text": "Generate the settings in the second terminal."
+                },
+                {
+                  "kind": "code",
+                  "code": "mesa mcp config claude-code --profile write"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Paste the output into the project’s `.mcp.json`. MESA stores the write profile’s scoped key in `$MESA_HOME/mcp-write.json`, separately from the generated settings. The same profile can recall notes. Use [the read profile](/docs/mcp/) for clients that only retrieve evidence."
                 },
                 {
                   "kind": "warning",
-                  "title": "Review what will be imported",
-                  "text": "Install imports existing Claude Code, Codex and Antigravity transcripts into the local database. [Exclude private projects](/docs/lore/data-and-privacy/) before you run it."
+                  "title": "Write access",
+                  "text": "The write profile can store and correct notes in its authorized dataset."
                 }
               ]
             },
@@ -11466,20 +11465,20 @@
                 {
                   "kind": "numbered-list",
                   "items": [
-                    "Start a new Claude Code session in the same project.",
-                    "Ask: “Use memory_index and summarize the recent work in this project.”",
-                    "Ask about a real earlier decision: “Search memory for why we changed the login flow.”",
-                    "Open the returned source and confirm that it supports the answer."
+                    "Start a new session using the write profile above.",
+                    "Call `mesa_remember` with `content` set to “The archive opens at nine on weekdays.”",
+                    "Pass the returned mutation ID to `mesa_get_mutation_status` and check for `COMMITTED`.",
+                    "In a later session, call `mesa_recall` with “archive” and verify the cited passage with `mesa_read_text`."
                   ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "If the tools are missing, run `mesa-lore doctor` and see [troubleshooting](/docs/lore/troubleshooting/)."
+                  "text": "For searchable session transcripts, see the [MESA Lore guide](/docs/lore/mcp-tools/)."
                 },
                 {
                   "kind": "callout",
-                  "title": "What the MESA Lore tests measured",
-                  "text": "From the mesa-lore 0.1.0 test suite and benchmark on Linux: session startup cost 432 tokens (163 for the index, 269 for tool definitions), and search p95 was 84 ms of CPU time on 10,000 chunks in one run. End-to-end token savings when resuming a session have not been measured. Search is lexical, so a query needs words or stems that appear in the transcript."
+                  "title": "Source text",
+                  "text": "The revision and character span identify the text behind a match."
                 }
               ]
             },
@@ -11495,26 +11494,22 @@
                   ],
                   "rows": [
                     [
-                      "`Claude Code MCP: missing` in `mesa-lore doctor`",
-                      "Run `mesa-lore install` again and restart Claude Code"
+                      "`mesa_remember` is missing",
+                      "Regenerate the Core settings with `--profile write` and restart the client."
                     ],
                     [
-                      "`Last ingest: never`",
-                      "Install has not imported a transcript yet. Finish a session, then run `mesa-lore doctor` again"
+                      "The client cannot connect to Core",
+                      "Check that `mesa start` is still running in the first terminal."
                     ],
                     [
-                      "The memory tools exist but return nothing useful",
-                      "Search with words that appear in the earlier session; Lore has no synonym matching"
-                    ],
-                    [
-                      "CLAUDE.md rules are ignored",
-                      "Run `/context all` and check that the file is listed under Memory files"
+                      "Search cannot find the note",
+                      "Check the mutation status and search after it reaches `COMMITTED`."
                     ]
                   ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "More cases are in [MESA Lore troubleshooting](/docs/lore/troubleshooting/)."
+                  "text": "For searchable session transcripts, see the [MESA Lore guide](/docs/lore/mcp-tools/)."
                 }
               ]
             },
@@ -11524,23 +11519,23 @@
               "blocks": [
                 {
                   "kind": "definition",
-                  "term": "Does Claude Code remember previous sessions?",
-                  "text": "Each session starts fresh, but CLAUDE.md and auto memory can carry selected knowledge across sessions. They do not make every past message searchable."
+                  "term": "Which profile saves notes?",
+                  "text": "Use the `write` profile in this example. The default `read` profile can search saved notes."
                 },
                 {
                   "kind": "definition",
-                  "term": "Should I put everything in CLAUDE.md?",
-                  "text": "No. It loads into each session, so keep it concise and limited to information that is useful every time."
+                  "term": "Where do the tools appear?",
+                  "text": "Add the generated MESA settings to the local MCP configuration that your session uses."
                 },
                 {
                   "kind": "definition",
-                  "term": "Does MESA Lore replace CLAUDE.md?",
-                  "text": "No. Keep instructions in CLAUDE.md and use Lore to find earlier work."
+                  "term": "Where is the API key stored?",
+                  "text": "The key for the write profile lives in `$MESA_HOME/mcp-write.json`."
                 },
                 {
                   "kind": "definition",
-                  "term": "Does this send my transcripts to another service?",
-                  "text": "MESA Lore makes no network calls. Claude Code still sends retrieved memory to its model provider as context."
+                  "term": "Where can I search past sessions?",
+                  "text": "Use [MESA Lore](/docs/lore/mcp-tools/) to search transcripts."
                 }
               ]
             },
@@ -11558,17 +11553,22 @@
                     {
                       "label": "MESA Lore on GitHub",
                       "href": "https://github.com/Yasou13/MESA_Lore"
+                    },
+                    {
+                      "label": "MESA Core v0.11.0 · MCP",
+                      "href": "https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md"
                     }
                   ]
                 }
               ]
             }
-          ]
+          ],
+          "subtitle": ""
         },
         "tr": {
           "title": "Claude Code’a kalıcı hafıza nasıl eklenir?",
-          "summary": "CLAUDE.md, otomatik hafıza ve aranabilir oturum geçmişini her konuşmaya her şeyi yüklemeden birlikte kullanın.",
-          "shortAnswer": "Kalıcı proje kurallarını CLAUDE.md’ye yazın, öğrenilen tercihleri otomatik hafızaya bırakın. Eski oturumlardaki karar ve başarısız denemeleri de bulmak istiyorsanız MESA Lore gibi yerel bir MCP hafıza sunucusu ekleyin.",
+          "summary": "Proje kurallarını talimat dosyasında tutun; seçtiğiniz notları MESA Core MCP ile kaydedip arayın.",
+          "shortAnswer": "İstemcinin not kaydedip arayabilmesi için MESA Core 0.11.0’ı başlatın ve mesa mcp config claude-code --profile write çalıştırın.",
           "category": "Kodlama ajanları",
           "sections": [
             {
@@ -11598,9 +11598,9 @@
                       "Tüm ekibin uyması gereken kurallar"
                     ],
                     [
-                      "MESA Lore",
-                      "Aranabilir geçmiş oturumlar, kararlar ve devir notları",
-                      "Proje talimatlarının yerine geçecek içerik"
+                      "MESA Core",
+                      "MCP üzerinden seçerek kaydettiğiniz notlar ve kararlar",
+                      "Tam oturum dökümleri"
                     ]
                   ]
                 }
@@ -11620,7 +11620,7 @@
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Yüklendiğini doğrulamak için oturumda `/context all` çalıştırıp `Memory files` listesine bakın."
+                  "text": "Yeni bir proje oturumu açıp Claude Code’un proje kurallarını uyguladığını doğrulayın."
                 }
               ]
             },
@@ -11630,7 +11630,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Otomatik hafıza yerel oturumlarda varsayılan olarak açıktır. Görmek veya açıp kapatmak için `/memory` kullanın. Claude Code oturum başında `MEMORY.md` dosyasının en fazla ilk 200 satırını veya 25KB’ını yükler."
+                  "text": "Claude Code’un yerleşik otomatik hafızası tercihlerinizi sonraki oturumlara taşıyabilir. Kısa ve yeniden kullanılabilir bilgiler için kullanın."
                 },
                 {
                   "kind": "callout",
@@ -11641,33 +11641,32 @@
             },
             {
               "id": "gecmis",
-              "title": "4. Aranabilir oturum geçmişi ekleyin",
+              "title": "4. MESA Core’u write profiliyle bağlayın",
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Yerleşik hafıza, geçmişte olan her şey için bir arama dizini değildir. MESA Lore eski dökümleri tek bir yerel SQLite dosyasına aktarır. Yeni oturum kısa bir dizin alır ve gerektiğinde ayrıntıları arayabilir."
-                },
-                {
-                  "kind": "code",
-                  "code": "git clone https://github.com/Yasou13/MESA_Lore.git\ncd MESA_Lore\npython3 -m venv .venv\n.venv/bin/pip install .\n.venv/bin/mesa-lore install\n.venv/bin/mesa-lore doctor"
+                  "text": "Sabitlenmiş paketi bir sanal ortama kurun. Sunucuyu açık bırakıp aynı ortamı kullanan ikinci terminalde MCP ayarlarını üretin."
                 },
                 {
                   "kind": "paragraph",
-                  "text": "`mesa-lore doctor` her bağlantının durumunu bildirir. Henüz hiçbir şeyin yapılandırılmadığı bir makinede şunu yazar:"
-                },
-                {
-                  "kind": "code",
-                  "language": "text",
-                  "code": "Schema version: v12\nDB: ~/.local/share/mesa-lore/lore.db (4096 B), Last ingest: never\nClaude Code MCP: missing | hooks: missing\nCodex MCP: missing | hooks: missing\nAntigravity MCP: missing | Claude Desktop MCP: missing\nWarnings: none (0)"
+                  "text": "```bash pip install mesa-memory==0.11.0 mesa start ```"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Başarılı bir kurulumdan sonra Claude Code satırı `Claude Code MCP: OK | hooks: OK` olur ve `Last ingest` bir zaman gösterir."
+                  "text": "İkinci terminalde ayarları üretin."
+                },
+                {
+                  "kind": "code",
+                  "code": "mesa mcp config claude-code --profile write"
+                },
+                {
+                  "kind": "paragraph",
+                  "text": "Çıktıyı projenin `.mcp.json` dosyası içine yapıştırın. MESA write profilinin kapsamlı anahtarını üretilen ayarlardan ayrı olarak `$MESA_HOME/mcp-write.json` içinde saklar. Aynı profil notları da arayabilir. Yalnızca kanıt getirecek istemciler için [read profilini](/docs/mcp/) kullanın."
                 },
                 {
                   "kind": "warning",
-                  "title": "İçe aktarılacakları gözden geçirin",
-                  "text": "Kurulum, mevcut Claude Code, Codex ve Antigravity dökümlerini yerel veritabanına aktarır. Çalıştırmadan önce [özel projeleri hariç tutun](/docs/lore/data-and-privacy/)."
+                  "title": "Yazma yetkisi",
+                  "text": "write profili seçtiğiniz veri kümesinde not kaydedebilir ve düzeltebilir."
                 }
               ]
             },
@@ -11678,20 +11677,20 @@
                 {
                   "kind": "numbered-list",
                   "items": [
-                    "Aynı projede yeni bir Claude Code oturumu başlatın.",
-                    "Şunu sorun: “memory_index kullanarak bu projedeki son çalışmaları özetle.”",
-                    "Gerçek bir eski kararı sorun: “Giriş akışını neden değiştirdiğimizi hafızada ara.”",
-                    "Dönen kaynağı açın ve yanıtı desteklediğini doğrulayın."
+                    "Yukarıdaki write profiliyle yeni bir oturum başlatın.",
+                    "`mesa_remember` aracına `content` olarak “Arşiv hafta içi saat dokuzda açılır.” verin.",
+                    "Dönen değişiklik kimliğiyle `mesa_get_mutation_status` çağırıp `COMMITTED` durumunu kontrol edin.",
+                    "Sonraki oturumda “arşiv” sorgusuyla `mesa_recall` çağırın ve atıflı pasajı `mesa_read_text` ile okuyun."
                   ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Araçlar görünmüyorsa `mesa-lore doctor` çalıştırın ve [sorun giderme](/docs/lore/troubleshooting/) sayfasına bakın."
+                  "text": "Oturum dökümlerini aramak için [MESA Lore rehberini](/docs/lore/mcp-tools/) izleyin."
                 },
                 {
                   "kind": "callout",
-                  "title": "MESA Lore testlerinin ölçtükleri",
-                  "text": "Linux üzerinde mesa-lore 0.1.0 test paketi ve benchmark’ına göre oturum başlangıcı 432 token tuttu (163’ü dizin, 269’u araç tanımları). Bir çalıştırmada 10.000 parçada arama p95 değeri 84 ms CPU süresiydi. Oturuma dönerken uçtan uca token tasarrufu henüz ölçülmedi. Arama sözcük tabanlıdır; sorguda dökümde geçen sözcükler veya kökler bulunmalıdır."
+                  "title": "Kaynak metin",
+                  "text": "Atıftaki revizyon ve karakter aralığı, notun hangi metne dayandığını gösterir."
                 }
               ]
             },
@@ -11707,26 +11706,22 @@
                   ],
                   "rows": [
                     [
-                      "`mesa-lore doctor` çıktısında `Claude Code MCP: missing`",
-                      "`mesa-lore install` komutunu yeniden çalıştırın ve Claude Code’u yeniden başlatın"
+                      "`mesa_remember` görünmüyor",
+                      "Core ayarlarını `--profile write` ile üretip istemciyi yeniden başlatın."
                     ],
                     [
-                      "`Last ingest: never`",
-                      "Kurulum henüz döküm aktarmadı. Bir oturumu bitirin, sonra `mesa-lore doctor` çalıştırın"
+                      "Core’a bağlantı kurulamıyor",
+                      "İlk terminalde `mesa start` komutunun çalıştığını kontrol edin."
                     ],
                     [
-                      "Hafıza araçları var ama işe yarar sonuç dönmüyor",
-                      "Önceki oturumda geçen sözcüklerle arayın; Lore eş anlamlı sözcükleri eşleştirmez"
-                    ],
-                    [
-                      "CLAUDE.md kuralları dikkate alınmıyor",
-                      "`/context all` çalıştırın ve dosyanın Memory files altında listelendiğini kontrol edin"
+                      "Not aramada görünmüyor",
+                      "Değişiklik durumunu denetleyin ve `COMMITTED` olduktan sonra arayın."
                     ]
                   ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Diğer durumlar için [MESA Lore sorun giderme](/docs/lore/troubleshooting/) sayfasına bakın."
+                  "text": "Oturum dökümlerini aramak için [MESA Lore rehberini](/docs/lore/mcp-tools/) izleyin."
                 }
               ]
             },
@@ -11736,23 +11731,23 @@
               "blocks": [
                 {
                   "kind": "definition",
-                  "term": "Claude Code önceki oturumları hatırlar mı?",
-                  "text": "Her oturum yeni başlar, ancak CLAUDE.md ve otomatik hafıza seçilen bilgileri oturumlar arasında taşıyabilir. Geçmişteki her mesajı aranabilir yapmazlar."
+                  "term": "Hangi profil kayıt ekler?",
+                  "text": "Bu örnekte `write` profili kullanılır. Yalnızca arama için varsayılan `read` profili yeterlidir."
                 },
                 {
                   "kind": "definition",
-                  "term": "Her şeyi CLAUDE.md’ye yazmalı mıyım?",
-                  "text": "Hayır. Her oturuma yüklendiği için kısa tutun ve yalnızca her seferinde işe yarayacak bilgileri yazın."
+                  "term": "Araçlar nerede görünür?",
+                  "text": "Oturumun kullandığı yerel MCP yapılandırmasına MESA ayarlarını ekleyin."
                 },
                 {
                   "kind": "definition",
-                  "term": "MESA Lore, CLAUDE.md’nin yerine geçer mi?",
-                  "text": "Hayır. Talimatları CLAUDE.md’de tutun, eski çalışmaları bulmak için Lore’u kullanın."
+                  "term": "API anahtarı nerede saklanır?",
+                  "text": "write profilinin anahtarı `$MESA_HOME/mcp-write.json` dosyasındadır."
                 },
                 {
                   "kind": "definition",
-                  "term": "Bu kurulum dökümlerimi başka bir servise gönderir mi?",
-                  "text": "MESA Lore ağ çağrısı yapmaz. Claude Code ise getirilen hafızayı bağlam olarak model sağlayıcısına iletir."
+                  "term": "Geçmiş oturumlar nerede aranabilir?",
+                  "text": "Geçmiş dökümleri aramak için [MESA Lore](/docs/lore/mcp-tools/) kullanın."
                 }
               ]
             },
@@ -11770,12 +11765,17 @@
                     {
                       "label": "GitHub’da MESA Lore",
                       "href": "https://github.com/Yasou13/MESA_Lore"
+                    },
+                    {
+                      "label": "MESA Core v0.11.0 · MCP",
+                      "href": "https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md"
                     }
                   ]
                 }
               ]
             }
-          ]
+          ],
+          "subtitle": ""
         }
       },
       "related": [
@@ -11783,19 +11783,19 @@
         "what-is-ai-memory"
       ],
       "productCta": {
-        "href": "docs/lore/agents/",
+        "href": "docs/mcp/",
         "locales": {
           "en": {
-            "eyebrow": "MESA LORE",
-            "heading": "Connect your coding agents.",
-            "description": "Read the setup details for Claude Code, Codex CLI, Antigravity and Claude desktop.",
-            "button": "Open agent setup"
+            "eyebrow": "MESA CORE",
+            "heading": "Explore the MCP profiles.",
+            "description": "See the local connection settings and the tools in each profile.",
+            "button": "Open the MCP guide"
           },
           "tr": {
-            "eyebrow": "MESA LORE",
-            "heading": "Kodlama ajanlarınızı bağlayın.",
-            "description": "Claude Code, Codex CLI, Antigravity ve Claude masaüstü kurulum ayrıntılarını okuyun.",
-            "button": "Ajan kurulumunu aç"
+            "eyebrow": "MESA CORE",
+            "heading": "MCP profillerini inceleyin.",
+            "description": "Yerel bağlantı ayarlarını ve profil araçlarını görün.",
+            "button": "MCP rehberini aç"
           }
         }
       }
@@ -11806,7 +11806,7 @@
       "slug": "codex-cli-mcp-memory",
       "path": "guides/codex-cli-mcp-memory/",
       "publishedAt": "2026-11-23",
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-12-04",
       "author": "MESA contributors",
       "tags": [
         "codex-cli",
@@ -11821,18 +11821,18 @@
       "seo": {
         "en": {
           "title": "How to Set Up MCP Memory for Codex CLI — MESA",
-          "description": "Add a local MCP memory server to Codex CLI, approve its hooks and search earlier sessions while keeping project rules in AGENTS.md."
+          "description": "Connect Codex CLI to MESA Core 0.11.0 and verify that the write profile can save and retrieve an MCP note."
         },
         "tr": {
           "title": "Codex CLI için MCP Hafızası Nasıl Kurulur? — MESA",
-          "description": "Codex CLI’a yerel MCP hafıza sunucusu ekleyin, hook’ları onaylayın ve proje kurallarını AGENTS.md’de tutarken eski oturumları arayın."
+          "description": "Codex CLI’ı MESA Core 0.11.0’a bağlayın ve write profilinin MCP ile not kaydedip getirebildiğini doğrulayın."
         }
       },
       "locales": {
         "en": {
           "title": "How do you set up MCP memory for Codex CLI?",
-          "summary": "Keep instructions in AGENTS.md and add a local MCP server that can search earlier Codex sessions.",
-          "shortAnswer": "Keep project instructions in AGENTS.md. Install MESA Lore to add a local MCP memory server to Codex, approve its hooks with /hooks, then start a new session and test memory_search.",
+          "summary": "Keep project rules in their instruction file and use MESA Core MCP to save and recall selected notes.",
+          "shortAnswer": "Start MESA Core 0.11.0 and run mesa mcp config codex --profile write to let the client save and recall notes.",
           "category": "Coding agents",
           "sections": [
             {
@@ -11841,7 +11841,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Codex reads `AGENTS.md` files before doing work, so use them for standards and project rules. A memory server has a different job: it helps the agent find what happened in earlier sessions."
+                  "text": "Use `AGENTS.md` for rules the agent should follow on every task. Use MCP to store selected decisions and recall them in a later session."
                 },
                 {
                   "kind": "table",
@@ -11855,12 +11855,12 @@
                       "AGENTS.md"
                     ],
                     [
-                      "Earlier decisions and failures",
-                      "MCP memory"
+                      "Earlier decisions",
+                      "Notes saved through MESA Core MCP"
                     ],
                     [
-                      "A note for the next session",
-                      "Handoff in MESA Lore"
+                      "Session transcripts",
+                      "[MESA Lore](/docs/lore/mcp-tools/)"
                     ]
                   ]
                 }
@@ -11868,30 +11868,30 @@
             },
             {
               "id": "install",
-              "title": "2. Install the MCP memory server",
+              "title": "2. Install MESA Core",
               "blocks": [
                 {
-                  "kind": "code",
-                  "code": "git clone https://github.com/Yasou13/MESA_Lore.git\ncd MESA_Lore\npython3 -m venv .venv\n.venv/bin/pip install .\n.venv/bin/mesa-lore install\n.venv/bin/mesa-lore doctor"
+                  "kind": "paragraph",
+                  "text": "```bash pip install mesa-memory==0.11.0 mesa start ```"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Install adds a `mesa-lore` server to `~/.codex/config.toml`, the default Codex MCP configuration, and adds session hooks to `~/.codex/hooks.json`. It backs up changed files first. Codex can also read hooks from other places, such as a trusted project’s `.codex/hooks.json`; `~/.codex/hooks.json` is the default user location."
+                  "text": "Install the pinned package in a virtual environment. Keep the server running and generate the MCP settings in a second terminal using the same environment."
                 },
                 {
                   "kind": "warning",
-                  "title": "Existing history is imported",
-                  "text": "Install also imports existing agent transcripts. [Exclude private projects](/docs/lore/data-and-privacy/) first."
+                  "title": "Local server",
+                  "text": "Keep the MESA server running while you generate client settings."
                 }
               ]
             },
             {
               "id": "hooks",
-              "title": "3. Approve the hooks",
+              "title": "3. Choose the write profile",
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Codex requires non-managed hooks to be reviewed and trusted before they run. Open Codex, run `/hooks` and approve the MESA Lore commands. Without approval, automatic capture and the session-start index do not run."
+                  "text": "In a second terminal with the same virtual environment, run `mesa mcp config codex --profile write`."
                 }
               ]
             },
@@ -11900,16 +11900,16 @@
               "title": "4. Verify the connection",
               "blocks": [
                 {
+                  "kind": "paragraph",
+                  "text": "Paste the output into the `config.toml` used by that Codex session. MESA stores the write profile’s scoped key in `$MESA_HOME/mcp-write.json`, separately from the generated settings. The same profile can recall notes. Use [the read profile](/docs/mcp/) for clients that only retrieve evidence."
+                },
+                {
                   "kind": "code",
-                  "code": "codex mcp list\nmesa-lore doctor"
+                  "code": "codex mcp list"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "`codex mcp list` should show `mesa-lore`. Inside Codex, `/mcp` shows active servers. `mesa-lore doctor` should report `OK` for Codex MCP and hooks."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "After install and hook approval, the Codex line reads `Codex MCP: OK | hooks: OK (approve with /hooks in Codex)`. Before setup it reads `Codex MCP: missing | hooks: missing`."
+                  "text": "Check for `mesa` in `codex mcp list`, then open a new Codex session."
                 }
               ]
             },
@@ -11920,17 +11920,16 @@
                 {
                   "kind": "numbered-list",
                   "items": [
-                    "Start a new Codex session in the project.",
-                    "Ask: “Call memory_index and summarize recent work.”",
-                    "Ask: “Search memory for the last failed test fix.”",
-                    "Check that the answer points to a real source.",
-                    "Save a decision: “Save this as a decision in memory.”"
+                    "Start a new session using the write profile above.",
+                    "Call `mesa_remember` with `content` set to “The archive opens at nine on weekdays.”",
+                    "Pass the returned mutation ID to `mesa_get_mutation_status` and check for `COMMITTED`.",
+                    "In a later session, call `mesa_recall` with “archive” and verify the cited passage with `mesa_read_text`."
                   ]
                 },
                 {
                   "kind": "callout",
-                  "title": "What the MESA Lore tests measured",
-                  "text": "From the mesa-lore 0.1.0 test suite and benchmark on Linux: session startup cost 432 tokens (163 for the index, 269 for tool definitions), and search p95 was 84 ms of CPU time on 10,000 chunks in one run. End-to-end token savings when resuming a session have not been measured. Search is lexical, so a query needs words or stems that appear in the transcript."
+                  "title": "Source text",
+                  "text": "The revision and character span identify the text behind a match."
                 }
               ]
             },
@@ -11946,26 +11945,22 @@
                   ],
                   "rows": [
                     [
-                      "`codex mcp list` does not show `mesa-lore`",
-                      "Run `mesa-lore install` again, then check `~/.codex/config.toml`"
+                      "`mesa_remember` is missing",
+                      "Regenerate the Core settings with `--profile write` and restart the client."
                     ],
                     [
-                      "No memory index at session start",
-                      "Approve the hooks with `/hooks`, then start a new session"
+                      "The client cannot connect to Core",
+                      "Check that `mesa start` is still running in the first terminal."
                     ],
                     [
-                      "`Codex MCP: missing` in `mesa-lore doctor`",
-                      "The MCP entry is absent. Reinstall, or restore it from the backup that install made"
-                    ],
-                    [
-                      "Search finds nothing for a known decision",
-                      "Use words from the original session; search is lexical"
+                      "Search cannot find the note",
+                      "Check the mutation status and search after it reaches `COMMITTED`."
                     ]
                   ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "More cases are in [MESA Lore troubleshooting](/docs/lore/troubleshooting/)."
+                  "text": "For searchable session transcripts, see the [MESA Lore guide](/docs/lore/mcp-tools/)."
                 }
               ]
             },
@@ -11975,23 +11970,23 @@
               "blocks": [
                 {
                   "kind": "definition",
-                  "term": "Where does Codex store MCP settings?",
-                  "text": "By default in `~/.codex/config.toml`. Trusted projects can also use `.codex/config.toml`."
+                  "term": "Which profile saves notes?",
+                  "text": "Use the `write` profile in this example. The default `read` profile can search saved notes."
                 },
                 {
                   "kind": "definition",
-                  "term": "Does MESA Lore replace AGENTS.md?",
-                  "text": "No. AGENTS.md gives instructions. Lore makes past work searchable."
+                  "term": "Where do the tools appear?",
+                  "text": "Add the generated MESA settings to the local MCP configuration that your session uses."
                 },
                 {
                   "kind": "definition",
-                  "term": "Why is the memory index not appearing?",
-                  "text": "The hook may not be approved. Run `/hooks`, start a new session and check `mesa-lore doctor`."
+                  "term": "Where is the API key stored?",
+                  "text": "The key for the write profile lives in `$MESA_HOME/mcp-write.json`."
                 },
                 {
                   "kind": "definition",
-                  "term": "Can Codex and Claude Code share memory?",
-                  "text": "Yes. MESA Lore stores both agents in the same local database and searches by project."
+                  "term": "Where can I search past sessions?",
+                  "text": "Use [MESA Lore](/docs/lore/mcp-tools/) to search transcripts."
                 }
               ]
             },
@@ -12017,17 +12012,22 @@
                     {
                       "label": "MESA Lore on GitHub",
                       "href": "https://github.com/Yasou13/MESA_Lore"
+                    },
+                    {
+                      "label": "MESA Core v0.11.0 · MCP",
+                      "href": "https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md"
                     }
                   ]
                 }
               ]
             }
-          ]
+          ],
+          "subtitle": ""
         },
         "tr": {
           "title": "Codex CLI için MCP hafızası nasıl kurulur?",
-          "summary": "Talimatları AGENTS.md’de tutun ve önceki Codex oturumlarını arayabilen yerel bir MCP sunucusu ekleyin.",
-          "shortAnswer": "Proje talimatlarını AGENTS.md’de tutun. Codex’e yerel MCP hafıza sunucusu eklemek için MESA Lore’u kurun, hook’larını /hooks ile onaylayın, sonra yeni oturum açıp memory_search aracını test edin.",
+          "summary": "Proje kurallarını talimat dosyasında tutun; seçtiğiniz notları MESA Core MCP ile kaydedip arayın.",
+          "shortAnswer": "İstemcinin not kaydedip arayabilmesi için MESA Core 0.11.0’ı başlatın ve mesa mcp config codex --profile write çalıştırın.",
           "category": "Kodlama ajanları",
           "sections": [
             {
@@ -12036,7 +12036,7 @@
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Codex işe başlamadan önce `AGENTS.md` dosyalarını okur; standartlar ve proje kuralları için bunları kullanın. Hafıza sunucusunun görevi farklıdır: ajanın önceki oturumlarda ne olduğunu bulmasına yardım eder."
+                  "text": "Ajanın her görevde izleyeceği kuralları `AGENTS.md` içinde tutun. Seçtiğiniz kararları saklamak ve sonraki oturumlarda bulmak için MCP kullanın."
                 },
                 {
                   "kind": "table",
@@ -12050,12 +12050,12 @@
                       "AGENTS.md"
                     ],
                     [
-                      "Önceki kararlar ve hatalar",
-                      "MCP hafızası"
+                      "Önceki kararlar",
+                      "MESA Core MCP ile kaydedilen notlar"
                     ],
                     [
-                      "Sonraki oturum için not",
-                      "MESA Lore devir notu"
+                      "Oturum dökümleri",
+                      "[MESA Lore](/docs/lore/mcp-tools/)"
                     ]
                   ]
                 }
@@ -12063,30 +12063,30 @@
             },
             {
               "id": "kurulum",
-              "title": "2. MCP hafıza sunucusunu kurun",
+              "title": "2. MESA Core’u kurun",
               "blocks": [
                 {
-                  "kind": "code",
-                  "code": "git clone https://github.com/Yasou13/MESA_Lore.git\ncd MESA_Lore\npython3 -m venv .venv\n.venv/bin/pip install .\n.venv/bin/mesa-lore install\n.venv/bin/mesa-lore doctor"
+                  "kind": "paragraph",
+                  "text": "```bash pip install mesa-memory==0.11.0 mesa start ```"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Kurulum, Codex’in varsayılan MCP yapılandırması olan `~/.codex/config.toml` dosyasına `mesa-lore` sunucusunu, `~/.codex/hooks.json` dosyasına oturum hook’larını ekler. Değiştirdiği dosyaları önce yedekler. Codex hook’ları başka yerlerden de okuyabilir; örneğin güvenilir bir projenin `.codex/hooks.json` dosyası. `~/.codex/hooks.json` varsayılan kullanıcı konumudur."
+                  "text": "Sabitlenmiş paketi bir sanal ortama kurun. Sunucuyu açık bırakıp aynı ortamı kullanan ikinci terminalde MCP ayarlarını üretin."
                 },
                 {
                   "kind": "warning",
-                  "title": "Mevcut geçmiş içe aktarılır",
-                  "text": "Kurulum, mevcut ajan dökümlerini de içe aktarır. Önce [özel projeleri hariç tutun](/docs/lore/data-and-privacy/)."
+                  "title": "Yerel sunucu",
+                  "text": "Ayarları üretirken MESA sunucusu açık olmalıdır."
                 }
               ]
             },
             {
               "id": "hooks",
-              "title": "3. Hook’ları onaylayın",
+              "title": "3. Write profilini seçin",
               "blocks": [
                 {
                   "kind": "paragraph",
-                  "text": "Codex, yönetilmeyen hook’ların çalışmadan önce incelenip güvenilir olarak işaretlenmesini ister. Codex’i açın, `/hooks` çalıştırın ve MESA Lore komutlarını onaylayın. Onay olmadan otomatik yakalama ve oturum başı dizini çalışmaz."
+                  "text": "Aynı sanal ortamı kullanan ikinci terminalde `mesa mcp config codex --profile write` çalıştırın."
                 }
               ]
             },
@@ -12095,16 +12095,16 @@
               "title": "4. Bağlantıyı doğrulayın",
               "blocks": [
                 {
+                  "kind": "paragraph",
+                  "text": "Çıktıyı Codex oturumunun kullandığı `config.toml` dosyası içine yapıştırın. MESA write profilinin kapsamlı anahtarını üretilen ayarlardan ayrı olarak `$MESA_HOME/mcp-write.json` içinde saklar. Aynı profil notları da arayabilir. Yalnızca kanıt getirecek istemciler için [read profilini](/docs/mcp/) kullanın."
+                },
+                {
                   "kind": "code",
-                  "code": "codex mcp list\nmesa-lore doctor"
+                  "code": "codex mcp list"
                 },
                 {
                   "kind": "paragraph",
-                  "text": "`codex mcp list` çıktısında `mesa-lore` görünmelidir. Codex içinde `/mcp` etkin sunucuları gösterir. `mesa-lore doctor`, Codex MCP ve hook’ları için `OK` bildirmelidir."
-                },
-                {
-                  "kind": "paragraph",
-                  "text": "Kurulum ve hook onayından sonra Codex satırı `Codex MCP: OK | hooks: OK (approve with /hooks in Codex)` olur. Kurulumdan önce `Codex MCP: missing | hooks: missing` yazar."
+                  "text": "`codex mcp list` çıktısında `mesa` kaydını kontrol edin ve ardından yeni bir Codex oturumu açın."
                 }
               ]
             },
@@ -12115,17 +12115,16 @@
                 {
                   "kind": "numbered-list",
                   "items": [
-                    "Projede yeni bir Codex oturumu başlatın.",
-                    "Şunu sorun: “memory_index çağır ve son çalışmaları özetle.”",
-                    "Şunu sorun: “Son başarısız test düzeltmesini hafızada ara.”",
-                    "Yanıtın gerçek bir kaynağa dayandığını kontrol edin.",
-                    "Bir karar kaydedin: “Bunu hafızaya karar olarak kaydet.”"
+                    "Yukarıdaki write profiliyle yeni bir oturum başlatın.",
+                    "`mesa_remember` aracına `content` olarak “Arşiv hafta içi saat dokuzda açılır.” verin.",
+                    "Dönen değişiklik kimliğiyle `mesa_get_mutation_status` çağırıp `COMMITTED` durumunu kontrol edin.",
+                    "Sonraki oturumda “arşiv” sorgusuyla `mesa_recall` çağırın ve atıflı pasajı `mesa_read_text` ile okuyun."
                   ]
                 },
                 {
                   "kind": "callout",
-                  "title": "MESA Lore testlerinin ölçtükleri",
-                  "text": "Linux üzerinde mesa-lore 0.1.0 test paketi ve benchmark’ına göre oturum başlangıcı 432 token tuttu (163’ü dizin, 269’u araç tanımları). Bir çalıştırmada 10.000 parçada arama p95 değeri 84 ms CPU süresiydi. Oturuma dönerken uçtan uca token tasarrufu henüz ölçülmedi. Arama sözcük tabanlıdır; sorguda dökümde geçen sözcükler veya kökler bulunmalıdır."
+                  "title": "Kaynak metin",
+                  "text": "Atıftaki revizyon ve karakter aralığı, notun hangi metne dayandığını gösterir."
                 }
               ]
             },
@@ -12141,26 +12140,22 @@
                   ],
                   "rows": [
                     [
-                      "`codex mcp list` çıktısında `mesa-lore` yok",
-                      "`mesa-lore install` komutunu yeniden çalıştırın, sonra `~/.codex/config.toml` dosyasını kontrol edin"
+                      "`mesa_remember` görünmüyor",
+                      "Core ayarlarını `--profile write` ile üretip istemciyi yeniden başlatın."
                     ],
                     [
-                      "Oturum başında hafıza dizini yok",
-                      "Hook’ları `/hooks` ile onaylayın ve yeni oturum açın"
+                      "Core’a bağlantı kurulamıyor",
+                      "İlk terminalde `mesa start` komutunun çalıştığını kontrol edin."
                     ],
                     [
-                      "`mesa-lore doctor` çıktısında `Codex MCP: missing`",
-                      "MCP kaydı yok. Yeniden kurun ya da kurulumun aldığı yedekten geri yükleyin"
-                    ],
-                    [
-                      "Bilinen bir karar için arama sonuç vermiyor",
-                      "Asıl oturumdaki sözcüklerle arayın; arama sözcük tabanlıdır"
+                      "Not aramada görünmüyor",
+                      "Değişiklik durumunu denetleyin ve `COMMITTED` olduktan sonra arayın."
                     ]
                   ]
                 },
                 {
                   "kind": "paragraph",
-                  "text": "Diğer durumlar için [MESA Lore sorun giderme](/docs/lore/troubleshooting/) sayfasına bakın."
+                  "text": "Oturum dökümlerini aramak için [MESA Lore rehberini](/docs/lore/mcp-tools/) izleyin."
                 }
               ]
             },
@@ -12170,23 +12165,23 @@
               "blocks": [
                 {
                   "kind": "definition",
-                  "term": "Codex MCP ayarlarını nerede saklar?",
-                  "text": "Varsayılan olarak `~/.codex/config.toml` dosyasında. Güvenilir projeler `.codex/config.toml` da kullanabilir."
+                  "term": "Hangi profil kayıt ekler?",
+                  "text": "Bu örnekte `write` profili kullanılır. Yalnızca arama için varsayılan `read` profili yeterlidir."
                 },
                 {
                   "kind": "definition",
-                  "term": "MESA Lore, AGENTS.md’nin yerine geçer mi?",
-                  "text": "Hayır. AGENTS.md talimat verir, Lore geçmiş çalışmaları aranabilir yapar."
+                  "term": "Araçlar nerede görünür?",
+                  "text": "Oturumun kullandığı yerel MCP yapılandırmasına MESA ayarlarını ekleyin."
                 },
                 {
                   "kind": "definition",
-                  "term": "Hafıza dizini neden görünmüyor?",
-                  "text": "Hook onaylanmamış olabilir. `/hooks` çalıştırın, yeni oturum açın ve `mesa-lore doctor` ile kontrol edin."
+                  "term": "API anahtarı nerede saklanır?",
+                  "text": "write profilinin anahtarı `$MESA_HOME/mcp-write.json` dosyasındadır."
                 },
                 {
                   "kind": "definition",
-                  "term": "Codex ve Claude Code aynı hafızayı kullanabilir mi?",
-                  "text": "Evet. MESA Lore iki ajanı aynı yerel veritabanında saklar ve projeye göre arar."
+                  "term": "Geçmiş oturumlar nerede aranabilir?",
+                  "text": "Geçmiş dökümleri aramak için [MESA Lore](/docs/lore/mcp-tools/) kullanın."
                 }
               ]
             },
@@ -12212,12 +12207,17 @@
                     {
                       "label": "GitHub’da MESA Lore",
                       "href": "https://github.com/Yasou13/MESA_Lore"
+                    },
+                    {
+                      "label": "MESA Core v0.11.0 · MCP",
+                      "href": "https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md"
                     }
                   ]
                 }
               ]
             }
-          ]
+          ],
+          "subtitle": ""
         }
       },
       "related": [
@@ -12225,19 +12225,19 @@
         "what-is-ai-memory"
       ],
       "productCta": {
-        "href": "docs/lore/mcp-tools/",
+        "href": "docs/mcp/",
         "locales": {
           "en": {
-            "eyebrow": "MESA LORE",
-            "heading": "Learn the four memory tools.",
-            "description": "See the parameters and examples for index, search, get and save.",
-            "button": "Open MCP tools"
+            "eyebrow": "MESA CORE",
+            "heading": "Explore the MCP profiles.",
+            "description": "See the local connection settings and the tools in each profile.",
+            "button": "Open the MCP guide"
           },
           "tr": {
-            "eyebrow": "MESA LORE",
-            "heading": "Dört hafıza aracını öğrenin.",
-            "description": "Dizin, arama, açma ve kaydetme araçlarının parametre ve örneklerini görün.",
-            "button": "MCP araçlarını aç"
+            "eyebrow": "MESA CORE",
+            "heading": "MCP profillerini inceleyin.",
+            "description": "Yerel bağlantı ayarlarını ve profil araçlarını görün.",
+            "button": "MCP rehberini aç"
           }
         }
       }

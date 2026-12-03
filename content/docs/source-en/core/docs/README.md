@@ -1,7 +1,7 @@
 # MESA documentation
 
 You do not need to read them in order. Pick the entry point below that matches your goal.
-Package version 0.10.0; V4 is the current API.
+Package version 0.11.0; V4 is the current API.
 
 ## Where should I start?
 

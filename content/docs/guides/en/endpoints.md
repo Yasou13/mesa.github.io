@@ -1,10 +1,10 @@
 ## Overview
 
-Generated from the OpenAPI document published with Core v0.10.0 (commit 8e8de69). Example bodies are built from the schema to show the shape of a request; they are not recorded server responses.
+Generated from the OpenAPI document published with Core v0.11.0 (commit 947ad53). Example bodies are built from the schema to show the shape of a request; they are not recorded server responses.
 
 Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also accepts a Bearer token. What a V4 call may touch is limited by the roles granted to that key; see [Security & Scope](docs/core/security/).
 
-[Download the OpenAPI JSON](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json)
+[Download the OpenAPI JSON](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/reference/openapi.json)
 
 ## V4 · memory, catalog and sessions
 
@@ -647,6 +647,25 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 }
 ```
 
+### GET /v4/documents/{document_id}/original
+
+**Get Document Original** · Requires `X-API-Key`.
+
+**Parameters**
+
+| Name | In | Type | Required |
+| --- | --- | --- | --- |
+| `document_id` | path | string | yes |
+| `tenant_id` | query | string | yes |
+| `workspace_id` | query | string | yes |
+| `dataset_id` | query | string | yes |
+| `revision_id` | query | string \| null | no |
+
+**Responses**
+
+- `200` Successful Response
+- `422` Validation Error · `HTTPValidationError`
+
 ### GET /v4/documents/{document_id}/text
 
 **Get Document Text** · Requires `X-API-Key`.
@@ -909,6 +928,69 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 - `202` Successful Response
 - `422` Validation Error · `HTTPValidationError`
 
+### POST /v4/memory/context
+
+**Get Memory Context** · Requires `X-API-Key`.
+
+**Request body** · `application/json` · `V4ContextRequest`
+
+```json
+{}
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `session_id` | string \| null | no |  |
+| `tenant_id` | string \| null | no |  |
+| `workspace_id` | string \| null | no |  |
+| `agent_id` | string \| null | no |  |
+| `dataset_ids` | array<string> \| null | no |  |
+| `query` | string | no |  |
+| `token_budget` | integer | no |  |
+| `jurisdiction` | string \| null | no |  |
+| `valid_at` | string \| null | no |  |
+| `valid_from` | string \| null | no |  |
+| `valid_to` | string \| null | no |  |
+| `retrieval_mode` | single · adaptive | no |  |
+| `expand` | none · neighbors · article | no |  |
+
+**Responses**
+
+- `200` Successful Response · `V4ContextResponse`
+- `422` Validation Error · `HTTPValidationError`
+
+*Example*
+
+```json
+{
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace",
+  "dataset_ids": [
+    "string"
+  ],
+  "agent_id": "docs-agent",
+  "context": "string",
+  "canonical_memories": [
+    {
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
+      "revision_number": 1,
+      "chunk_id": "chunk-1",
+      "span": {
+        "start": 0,
+        "end": 38
+      }
+    }
+  ],
+  "estimated_token_count": 1,
+  "context_status": "string",
+  "context_diagnostics": {},
+  "mutations": [
+    {}
+  ]
+}
+```
+
 ### GET /v4/sessions/{session_id}/context
 
 **Get Context** · Requires `X-API-Key`.
@@ -942,7 +1024,6 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
     "string"
   ],
   "agent_id": "docs-agent",
-  "session_id": "<session_id>",
   "context": "string",
   "canonical_memories": [
     {
@@ -1008,6 +1089,7 @@ Every endpoint except `/health/init` accepts an `X-API-Key` header. Chat also ac
 | `document_ids` | array<string> \| null | no |  |
 | `valid_at` | string \| null | no |  |
 | `limit` | integer | no |  |
+| `max_tokens` | integer \| null | no |  |
 | `expand` | none · neighbors · article | no |  |
 | `retrieval_mode` | single · adaptive | no |  |
 

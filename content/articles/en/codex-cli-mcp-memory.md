@@ -5,98 +5,88 @@ type: "guide"
 language: "en"
 title: "How do you set up MCP memory for Codex CLI?"
 subtitle: ""
-summary: "Keep instructions in AGENTS.md and add a local MCP server that can search earlier Codex sessions."
-shortAnswer: "Keep project instructions in AGENTS.md. Install MESA Lore to add a local MCP memory server to Codex, approve its hooks with /hooks, then start a new session and test memory_search."
+summary: "Keep project rules in their instruction file and use MESA Core MCP to save and recall selected notes."
+shortAnswer: "Start MESA Core 0.11.0 and run mesa mcp config codex --profile write to let the client save and recall notes."
 category: "Coding Agents"
 tags: ["codex-cli", "agent-memory", "mcp"]
 author: "MESA contributors"
 publishedAt: "2026-11-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-04"
 readingMinutes: 6
 status: "published"
 indexable: true
 seoTitle: "How to Set Up MCP Memory for Codex CLI — MESA"
-seoDescription: "Add a local MCP memory server to Codex CLI, approve its hooks and search earlier sessions while keeping project rules in AGENTS.md."
+seoDescription: "Connect Codex CLI to MESA Core 0.11.0 and verify that the write profile can save and retrieve an MCP note."
 ---
 
 ## 1. Separate instructions from history
 
-Codex reads `AGENTS.md` files before doing work, so use them for standards and project rules. A memory server has a different job: it helps the agent find what happened in earlier sessions.
+Use `AGENTS.md` for rules the agent should follow on every task. Use MCP to store selected decisions and recall them in a later session.
 
 | Need | Use |
 | --- | --- |
 | Rules for every task | AGENTS.md |
-| Earlier decisions and failures | MCP memory |
-| A note for the next session | Handoff in MESA Lore |
+| Earlier decisions | Notes saved through MESA Core MCP |
+| Session transcripts | [MESA Lore](/docs/lore/mcp-tools/) |
 
-## 2. Install the MCP memory server
+## 2. Install MESA Core
 
-```text
-git clone https://github.com/Yasou13/MESA_Lore.git
-cd MESA_Lore
-python3 -m venv .venv
-.venv/bin/pip install .
-.venv/bin/mesa-lore install
-.venv/bin/mesa-lore doctor
-```
+```bash pip install mesa-memory==0.11.0 mesa start ```
 
-Install adds a `mesa-lore` server to `~/.codex/config.toml`, the default Codex MCP configuration, and adds session hooks to `~/.codex/hooks.json`. It backs up changed files first. Codex can also read hooks from other places, such as a trusted project’s `.codex/hooks.json`; `~/.codex/hooks.json` is the default user location.
+Install the pinned package in a virtual environment. Keep the server running and generate the MCP settings in a second terminal using the same environment.
 
 > [!WARNING]
-> **Existing history is imported**
-> Install also imports existing agent transcripts. [Exclude private projects](/docs/lore/data-and-privacy/) first.
+> **Local server**
+> Keep the MESA server running while you generate client settings.
 
-## 3. Approve the hooks
+## 3. Choose the write profile
 
-Codex requires non-managed hooks to be reviewed and trusted before they run. Open Codex, run `/hooks` and approve the MESA Lore commands. Without approval, automatic capture and the session-start index do not run.
+In a second terminal with the same virtual environment, run `mesa mcp config codex --profile write`.
 
 ## 4. Verify the connection
 
+Paste the output into the `config.toml` used by that Codex session. MESA stores the write profile’s scoped key in `$MESA_HOME/mcp-write.json`, separately from the generated settings. The same profile can recall notes. Use [the read profile](/docs/mcp/) for clients that only retrieve evidence.
+
 ```text
 codex mcp list
-mesa-lore doctor
 ```
 
-`codex mcp list` should show `mesa-lore`. Inside Codex, `/mcp` shows active servers. `mesa-lore doctor` should report `OK` for Codex MCP and hooks.
-
-After install and hook approval, the Codex line reads `Codex MCP: OK | hooks: OK (approve with /hooks in Codex)`. Before setup it reads `Codex MCP: missing | hooks: missing`.
+Check for `mesa` in `codex mcp list`, then open a new Codex session.
 
 ## 5. Test memory in a new session
 
-1. Start a new Codex session in the project.
-2. Ask: “Call memory_index and summarize recent work.”
-3. Ask: “Search memory for the last failed test fix.”
-4. Check that the answer points to a real source.
-5. Save a decision: “Save this as a decision in memory.”
+1. Start a new session using the write profile above.
+2. Call `mesa_remember` with `content` set to “The archive opens at nine on weekdays.”
+3. Pass the returned mutation ID to `mesa_get_mutation_status` and check for `COMMITTED`.
+4. In a later session, call `mesa_recall` with “archive” and verify the cited passage with `mesa_read_text`.
 
 > [!NOTE]
-> **What the MESA Lore tests measured**
-> From the mesa-lore 0.1.0 test suite and benchmark on Linux: session startup cost 432 tokens (163 for the index, 269 for tool definitions), and search p95 was 84 ms of CPU time on 10,000 chunks in one run. End-to-end token savings when resuming a session have not been measured. Search is lexical, so a query needs words or stems that appear in the transcript.
+> **Source text**
+> The revision and character span identify the text behind a match.
 
 ## What if Codex does not use memory?
 
 | What you see | Fix |
 | --- | --- |
-| `codex mcp list` does not show `mesa-lore` | Run `mesa-lore install` again, then check `~/.codex/config.toml` |
-| No memory index at session start | Approve the hooks with `/hooks`, then start a new session |
-| `Codex MCP: missing` in `mesa-lore doctor` | The MCP entry is absent. Reinstall, or restore it from the backup that install made |
-| Search finds nothing for a known decision | Use words from the original session; search is lexical |
+| `mesa_remember` is missing | Regenerate the Core settings with `--profile write` and restart the client. |
+| The client cannot connect to Core | Check that `mesa start` is still running in the first terminal. |
+| Search cannot find the note | Check the mutation status and search after it reaches `COMMITTED`. |
 
-More cases are in [MESA Lore troubleshooting](/docs/lore/troubleshooting/).
+For searchable session transcripts, see the [MESA Lore guide](/docs/lore/mcp-tools/).
 
 ## Codex memory questions
 
-**Where does Codex store MCP settings?**
-: By default in `~/.codex/config.toml`. Trusted projects can also use `.codex/config.toml`.
+**Which profile saves notes?**
+: Use the `write` profile in this example. The default `read` profile can search saved notes.
 
-**Does MESA Lore replace AGENTS.md?**
-: No. AGENTS.md gives instructions. Lore makes past work searchable.
+**Where do the tools appear?**
+: Add the generated MESA settings to the local MCP configuration that your session uses.
 
-**Why is the memory index not appearing?**
-: The hook may not be approved. Run `/hooks`, start a new session and check `mesa-lore doctor`.
+**Where is the API key stored?**
+: The key for the write profile lives in `$MESA_HOME/mcp-write.json`.
 
-**Can Codex and Claude Code share memory?**
-: Yes. MESA Lore stores both agents in the same local database and searches by project.
+**Where can I search past sessions?**
+: Use [MESA Lore](/docs/lore/mcp-tools/) to search transcripts.
 
 ## Sources
 
@@ -104,4 +94,5 @@ More cases are in [MESA Lore troubleshooting](/docs/lore/troubleshooting/).
 2. [Codex · Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 3. [Codex · Hooks](https://learn.chatgpt.com/docs/hooks)
 4. [MESA Lore on GitHub](https://github.com/Yasou13/MESA_Lore)
+5. [MESA Core v0.11.0 · MCP](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md)
 

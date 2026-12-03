@@ -38,3 +38,13 @@ MESA_EMBEDDING_DIMENSION=768
 ```
 
 `.` içeren başlangıç `MESA_API_KEY` değerleri de başlangıçta reddedilir.
+
+## 0.11.0 ile gelen ayarlar
+
+| Ayar | Etki |
+| --- | --- |
+| `MESA_ANSWER_MAX_TOKENS` | Yanıt ve özet uzunluğunu sınırlar. Varsayılan `1024`, aralık `256`–`8192`. |
+| `MESA_KEEP_ORIGINALS` | Yüklenen dosyanın özgün baytlarını saklar. Varsayılan `true`. |
+| `MESA_ORIGINAL_MAX_MB` | Saklanan özgün dosyanın boyutunu sınırlar. Varsayılan `100` MB. Yükleme uç noktasının ayrıca kendi sınırı vardır. |
+| `MESA_MCP_PROFILE` | `read` (varsayılan), `write` veya `admin` profilini seçer. |
+| `MESA_MCP_CONFIRM_DESTRUCTIVE` | Varsayılan `true`. `false`, kalıcı silme ve geri almada MESA’nın ek sorusunu atlar ve istemci onayını esas alır. |

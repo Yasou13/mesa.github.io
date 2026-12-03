@@ -1,6 +1,10 @@
 ## Latest release
 
-[MESA 0.10.0 release notes](docs/core/release-notes-0.10.0/)
+[MESA 0.11.0 release notes](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/release-notes-0.11.0.md)
+
+Stop the old server and back up the MESA home and storage before upgrading. Install `mesa-memory==0.11.0` and start MESA. Startup upgrades the store automatically. Older uploads remain readable as text and have no downloadable original. Run `mesa mcp config <client> --profile <profile>` again to replace old client settings. Use `--profile write` to store or correct memory.
+
+[Previous v0.10.0 release notes](docs/core/release-notes-0.10.0/)
 
 **Historical release.** The sections below describe the versions named in their headings.
 

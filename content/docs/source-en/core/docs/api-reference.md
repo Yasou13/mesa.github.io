@@ -2,7 +2,7 @@
 
 V4 provides tenant- and dataset-scoped routes for document ingestion, search
 and agent memory. The optional chat adapter serves grounded answers and
-summaries. Package version 0.10.0 is subject to the release gates.
+summaries. Package version 0.11.0 is subject to the release gates.
 
 Versioned memory, health and metrics calls require `X-API-Key`. `/health/init`, OpenAPI, Swagger and ReDoc are public surfaces and need a network/reverse-proxy policy. The V4 key is
 generated with `mesa-v4-admin issue-key`; only a salted scrypt hash is stored.
@@ -651,8 +651,7 @@ interface; the removed dashboard and showcase applications do not need to be sta
 
 ### Gateway and approval lifecycle
 
-Codex connects directly to the HTTP MCP gateway; Antigravity connects through the
-binding-scoped stdio bridge. The gateway stores policy, credentials, approvals and durable
+The HTTP MCP gateway exposes tools for its configured profile. It stores policy, credentials, approvals and durable
 operation state. A default write approval returns pending with an operation ID; it does not
 keep a long stdio call open. `mesa operations approve/reject` records a decision only for a
 valid pending operation, an active client/binding and an ADMIN principal. The gateway's normal

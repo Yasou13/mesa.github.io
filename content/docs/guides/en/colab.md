@@ -1,6 +1,6 @@
-## Colab notebook in v0.10.0
+## Colab notebook in v0.11.0
 
-The current release includes `examples/colab_quickstart.ipynb` for GPU-backed Ollama experimentation in Google Colab. Open the [version-pinned notebook](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/examples/colab_quickstart.ipynb) and review its setup and downloads before running it.
+The current release includes `examples/colab_quickstart.ipynb` for GPU-backed Ollama experimentation in Google Colab. Open the [version-pinned notebook](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/examples/colab_quickstart.ipynb) and review its setup and downloads before running it.
 
 ## Choose local or notebook operation
 

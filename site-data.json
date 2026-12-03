@@ -3,12 +3,12 @@
     "name": "MESA",
     "fullName": "Memory Engine for Structured Agents",
     "domain": "https://mesamemory.dev/",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "runtime": "V4",
-    "maturity": "Alpha",
+    "maturity": "MVP (0.11.0)",
     "certification": "In progress",
     "production": "NO-GO",
-    "statusAsOf": "2026-11-29",
+    "statusAsOf": "2026-12-04",
     "maintainer": "Yasou13",
     "license": "Apache-2.0",
     "licenseRef": "67c9015c5c0feaaa0e88e9dad62f8bb48a09b53a"
@@ -91,7 +91,7 @@
     "mcp": {
       "path": "docs/mcp/",
       "title": "MESA MCP Integration — Direct Server and V4 Gateway",
-      "description": "Compare MESA's legacy direct MCP server with the current V4 gateway and binding-scoped bridge integration path."
+      "description": "Connect to MESA Core with scoped read, write or admin profiles using local stdio or the optional HTTP gateway."
     },
     "status": {
       "path": "status/",

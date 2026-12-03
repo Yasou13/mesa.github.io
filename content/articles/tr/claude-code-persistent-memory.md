@@ -5,18 +5,18 @@ type: "guide"
 language: "tr"
 title: "Claude Code’a kalıcı hafıza nasıl eklenir?"
 subtitle: ""
-summary: "CLAUDE.md, otomatik hafıza ve aranabilir oturum geçmişini her konuşmaya her şeyi yüklemeden birlikte kullanın."
-shortAnswer: "Kalıcı proje kurallarını CLAUDE.md’ye yazın, öğrenilen tercihleri otomatik hafızaya bırakın. Eski oturumlardaki karar ve başarısız denemeleri de bulmak istiyorsanız MESA Lore gibi yerel bir MCP hafıza sunucusu ekleyin."
+summary: "Proje kurallarını talimat dosyasında tutun; seçtiğiniz notları MESA Core MCP ile kaydedip arayın."
+shortAnswer: "İstemcinin not kaydedip arayabilmesi için MESA Core 0.11.0’ı başlatın ve mesa mcp config claude-code --profile write çalıştırın."
 category: "Coding Agents"
 tags: ["claude-code", "agent-memory", "mcp"]
 author: "MESA contributors"
 publishedAt: "2026-11-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-04"
 readingMinutes: 7
 status: "published"
 indexable: true
 seoTitle: "Claude Code’a Kalıcı Hafıza Nasıl Eklenir? — MESA"
-seoDescription: "CLAUDE.md, otomatik hafıza ve yerel MCP hafıza sunucusunu birlikte kullanarak Claude Code’un kuralları korumasını ve eski oturumları bulmasını sağlayın."
+seoDescription: "Proje kurallarını talimat dosyasında tutun; seçtiğiniz notları MESA Core MCP ile kaydedip arayın."
 ---
 
 ## 1. Doğru hafıza katmanını seçin
@@ -27,7 +27,7 @@ Her Claude Code oturumu yeni bir bağlam penceresiyle başlar. Yararlı bilgiyi 
 | --- | --- | --- |
 | CLAUDE.md | Derleme komutları, kurallar ve proje standartları | Uzun günlükler veya geçici görev notları |
 | Otomatik hafıza | Claude’un öğrendiği tercih ve düzeltmeler | Tüm ekibin uyması gereken kurallar |
-| MESA Lore | Aranabilir geçmiş oturumlar, kararlar ve devir notları | Proje talimatlarının yerine geçecek içerik |
+| MESA Core | MCP üzerinden seçerek kaydettiğiniz notlar ve kararlar | Tam oturum dökümleri |
 
 ## 2. Kalıcı kuralları CLAUDE.md’ye yazın
 
@@ -40,86 +40,74 @@ Proje kökünde `CLAUDE.md` oluşturun ve kısa tutun. Her oturumda yeniden söy
 - API handlers live in src/api/.
 ```
 
-Yüklendiğini doğrulamak için oturumda `/context all` çalıştırıp `Memory files` listesine bakın.
+Yeni bir proje oturumu açıp Claude Code’un proje kurallarını uyguladığını doğrulayın.
 
 ## 3. Otomatik hafızayı kontrol edin
 
-Otomatik hafıza yerel oturumlarda varsayılan olarak açıktır. Görmek veya açıp kapatmak için `/memory` kullanın. Claude Code oturum başında `MEMORY.md` dosyasının en fazla ilk 200 satırını veya 25KB’ını yükler.
+Claude Code’un yerleşik otomatik hafızası tercihlerinizi sonraki oturumlara taşıyabilir. Kısa ve yeniden kullanılabilir bilgiler için kullanın.
 
 > [!NOTE]
 > **Yararlı tutun**
 > Eskimiş notları düzeltin veya silin. Kısa ve doğru bir hafızayı ajan daha kolay izler.
 
-## 4. Aranabilir oturum geçmişi ekleyin
+## 4. MESA Core’u write profiliyle bağlayın
 
-Yerleşik hafıza, geçmişte olan her şey için bir arama dizini değildir. MESA Lore eski dökümleri tek bir yerel SQLite dosyasına aktarır. Yeni oturum kısa bir dizin alır ve gerektiğinde ayrıntıları arayabilir.
+Sabitlenmiş paketi bir sanal ortama kurun. Sunucuyu açık bırakıp aynı ortamı kullanan ikinci terminalde MCP ayarlarını üretin.
 
-```text
-git clone https://github.com/Yasou13/MESA_Lore.git
-cd MESA_Lore
-python3 -m venv .venv
-.venv/bin/pip install .
-.venv/bin/mesa-lore install
-.venv/bin/mesa-lore doctor
-```
+```bash pip install mesa-memory==0.11.0 mesa start ```
 
-`mesa-lore doctor` her bağlantının durumunu bildirir. Henüz hiçbir şeyin yapılandırılmadığı bir makinede şunu yazar:
+İkinci terminalde ayarları üretin.
 
 ```text
-Schema version: v12
-DB: ~/.local/share/mesa-lore/lore.db (4096 B), Last ingest: never
-Claude Code MCP: missing | hooks: missing
-Codex MCP: missing | hooks: missing
-Antigravity MCP: missing | Claude Desktop MCP: missing
-Warnings: none (0)
+mesa mcp config claude-code --profile write
 ```
 
-Başarılı bir kurulumdan sonra Claude Code satırı `Claude Code MCP: OK | hooks: OK` olur ve `Last ingest` bir zaman gösterir.
+Çıktıyı projenin `.mcp.json` dosyası içine yapıştırın. MESA write profilinin kapsamlı anahtarını üretilen ayarlardan ayrı olarak `$MESA_HOME/mcp-write.json` içinde saklar. Aynı profil notları da arayabilir. Yalnızca kanıt getirecek istemciler için [read profilini](/docs/mcp/) kullanın.
 
 > [!WARNING]
-> **İçe aktarılacakları gözden geçirin**
-> Kurulum, mevcut Claude Code, Codex ve Antigravity dökümlerini yerel veritabanına aktarır. Çalıştırmadan önce [özel projeleri hariç tutun](/docs/lore/data-and-privacy/).
+> **Yazma yetkisi**
+> write profili seçtiğiniz veri kümesinde not kaydedebilir ve düzeltebilir.
 
 ## 5. Yeni oturumda test edin
 
-1. Aynı projede yeni bir Claude Code oturumu başlatın.
-2. Şunu sorun: “memory_index kullanarak bu projedeki son çalışmaları özetle.”
-3. Gerçek bir eski kararı sorun: “Giriş akışını neden değiştirdiğimizi hafızada ara.”
-4. Dönen kaynağı açın ve yanıtı desteklediğini doğrulayın.
+1. Yukarıdaki write profiliyle yeni bir oturum başlatın.
+2. `mesa_remember` aracına `content` olarak “Arşiv hafta içi saat dokuzda açılır.” verin.
+3. Dönen değişiklik kimliğiyle `mesa_get_mutation_status` çağırıp `COMMITTED` durumunu kontrol edin.
+4. Sonraki oturumda “arşiv” sorgusuyla `mesa_recall` çağırın ve atıflı pasajı `mesa_read_text` ile okuyun.
 
-Araçlar görünmüyorsa `mesa-lore doctor` çalıştırın ve [sorun giderme](/docs/lore/troubleshooting/) sayfasına bakın.
+Oturum dökümlerini aramak için [MESA Lore rehberini](/docs/lore/mcp-tools/) izleyin.
 
 > [!NOTE]
-> **MESA Lore testlerinin ölçtükleri**
-> Linux üzerinde mesa-lore 0.1.0 test paketi ve benchmark’ına göre oturum başlangıcı 432 token tuttu (163’ü dizin, 269’u araç tanımları). Bir çalıştırmada 10.000 parçada arama p95 değeri 84 ms CPU süresiydi. Oturuma dönerken uçtan uca token tasarrufu henüz ölçülmedi. Arama sözcük tabanlıdır; sorguda dökümde geçen sözcükler veya kökler bulunmalıdır.
+> **Kaynak metin**
+> Atıftaki revizyon ve karakter aralığı, notun hangi metne dayandığını gösterir.
 
 ## Hafıza çalışmazsa ne yapmalı?
 
 | Gördüğünüz | Çözüm |
 | --- | --- |
-| `mesa-lore doctor` çıktısında `Claude Code MCP: missing` | `mesa-lore install` komutunu yeniden çalıştırın ve Claude Code’u yeniden başlatın |
-| `Last ingest: never` | Kurulum henüz döküm aktarmadı. Bir oturumu bitirin, sonra `mesa-lore doctor` çalıştırın |
-| Hafıza araçları var ama işe yarar sonuç dönmüyor | Önceki oturumda geçen sözcüklerle arayın; Lore eş anlamlı sözcükleri eşleştirmez |
-| CLAUDE.md kuralları dikkate alınmıyor | `/context all` çalıştırın ve dosyanın Memory files altında listelendiğini kontrol edin |
+| `mesa_remember` görünmüyor | Core ayarlarını `--profile write` ile üretip istemciyi yeniden başlatın. |
+| Core’a bağlantı kurulamıyor | İlk terminalde `mesa start` komutunun çalıştığını kontrol edin. |
+| Not aramada görünmüyor | Değişiklik durumunu denetleyin ve `COMMITTED` olduktan sonra arayın. |
 
-Diğer durumlar için [MESA Lore sorun giderme](/docs/lore/troubleshooting/) sayfasına bakın.
+Oturum dökümlerini aramak için [MESA Lore rehberini](/docs/lore/mcp-tools/) izleyin.
 
 ## Claude Code hafızası hakkında sorular
 
-**Claude Code önceki oturumları hatırlar mı?**
-: Her oturum yeni başlar, ancak CLAUDE.md ve otomatik hafıza seçilen bilgileri oturumlar arasında taşıyabilir. Geçmişteki her mesajı aranabilir yapmazlar.
+**Hangi profil kayıt ekler?**
+: Bu örnekte `write` profili kullanılır. Yalnızca arama için varsayılan `read` profili yeterlidir.
 
-**Her şeyi CLAUDE.md’ye yazmalı mıyım?**
-: Hayır. Her oturuma yüklendiği için kısa tutun ve yalnızca her seferinde işe yarayacak bilgileri yazın.
+**Araçlar nerede görünür?**
+: Oturumun kullandığı yerel MCP yapılandırmasına MESA ayarlarını ekleyin.
 
-**MESA Lore, CLAUDE.md’nin yerine geçer mi?**
-: Hayır. Talimatları CLAUDE.md’de tutun, eski çalışmaları bulmak için Lore’u kullanın.
+**API anahtarı nerede saklanır?**
+: write profilinin anahtarı `$MESA_HOME/mcp-write.json` dosyasındadır.
 
-**Bu kurulum dökümlerimi başka bir servise gönderir mi?**
-: MESA Lore ağ çağrısı yapmaz. Claude Code ise getirilen hafızayı bağlam olarak model sağlayıcısına iletir.
+**Geçmiş oturumlar nerede aranabilir?**
+: Geçmiş dökümleri aramak için [MESA Lore](/docs/lore/mcp-tools/) kullanın.
 
 ## Kaynaklar
 
 1. [Claude Code Docs · How Claude remembers your project](https://code.claude.com/docs/en/memory)
 2. [GitHub’da MESA Lore](https://github.com/Yasou13/MESA_Lore)
+3. [MESA Core v0.11.0 · MCP](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md)
 

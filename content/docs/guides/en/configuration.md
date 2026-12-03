@@ -38,3 +38,13 @@ MESA_EMBEDDING_DIMENSION=768
 ```
 
 Bootstrap `MESA_API_KEY` values containing `.` are rejected at startup.
+
+## New in 0.11.0
+
+| Setting | Effect |
+| --- | --- |
+| `MESA_ANSWER_MAX_TOKENS` | Caps answer and summary output. Default `1024`, range `256`–`8192`. |
+| `MESA_KEEP_ORIGINALS` | Stores original upload bytes. Default `true`. |
+| `MESA_ORIGINAL_MAX_MB` | Caps the size of a retained original. Default `100` MB. The upload route also has its own limit. |
+| `MESA_MCP_PROFILE` | Chooses `read` (default), `write` or `admin`. |
+| `MESA_MCP_CONFIRM_DESTRUCTIVE` | Defaults to `true`. Set to `false` to skip MESA elicitation for purge and rollback and rely on the client’s approvals. |

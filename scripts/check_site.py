@@ -446,7 +446,7 @@ def main() -> int:
             for anchor in ("the-problem", "why-mesa", "mesa-in-action", "how-it-works", "ecosystem"):
                 if anchor not in parsed.ids:
                     errors.append(f"missing preserved homepage anchor at {relative}: {anchor}")
-            for fixture_field in ("pip install", "mesa-memory==0.10.0", "mesa start", "MESA Core", "MESA"):
+            for fixture_field in ("pip install", "mesa-memory==0.11.0", "mesa start", "MESA Core", "MESA"):
                 if fixture_field not in parsed.visible_text:
                     errors.append(f"missing homepage installation or document example at {relative}: {fixture_field}")
             for scene_id, hidden, state in parsed.scene_media:
@@ -587,7 +587,7 @@ def main() -> int:
         "law/guides/yapay-zeka-yargitay-karari-dogrulama/": ("Capture the exact claim", "Existence is not relevance"),
         "law/": ("Check an AI-generated legal citation.",),
         "guides/": ("Coding agents", "Document memory", "Legal AI"),
-        "guides/claude-code-persistent-memory/": ("Choose the right memory layer", "Add searchable session history"),
+        "guides/claude-code-persistent-memory/": ("Choose the right memory layer", "Connect MESA Core with the write profile"),
         "docs/lore/": ("What is MESA Lore?", "How a session works"),
         "docs/lore/mcp-tools/": ("memory_search", "Returned text"),
         "lore/": ("Local MCP memory for Claude Code and Codex", "How it differs from CLAUDE.md and auto memory", "Current limits"),
@@ -600,11 +600,11 @@ def main() -> int:
                 errors.append(f"missing static marker at /{route}: {marker}")
 
     turkish_markers = {
-        "tr/": ("Modelinize doğru bilgi çıkar.", "pip install", "v0.10.0 · Alfa"),
+        "tr/": ("Modelinize doğru bilgi çıkar.", "pip install", "MVP (0.11.0)"),
         "tr/how-it-works/": ("archive-tr.txt", "Bir metin dosyası eklersiniz.", "MESA metni aranabilir hâle getirir.", "Uygulamanız bir soru sorar."),
         "tr/docs/lore/": ("MESA Lore nedir?", "Bir oturum nasıl işler?"),
         "tr/guides/": ("Kodlama ajanları", "Belge hafızası", "Hukukta yapay zekâ"),
-        "tr/guides/codex-cli-mcp-memory/": ("Hook’ları onaylayın", "Bağlantıyı doğrulayın"),
+        "tr/guides/codex-cli-mcp-memory/": ("Write profilini seçin", "Bağlantıyı doğrulayın"),
         "tr/lore/": ("Claude Code ve Codex için yerel MCP hafızası", "CLAUDE.md ve otomatik hafızadan farkı", "Güncel sınırlar"),
         "tr/law/": ("BİRİNCİL REFERANS UYGULAMA", "Resmî hukuk kaynağı", "Yapay zekânın verdiği hukuki atfı kontrol edin."),
         "tr/evaluation/": ("MESA QA", "E2E CERTIFICATION", "Sertifikasyon için eksikler sürüyor"),

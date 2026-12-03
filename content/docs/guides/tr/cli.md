@@ -1,11 +1,11 @@
 ## Yerel tek kullanıcılı komutlar
 
-MESA CLI, `mesa-memory` paketiyle birlikte gelen komut satırı arayüzüdür. Ayrı bir CLI paketi kurmanız gerekmez. v0.10.0 sürümünü kurup yerel sunucuyu başlatın:
+MESA CLI, `mesa-memory` paketiyle birlikte gelen komut satırı arayüzüdür. Ayrı bir CLI paketi kurmanız gerekmez. v0.11.0 sürümünü kurup yerel sunucuyu başlatın:
 
-v0.10.0 paketi PyPI’da yayımlandı; komut doğrulanan bu sürümü sabitler. [Kurulum ve eklere](docs/core/installation/) bakın.
+v0.11.0 paketi PyPI’da yayımlandı; komut doğrulanan bu sürümü sabitler. [Kurulum ve eklere](docs/core/installation/) bakın.
 
 ```bash
-pip install mesa-memory==0.10.0
+pip install mesa-memory==0.11.0
 mesa start
 ```
 
@@ -15,10 +15,10 @@ Depolama ve kimlik bilgileri otomatik hazırlanır. Bu terminali açık tutup be
 mesa add document.txt --source file://document.txt
 mesa search "archive"
 mesa status
-mesa mcp config codex
+mesa mcp config codex --profile read
 ```
 
-`mesa delete DOCUMENT_ID`, anahtarın yetkileri kapsamında belgeyi siler. Kaynak/çıkarım metinleri temizlenir; denetim durumu ve özetler korunur. Başka bir belgenin sahip olduğu ortak metin kalabilir. `mesa mcp config codex`, API anahtarı yazdırır: çıktısını özel saklayın. Docker’da bu komutları `docker compose -f docker-compose.v4.yml exec mesa-v4` ile çalıştırarak volume kimlik bilgilerine erişin.
+`mesa delete DOCUMENT_ID`, anahtarın yetkileri kapsamında belgeyi siler. Kaynak/çıkarım metinleri temizlenir; denetim durumu ve özetler korunur. Başka bir belgenin sahip olduğu ortak metin kalabilir. `mesa mcp config codex --profile read` bağlantı ayarlarını yazdırır ve profil anahtarını ayrı bir dosyada saklar. MCP ile hafızaya yazmak için `--profile write` seçin. Docker’da bu komutları `docker compose -f docker-compose.v4.yml exec mesa-v4` ile çalıştırarak volume kimlik bilgilerine erişin.
 
 ## İleri seviye operatör araçları
 
@@ -26,7 +26,7 @@ mesa mcp config codex
 
 ## Etkinleşmeyi bekleme ve kaynakla silme
 
-`mesa add` varsayılan olarak ACTIVE durumunu bekler. Etiketli v0.10.0 SDK’sında `Mesa.add` varsayılanı `wait=False` değeridir; ACTIVE durumunu beklemek için açıkça `wait=True` verin. Kabulden hemen sonra dönmek için `mesa add document.txt --source file://document.txt --no-wait` veya `Mesa.add(..., wait=False)` kullanın. Terminal parça hatası, mutation ID, durum ve hata sınıfıyla erken bildirilir. `RETRY_PENDING` terminal durum değildir.
+`mesa add` varsayılan olarak ACTIVE durumunu bekler. Etiketli v0.11.0 SDK’sında `Mesa.add` varsayılanı `wait=False` değeridir; ACTIVE durumunu beklemek için açıkça `wait=True` verin. Kabulden hemen sonra dönmek için `mesa add document.txt --source file://document.txt --no-wait` veya `Mesa.add(..., wait=False)` kullanın. Terminal parça hatası, mutation ID, durum ve hata sınıfıyla erken bildirilir. `RETRY_PENDING` terminal durum değildir.
 
 ```bash
 mesa delete --source file://document.txt

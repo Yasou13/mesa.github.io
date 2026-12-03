@@ -30,4 +30,6 @@ Upload each version of a changing document (an amended law, a revised policy) un
 
 ## Supported files
 
-Use `mesa add FILE`, the SDK’s `add_file`, or `POST /v4/documents/upload` for text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text or Markdown. The file limit is 50 MB and extracted text is limited to 5,000,000 UTF-8 bytes. Check revision progress with the [document status endpoint](docs/core/api-reference/).
+Use `mesa add FILE`, the SDK’s `add_file`, or `POST /v4/documents/upload` for text-layer PDF, DOCX, UYAP UDF, XLSX, CSV, UTF-8 text or Markdown. The file limit is 50 MB and extracted text is limited to 5,000,000 UTF-8 bytes. Check revision progress with the [document status endpoint](docs/core/api-reference/).
+
+Core keeps uploaded originals by default and readers can download retained files per revision. PDFs with no extractable text return HTTP 422. See the [file API](docs/core/api-reference/).

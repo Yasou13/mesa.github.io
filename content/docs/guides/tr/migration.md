@@ -4,11 +4,11 @@ Sistemi çevrimdışına alıp yedekleyin. V4 tek combined süreciyle çalışı
 
 ## Yükseltmeye hazırlanın
 
-Eski kökün şema ve embedding kimliğini kaydedip v0.10.0’ın kilitlenmiş ortamını kullanın. Aşağıdaki kaynak eki önceki v0.8.0 yükseltmesini anlatır; tarihsel geçiş rehberidir. Yükseltmeden önce yerel kimlik bilgilerini, isteğe bağlı model ayarlarını ve tam belge sürüm davranışını inceleyin. [İşletim](docs/core/operations/), [API](docs/core/api-reference/) ve [sürüm sınırları](docs/core/limitations/) belgelerine bakın.
+Eski kökün şema ve embedding kimliğini kaydedip v0.11.0’ın kilitlenmiş ortamını kullanın. Aşağıdaki kaynak eki önceki v0.8.0 yükseltmesini anlatır; tarihsel geçiş rehberidir. Yükseltmeden önce yerel kimlik bilgilerini, isteğe bağlı model ayarlarını ve tam belge sürüm davranışını inceleyin. [İşletim](docs/core/operations/), [API](docs/core/api-reference/) ve [sürüm sınırları](docs/core/limitations/) belgelerine bakın.
 
-## v0.10.0’a yükseltin
+## v0.10.0’dan v0.11.0’a yükseltin
 
-Yazıcı sürecini durdurup SQLite deposunu çevrimdışı yedekleyin, ardından `pip install --upgrade mesa-memory==0.10.0` çalıştırın. Yükseltme revizyonları korur ve atıf konumlarını geriye dönük doldurur. Sürümün geçiş testleri 0.9.3, 0.9.4 ve 0.9.5 depolarını kapsar. 0.9.3 ile aynı sıralamayı karşılaştırmak için `MESA_RRF_ASSERTION_WEIGHT=1.0` değerini koruyun. Sohbet için `MESA_LLM_MODEL`, yerel veya özel sunucu için ayrıca `MESA_LLM_BASE_URL` kullanın. MCP istemcilerini `mesa mcp config <client>` ile ayarlayın. [Sürüm notlarına](docs/core/release-notes-0.10.0/) bakın.
+Yükseltmeden önce eski sunucuyu durdurup MESA ana dizinini ve depoyu yedekleyin. `mesa-memory==0.11.0` paketini kurup MESA’yı başlatın. Depo başlangıçta otomatik olarak yükseltilir. Eski yüklemeler metin olarak okunabilir, özgün dosyaları indirilemez. Eski ayarları yenilemek için `mesa mcp config <client> --profile <profile>` komutunu yeniden çalıştırın. Hafızaya kayıt eklemek veya düzeltmek için `--profile write` kullanın.
 
 ## Önceki v0.9.4 → v0.9.5 yükseltmesi
 

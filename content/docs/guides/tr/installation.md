@@ -3,7 +3,7 @@
 MESA, Python 3.12–3.14 ile Windows 10/11 ve Apple silicon macOS’ta, Python 3.11 veya üzeriyle Linux’ta doğrudan çalışır. [PowerShell ve Bash adımlarına](docs/core/getting-started/) bakın.
 
 ```bash
-pip install mesa-memory==0.10.0
+pip install mesa-memory==0.11.0
 mesa start
 ```
 
@@ -14,13 +14,13 @@ CLI yerel depoyu, kimlik bilgilerini, varsayılan çalışma alanını ve veri k
 Docker Engine ve Compose v2 bulunan bir Linux sunucuda bu sürüme ait profili başlatın:
 
 ```bash
-git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
+git clone --branch v0.11.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
 docker compose -f docker-compose.v4.yml up -d --build
 docker compose -f docker-compose.v4.yml ps
 ```
 
-Kapsayıcı root yetkisi olmadan ve salt okunur bir kök dosya sistemiyle çalışır. Ana makinede yalnızca yerel adrese bağlanır ve veriyi `mesa-v4-data` biriminde tutar. İlk açılışta başlangıç API anahtarını bir kez yazdırır. Anahtarı gizli saklayın. Bu profilde istek sınırları varsayılan olarak açıktır. Sağlık kontrolü, yedekleme ve yükseltme için [bu sürümün Docker rehberine](https://github.com/Yasou13/MESA/blob/v0.10.0/docs/self-hosted-docker.md) bakın.
+Kapsayıcı root yetkisi olmadan ve salt okunur bir kök dosya sistemiyle çalışır. Ana makinede yalnızca yerel adrese bağlanır ve veriyi `mesa-v4-data` biriminde tutar. İlk açılışta başlangıç API anahtarını bir kez yazdırır. Anahtarı gizli saklayın. Bu profilde istek sınırları varsayılan olarak açıktır. Sağlık kontrolü, yedekleme ve yükseltme için [bu sürümün Docker rehberine](https://github.com/Yasou13/MESA/blob/v0.11.0/docs/self-hosted-docker.md) bakın.
 
 ## Asgari donanım
 
@@ -31,13 +31,13 @@ Kapsayıcı root yetkisi olmadan ve salt okunur bir kök dosya sistemiyle çalı
 Çevrimdışı yedek aldıktan sonra yayımlanan paketi yükseltin:
 
 ```bash
-pip install --upgrade mesa-memory==0.10.0
+pip install --upgrade mesa-memory==0.11.0
 ```
 
 MESA sürecinde çalışan gömme modeli veya BGE yeniden sıralama için `[ml]` ekini kurun:
 
 ```bash
-pip install "mesa-memory[ml]==0.10.0"
+pip install "mesa-memory[ml]==0.11.0"
 ```
 
 Modelleri ayarlamak ve doğrulamak için [`mesa setup`](docs/core/configuration/) komutunu çalıştırın. Üretim sertifikasyonu henüz tamamlanmadı.

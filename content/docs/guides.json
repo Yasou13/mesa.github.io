@@ -1,5 +1,5 @@
 {
-  "baseline": "8e8de69e556d7b902f23fab0e16727d750f456ef",
+  "baseline": "947ad5349df9225ec2ca21cd41157ce04270ce86",
   "guides": [
     {
       "id": "overview",
@@ -142,6 +142,9 @@
       },
       "diagrams": [
         "catalog-classes"
+      ],
+      "appendixExclude": [
+        "Network and authentication"
       ]
     },
     {
@@ -280,8 +283,8 @@
         "docs/RUNBOOK.md"
       ],
       "title": {
-        "en": "Upgrade to v0.10.0",
-        "tr": "v0.10.0 yükseltmesi"
+        "en": "Upgrade to v0.11.0",
+        "tr": "v0.11.0 yükseltmesi"
       },
       "appendixSections": [
         "Upgrading to v0.8.0"
@@ -297,7 +300,12 @@
       "title": {
         "en": "Core release history",
         "tr": "Core sürüm geçmişi"
-      }
+      },
+      "appendixExclude": [
+        "[0.11.0] - 2026-12-01",
+        "[0.9.6] - 2026-11-25",
+        "[0.9.3] - 2026-11-16"
+      ]
     },
     {
       "id": "release-notes-0100",
@@ -310,7 +318,10 @@
       "title": {
         "en": "MESA 0.10.0 release notes",
         "tr": "MESA 0.10.0 sürüm notları"
-      }
+      },
+      "appendixExclude": [
+        "Installation, operation, and upgrades"
+      ]
     },
     {
       "id": "release-notes-095",

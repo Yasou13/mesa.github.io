@@ -1,12 +1,12 @@
 import { recordedExample } from './render_first_search.mjs';
 import { documentStream } from './passage_mark.mjs';
-// Public explanations follow Core v0.10.0 (8e8de69). Technical details live in docs.
+// Public explanations follow Core v0.11.0 (947ad53). Technical details live in docs.
 export const introTranslations = {};
 const t = (en, tr) => { introTranslations[en] = tr; return en; };
 const p = (en, tr) => `<p>${t(en, tr)}</p>`;
 const label = (en, tr) => `<p class="eyebrow">${t(en, tr)}</p>`;
 const h = (en, tr) => `<h2>${t(en, tr)}</h2>`;
-const source = 'https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/';
+const source = 'https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/';
 const arrow = '<span class="explain-arrow" aria-hidden="true">→</span>';
 const fileIcon = '<svg viewBox="0 0 32 38" aria-hidden="true" class="explain-file-icon"><path d="M5 1h14l8 8v28H5zM19 1v9h8M10 18h12M10 24h12M10 30h8"/></svg>';
 const codeBlock = (id, code) => `<div class="start-code"><button type="button" class="copy-button" data-copy-target="${id}" aria-label="${t('Copy commands', 'Komutları kopyala')}">${t('Copy', 'Kopyala')}</button><pre tabindex="0"><code id="${id}">${code.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</code></pre></div>`;
@@ -55,7 +55,7 @@ function quickstart(route) {
       <div class="path-card__meta"><span class="path-card__when">${t('Today', 'Bugün')}</span><span class="path-card__kind">${t('LOCAL', 'YEREL')}</span></div>
       <h3 id="home-start-title">${t('Run MESA on your computer', 'MESA’yı bilgisayarınızda çalıştırın')}</h3>
       <p>${t('Install the package and start the server. Word search works without any model account.', 'Paketi kurun ve sunucuyu başlatın. Sözcük araması için model hesabı gerekmez.')}</p>
-      <div class="home-start__terminal"><span>${t('Terminal · keep this window open', 'Terminal · bu pencere açık kalsın')}</span>${codeBlock('home-install', 'pip install mesa-memory==0.10.0\nmesa start')}</div>
+      <div class="home-start__terminal"><span>${t('Terminal · keep this window open', 'Terminal · bu pencere açık kalsın')}</span>${codeBlock('home-install', 'pip install mesa-memory==0.11.0\nmesa start')}</div>
       <p class="home-start-note">${t('Linux · Apple silicon macOS · Windows 10/11', 'Linux, Apple silicon macOS ve Windows 10/11')}</p>
       <div class="path-card__footer"><span>${t('New to terminals? The guide goes step by step.', 'Terminalde yeni misiniz? Rehber adım adım anlatır.')}</span><a href="${route('get-started/')}">${t('Step-by-step setup →', 'Adım adım kurulum →')}</a></div>
     </article>`;
@@ -91,9 +91,9 @@ export function beginnerHome({header, footer, route, cta, repos, language, proje
     ['E2E Certification', 'certification/', t('Checks a complete test setup.', 'Bütün bir test kurulumunu değerlendirir.'), t('No completed production approval.', 'Tamamlanmış bir üretim onayı yoktur.')]
   ];
   const scope = [
-    [t('Text input', 'Metin girişi'), t('Upload text-layer PDF, DOCX, UYAP UDF, XLSX, UTF-8 text or Markdown.', 'Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin veya Markdown yükleyin.')],
+    [t('Text input', 'Metin girişi'), t('Upload CSV, XLSX, DOCX, UYAP UDF, UTF-8 text, Markdown or PDF with text. PDFs without extractable text are rejected. Originals are retained by default and can be downloaded.', 'CSV, XLSX, DOCX, UYAP UDF, UTF-8 düz metin, Markdown veya metin katmanlı PDF yükleyin. Metni çıkarılamayan PDF’ler reddedilir. Özgün dosyalar varsayılan olarak saklanır ve indirilebilir.')],
     [t('Local data', 'Yerel veri'), t('Local data lives in ~/.mesa/data. External providers default to off.', 'Yerel veri ~/.mesa/data altında saklanır. Harici sağlayıcılar varsayılan olarak kapalıdır.')],
-    [t('Optional models', 'İsteğe bağlı modeller'), t('Use embeddings for meaning search and a chat model for answers.', 'Anlam araması için gömme, yanıtlar için sohbet modeli kullanın.')],
+    [t('Optional models', 'İsteğe bağlı modeller'), t('Read-only keys can search and ask. Answers need a chat model. Embeddings enable semantic search.', 'Salt okunur anahtarla arama yapılabilir ve soru sorulabilir. Yanıt için sohbet modeli gerekir. Gömme modeli anlamsal aramayı açar.')],
     [t('Size limit', 'Boyut sınırı'), t('The document HTTP API accepts up to 5,000,000 UTF-8 bytes per request.', 'Belge HTTP API’si istek başına en fazla 5.000.000 UTF-8 bayt kabul eder.')]
   ];
   return `${header('home')}<main id="main-content" class="home-page intro-page simple-public home-v2">${documentStream()}
@@ -103,7 +103,7 @@ export function beginnerHome({header, footer, route, cta, repos, language, proje
       <p class="home-hero__lead">${t('MESA searches your documents and gives your AI relevant passages with their sources and versions.', 'MESA belgelerinizde arar ve yapay zekânıza ilgili pasajları kaynakları ve sürümleriyle verir.')}</p>
       <div class="actions">${cta(t('Try it on your computer', 'Bilgisayarınızda deneyin'), route('get-started/'))}${cta(t('See how it works', 'Nasıl çalıştığını görün'), '#how-it-works', 'secondary')}</div>
       <div class="home-hero__connects"><span class="home-hero__label">${t('CONNECTS THROUGH', 'BAĞLANMA YOLLARI')}</span><ul><li><a href="${route('docs/core/cli-reference/')}">MESA CLI</a></li><li><a href="${route('docs/core/examples/')}">Python SDK</a></li><li><a href="${route('docs/core/api-reference/')}">HTTP API</a></li><li><a href="${route('docs/mcp/')}">MCP</a></li></ul></div>
-      <div class="home-release"><span class="chip chip--accent">${t(`v${project.version} · ${project.maturity}`, `v${project.version} · Alfa`)}</span><p>${t('Not production certified.', 'Üretim sertifikasyonu henüz tamamlanmadı.')}</p><a href="${route('status/')}">${t('Project status →', 'Proje durumu →')}</a></div>
+      <div class="home-release"><span class="chip chip--accent">${project.maturity}</span><p>${t('Not certified for production.', 'Üretim sertifikasyonu henüz tamamlanmadı.')}</p><a href="${route('status/')}">${t('Project status →', 'Proje durumu →')}</a></div>
     </section>
 
     <section class="band band--graphite home-flow" id="mesa-in-action" data-home-section="flow" aria-labelledby="flow-title">
@@ -187,7 +187,7 @@ export function beginnerHome({header, footer, route, cta, repos, language, proje
       <div class="band__inner">
         <p class="eyebrow">${t('GET STARTED', 'BAŞLAYIN')}</p><h2 id="cta-title">${t('Try it with', 'Kendi belgelerinizle')} <em class="accent-word">${t('your own documents.', 'deneyin.')}</em></h2>
         <div class="actions">${cta(t('Step-by-step setup', 'Adım adım kurulum'), route('get-started/'))}${cta('GitHub', repos.core, 'secondary', true)}</div>
-        <p class="home-cta__line"><code>$ pip install mesa-memory==0.10.0</code><span>·</span><span>${t('Open source · Apache 2.0', 'Açık kaynak · Apache 2.0')}</span></p>
+        <p class="home-cta__line"><code>$ pip install mesa-memory==0.11.0</code><span>·</span><span>${t('Open source · Apache 2.0', 'Açık kaynak · Apache 2.0')}</span></p>
       </div>
     </section>${footer()}</main>`;
 }
@@ -233,10 +233,10 @@ export function beginnerFaq({header,footer,route,cta}) {
     [t('Do I need a model account?', 'Model hesabı gerekiyor mu?'), t('Not for basic word search. Add a model provider for meaning search; also set MESA_EXTRACTION_ENABLED=true for model-based facts and relationships. Legal rule items work without a model.', 'Temel sözcük araması için gerekmez. Anlama göre arama için model sağlayıcısı ekleyin; model tabanlı bilgi ve ilişkiler için MESA_EXTRACTION_ENABLED=true ayarını da yapın. Hukuki kural öğeleri modelsiz çalışır.')],
     [t('How do I try it?', 'Nasıl deneyebilirim?'), t('Install the Python package, run mesa start, then add a text file and search it. The installation guide lists the commands and supported systems.', 'Python paketini kurun, mesa start çalıştırın, sonra bir metin dosyası ekleyip arayın. Komutlar ve desteklenen sistemler kurulum rehberinde listelenir.')],
     [t('Does MESA have a CLI?', 'MESA’nın CLI’si var mı?'), t('Yes. The mesa command comes with the mesa-memory package. Start the server with mesa start; add, search and delete documents with mesa add, mesa search and mesa delete. Use mesa status to check the server.', 'Evet. mesa komutu, mesa-memory paketiyle birlikte gelir. mesa start ile sunucuyu başlatın; mesa add, mesa search ve mesa delete ile belge ekleyin, arayın ve silin. Sunucuyu kontrol etmek için mesa status kullanın.')],
-    [t('Can I connect an MCP client?', 'MCP istemcisi bağlayabilir miyim?'), t('Yes. Run mesa start, then mesa mcp config codex. Keep the generated connection settings private because they contain your local API key.', 'Evet. mesa start sonrasında mesa mcp config codex çalıştırın. Oluşturulan bağlantı ayarları yerel API anahtarınızı içerdiği için gizli tutun.')],
+    [t('Can I connect an MCP client?', 'MCP istemcisi bağlayabilir miyim?'), t('Yes. Run mesa start, then mesa mcp config codex --profile read. MESA stores the scoped API key separately.', 'Evet. Önce mesa start, sonra mesa mcp config codex --profile read çalıştırın. MESA kapsamlı anahtarı ayrı bir dosyada saklar.')],
     [t('What if the document changes?', 'Belge değişirse ne olur?'), t('After a new revision is processed, it replaces the old revision in current search results. Document update and deletion operations are described in the API guide.', 'Yeni sürüm işlendikten sonra güncel arama sonuçlarında eski sürümün yerini alır. Belge güncelleme ve silme işlemleri API rehberinde açıklanır.')],
     [t('What is MESA Lore?', 'MESA Lore nedir?'), t('A separate open-source tool that gives coding agents such as Claude Code and Codex CLI a local memory of past sessions. It runs on your computer, makes no model calls and does not require Core.', 'Claude Code ve Codex CLI gibi kodlama ajanlarına geçmiş oturumlar için yerel hafıza sağlayan ayrı bir açık kaynak araçtır. Bilgisayarınızda çalışır, model çağrısı yapmaz ve Core gerektirmez.')],
-    [t('Is MESA production-ready?', 'MESA canlı kullanıma hazır mı?'), t('Not yet. Version 0.10.0 is published, but the required production qualification is incomplete. Try it locally and read the current limits before integrating it.', 'Henüz değil. 0.10.0 sürümü yayımlandı, fakat gerekli üretim doğrulamaları tamamlanmadı. Yerelde deneyin ve uygulamanıza bağlamadan önce güncel sınırları okuyun.')]
+    [t('Is MESA production-ready?', 'MESA canlı kullanıma hazır mı?'), t('MVP (0.11.0) is not certified for production. Try it locally and read the current limits before integrating it.', 'MVP (0.11.0) üretim için sertifikalandırılmadı. Yerelde deneyin ve entegrasyondan önce güncel sınırları okuyun.')]
   ];
   return `${header()}<main id="main-content" class="intro-page simple-public"><section class="page-hero compact page-hero--short">${label('FREQUENT QUESTIONS', 'SIK SORULANLAR')}<h1>${t('Before you start using MESA.', 'MESA kullanmaya başlamadan önce.')}</h1>${p('Direct answers about what you install, what it does and what it needs.', 'Ne kuracağınız, ne işe yaradığı ve neye ihtiyaç duyduğu hakkında kısa yanıtlar.')}</section><section class="section faq-list">${questions.map(([question,answer],i)=>`<details${i===0?' open':''}><summary><h2>${question}</h2></summary><p>${answer}</p></details>`).join('')}</section><section class="section"><h2>${t('Try it, or check the limits first.', 'Deneyin veya önce sınırlarını inceleyin.')}</h2><div class="actions">${cta(t('Installation guide', 'Kurulum rehberi'),route('get-started/'))}${cta(t('Current project status', 'Güncel proje durumu'),route('status/'),'secondary')}</div></section>${footer()}</main>`;
 }

@@ -1,10 +1,10 @@
 ## Genel bakış
 
-Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Örnek gövdeler isteğin biçimini göstermek için şemadan oluşturulur; kaydedilmiş sunucu yanıtları değildir. Alan açıklamaları kaynakta İngilizcedir.
+Core v0.11.0 (commit 947ad53) ile yayımlanan OpenAPI belgesinden üretildi. Örnek gövdeler isteğin biçimini göstermek için şemadan oluşturulur; kaydedilmiş sunucu yanıtları değildir. Alan açıklamaları kaynakta İngilizcedir.
 
 `/health/init` dışındaki her uç nokta `X-API-Key` başlığını kabul eder. Sohbet uç noktası Bearer belirtecini de kabul eder. V4 çağrısının erişebileceği veri, o anahtara verilen rollerle sınırlıdır; bkz. [Güvenlik ve kapsam](docs/core/security/).
 
-[OpenAPI JSON dosyasını indirin](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json)
+[OpenAPI JSON dosyasını indirin](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/reference/openapi.json)
 
 ## V4 · hafıza, katalog ve oturumlar
 
@@ -647,6 +647,25 @@ Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Ör
 }
 ```
 
+### GET /v4/documents/{document_id}/original
+
+**Özgün belge dosyasını getir** · `X-API-Key` gerekir.
+
+**Parametreler**
+
+| Ad | Yer | Tür | Zorunlu |
+| --- | --- | --- | --- |
+| `document_id` | path | string | evet |
+| `tenant_id` | query | string | evet |
+| `workspace_id` | query | string | evet |
+| `dataset_id` | query | string | evet |
+| `revision_id` | query | string \| null | hayır |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt
+- `422` Doğrulama hatası · `HTTPValidationError`
+
 ### GET /v4/documents/{document_id}/text
 
 **Belge metnini getir** · `X-API-Key` gerekir.
@@ -909,6 +928,69 @@ Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Ör
 - `202` Başarılı yanıt
 - `422` Doğrulama hatası · `HTTPValidationError`
 
+### POST /v4/memory/context
+
+**Get Memory Context** · `X-API-Key` gerekir.
+
+**İstek gövdesi** · `application/json` · `V4ContextRequest`
+
+```json
+{}
+```
+
+| Alan | Tür | Zorunlu | Açıklama |
+| --- | --- | --- | --- |
+| `session_id` | string \| null | hayır |  |
+| `tenant_id` | string \| null | hayır |  |
+| `workspace_id` | string \| null | hayır |  |
+| `agent_id` | string \| null | hayır |  |
+| `dataset_ids` | array<string> \| null | hayır |  |
+| `query` | string | hayır |  |
+| `token_budget` | integer | hayır |  |
+| `jurisdiction` | string \| null | hayır |  |
+| `valid_at` | string \| null | hayır |  |
+| `valid_from` | string \| null | hayır |  |
+| `valid_to` | string \| null | hayır |  |
+| `retrieval_mode` | single · adaptive | hayır |  |
+| `expand` | none · neighbors · article | hayır |  |
+
+**Yanıtlar**
+
+- `200` Başarılı yanıt · `V4ContextResponse`
+- `422` Doğrulama hatası · `HTTPValidationError`
+
+*Örnek*
+
+```json
+{
+  "tenant_id": "docs-tenant",
+  "workspace_id": "docs-workspace",
+  "dataset_ids": [
+    "string"
+  ],
+  "agent_id": "docs-agent",
+  "context": "string",
+  "canonical_memories": [
+    {
+      "document_id": "archive-hours",
+      "revision_id": "revision-1",
+      "revision_number": 1,
+      "chunk_id": "chunk-1",
+      "span": {
+        "start": 0,
+        "end": 38
+      }
+    }
+  ],
+  "estimated_token_count": 1,
+  "context_status": "string",
+  "context_diagnostics": {},
+  "mutations": [
+    {}
+  ]
+}
+```
+
 ### GET /v4/sessions/{session_id}/context
 
 **Bağlamı getir** · `X-API-Key` gerekir.
@@ -942,7 +1024,6 @@ Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Ör
     "string"
   ],
   "agent_id": "docs-agent",
-  "session_id": "<session_id>",
   "context": "string",
   "canonical_memories": [
     {
@@ -1008,6 +1089,7 @@ Core v0.10.0 (commit 8e8de69) ile yayımlanan OpenAPI belgesinden üretildi. Ör
 | `document_ids` | array<string> \| null | hayır |  |
 | `valid_at` | string \| null | hayır |  |
 | `limit` | integer | hayır |  |
+| `max_tokens` | integer \| null | hayır |  |
 | `expand` | none · neighbors · article | hayır |  |
 | `retrieval_mode` | single · adaptive | hayır |  |
 

@@ -6,11 +6,11 @@ Back up offline before a forward migration. V4 requires an explicit combined own
 
 Use the pinned source reference below for complete tables and operator details. Related guides: [architecture](architecture/), [API](docs/core/api-reference/), [operations](docs/core/operations/) and [release limits](docs/core/limitations/).
 
-Back up the old root, record its schema/embedding identity and use the v0.10.0 locked environment. The retained source appendix describes the earlier v0.8.0 upgrade; it is historical migration guidance. Review local credentials, optional model flags and whole-document revision semantics before upgrading.
+Back up the old root, record its schema/embedding identity and use the v0.11.0 locked environment. The retained source appendix describes the earlier v0.8.0 upgrade; it is historical migration guidance. Review local credentials, optional model flags and whole-document revision semantics before upgrading.
 
-## Upgrade to v0.10.0
+## Upgrade from v0.10.0 to v0.11.0
 
-Stop the writer and back up the SQLite store offline before running `pip install --upgrade mesa-memory==0.10.0`. The upgrade preserves revisions and backfills citation offsets. The tagged migration checks cover 0.9.3, 0.9.4 and 0.9.5 stores. For matching 0.9.3 search rankings, keep `MESA_RRF_ASSERTION_WEIGHT=1.0`. Switch chat settings to `MESA_LLM_MODEL` and, for local or custom servers, `MESA_LLM_BASE_URL`. Set up MCP clients with `mesa mcp config <client>`. See the [release notes](docs/core/release-notes-0.10.0/).
+Stop the old server and back up the MESA home and storage before upgrading. Install `mesa-memory==0.11.0` and start MESA. Startup upgrades the store automatically. Older uploads remain readable as text and have no downloadable original. Run `mesa mcp config <client> --profile <profile>` again to replace old client settings. Use `--profile write` to store or correct memory.
 
 ## Earlier upgrade from v0.9.4 to v0.9.5
 

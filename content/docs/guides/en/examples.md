@@ -34,7 +34,7 @@ Never infer scope from caller metadata. Keep exact content and source_ref; use s
 
 ## Wait for activation and delete by source
 
-`mesa add` waits for ACTIVE by default. In the tagged v0.10.0 SDK, `Mesa.add` defaults to `wait=False`; pass `wait=True` explicitly to wait for ACTIVE. Use `mesa add document.txt --source file://document.txt --no-wait` or `Mesa.add(..., wait=False)` to return after admission. A terminal chunk failure is reported early with mutation ID, state and error class. `RETRY_PENDING` is not terminal.
+`mesa add` waits for ACTIVE by default. In the tagged v0.11.0 SDK, `Mesa.add` defaults to `wait=False`; pass `wait=True` explicitly to wait for ACTIVE. Use `mesa add document.txt --source file://document.txt --no-wait` or `Mesa.add(..., wait=False)` to return after admission. A terminal chunk failure is reported early with mutation ID, state and error class. `RETRY_PENDING` is not terminal.
 
 ```bash
 mesa delete --source file://document.txt
@@ -55,3 +55,8 @@ ID-based deletion is retained. Deletion still requires the owning scope and purg
 ## Ask or summarize using the SDK
 
 After setting up a chat model, use `Mesa.ask(question)` or `Mesa.summarize(document_id)`. To use your own application model, pass it `mesa_client.get_openai_tools()` and run its tool calls with the SDK. See the [API guide](docs/core/api-reference/).
+
+
+## Download a source file and get sessionless context
+
+`Mesa.get_document_original(document_id, revision_id=...)` returns the retained original and its metadata. Use `MesaV4Client.get_context(tenant_id=..., workspace_id=..., dataset_ids=[...], query=...)` with no `session_id` to retrieve scoped evidence with citations through `POST /v4/memory/context`. Both methods are also available on `AsyncMesaV4Client`.

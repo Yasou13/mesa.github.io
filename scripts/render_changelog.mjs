@@ -53,7 +53,7 @@ export function changelogPage({ header, footer, language, base, changelog, coreR
       <p class="changelog-actions"><a href="${href('changelog/feed.xml')}">${L('Follow with RSS', 'RSS ile takip et')}</a><a href="${href('status/')}">${L('Project status', 'Proje durumu')}</a></p>
     </section>
     <section class="section changelog-list" aria-label="${L('Releases', 'Sürümler')}">
-      <p class="changelog-notice">${L('MESA Core is alpha software. It is not production certified.', 'MESA Core alfa aşamasındadır. Üretim sertifikasyonu henüz tamamlanmadı.')}</p>
+      <p class="changelog-notice">${L('MESA Core MVP (0.11.0) is not certified for production.', 'MESA Core MVP (0.11.0) üretim için sertifikalandırılmadı.')}</p>
       ${releases}
     </section>
   </main>${footer}`;

@@ -155,8 +155,8 @@ export function legalPage(kind, { header, footer, language, base, legal = {} }) 
       sections: [
         ['parties', L('1. Parties and scope', '1. Taraflar ve kapsam'), p(L(`These terms apply between ${controller} ("MESA") and everyone who uses mesamemory.dev or creates a MESA account. By creating an account you accept these terms.`,
           `Bu koşullar, ${controller} (“MESA”) ile mesamemory.dev sitesini kullanan veya MESA hesabı oluşturan herkes arasında geçerlidir. Hesap oluşturarak bu koşulları kabul etmiş olursunuz.`))],
-        ['service', L('2. The service', '2. Hizmet'), p(L('MESA is an open-source project in alpha. The website, documentation, benchmark reports and account services are offered free of charge and “as is”. Features may change or be withdrawn. MESA is not qualified for production use.',
-          'MESA, alfa aşamasında açık kaynaklı bir projedir. Site, dokümantasyon, benchmark raporları ve hesap hizmetleri ücretsiz ve “olduğu gibi” sunulur. Özellikler değişebilir veya kaldırılabilir. MESA canlı kullanım için doğrulanmış değildir.'))],
+        ['service', L('2. The service', '2. Hizmet'), p(L('MESA is an open-source project at MVP (0.11.0). The website, documentation, benchmark reports and account services are offered free of charge and “as is”. Features may change or be withdrawn. MESA is not qualified for production use.',
+          'MESA, MVP (0.11.0) aşamasında açık kaynaklı bir projedir. Site, dokümantasyon, benchmark raporları ve hesap hizmetleri ücretsiz ve “olduğu gibi” sunulur. Özellikler değişebilir veya kaldırılabilir. MESA canlı kullanım için doğrulanmış değildir.'))],
         ['account', L('3. Your account', '3. Hesabınız'), ul([
           L('You must be 18 or over and give accurate information.', '18 yaşını doldurmuş olmanız ve doğru bilgi vermeniz gerekir.'),
           L('Keep your password secret; you are responsible for activity on your account.', 'Şifrenizi gizli tutun; hesabınızdaki işlemlerden siz sorumlusunuz.'),

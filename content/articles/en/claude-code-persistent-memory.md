@@ -5,29 +5,29 @@ type: "guide"
 language: "en"
 title: "How do you add persistent memory to Claude Code?"
 subtitle: ""
-summary: "Combine CLAUDE.md, auto memory and searchable session history without loading everything into every conversation."
-shortAnswer: "Put stable project rules in CLAUDE.md and let auto memory keep learned preferences. If you also need to find decisions and failed attempts from older sessions, add a local MCP memory server such as MESA Lore."
+summary: "Keep project rules in their instruction file and use MESA Core MCP to save and recall selected notes."
+shortAnswer: "Start MESA Core 0.11.0 and run mesa mcp config claude-code --profile write to let the client save and recall notes."
 category: "Coding Agents"
 tags: ["claude-code", "agent-memory", "mcp"]
 author: "MESA contributors"
 publishedAt: "2026-11-23"
-updatedAt: "2026-11-24"
+updatedAt: "2026-12-04"
 readingMinutes: 7
 status: "published"
 indexable: true
 seoTitle: "How to Add Persistent Memory to Claude Code — MESA"
-seoDescription: "Use CLAUDE.md, auto memory and a local MCP memory server together so Claude Code can keep rules and find work from earlier sessions."
+seoDescription: "Keep project rules in their instruction file and use MESA Core MCP to save and recall selected notes."
 ---
 
 ## 1. Choose the right memory layer
 
-Each Claude Code session starts with a fresh context window. Three layers can carry useful information forward, and they solve different problems.
+Each Claude Code session starts with a fresh context window. Project instructions, auto memory and explicit notes can each carry useful information forward.
 
 | Layer | Keep here | Do not keep here |
 | --- | --- | --- |
 | CLAUDE.md | Build commands, conventions and project rules | Long logs or temporary task notes |
 | Auto memory | Preferences and corrections Claude learns | Rules your whole team must follow |
-| MESA Lore | Searchable past sessions, decisions and handoffs | A replacement for project instructions |
+| MESA Core | Selected notes and decisions you save through MCP | A transcript archive |
 
 ## 2. Put stable rules in CLAUDE.md
 
@@ -40,86 +40,74 @@ Create `CLAUDE.md` in the project root and keep it short. Write what you would o
 - API handlers live in src/api/.
 ```
 
-Run `/context all` in a session and check `Memory files` to confirm that it loaded.
+Open a new project session and check that Claude Code follows the project rules.
 
 ## 3. Check auto memory
 
-Auto memory is on by default in local sessions. Open `/memory` to view it or use its toggle. At session start, Claude Code loads up to the first 200 lines or 25KB of `MEMORY.md`.
+Claude Code’s built-in auto memory can carry preferences forward. Use it for short, reusable guidance.
 
 > [!NOTE]
 > **Keep it useful**
 > Correct or remove notes that are outdated. A short, accurate memory is easier for the agent to follow.
 
-## 4. Add searchable session history
+## 4. Connect MESA Core with the write profile
 
-Built-in memory is not a search index for everything that happened before. MESA Lore imports past transcripts into one local SQLite file. A new session gets a short index and can search for details when needed.
+Install the pinned package in a virtual environment. Keep the server running and generate the MCP settings in a second terminal using the same environment.
 
-```text
-git clone https://github.com/Yasou13/MESA_Lore.git
-cd MESA_Lore
-python3 -m venv .venv
-.venv/bin/pip install .
-.venv/bin/mesa-lore install
-.venv/bin/mesa-lore doctor
-```
+```bash pip install mesa-memory==0.11.0 mesa start ```
 
-`mesa-lore doctor` reports each connection. On a machine where nothing is configured yet, it prints:
+Generate the settings in the second terminal.
 
 ```text
-Schema version: v12
-DB: ~/.local/share/mesa-lore/lore.db (4096 B), Last ingest: never
-Claude Code MCP: missing | hooks: missing
-Codex MCP: missing | hooks: missing
-Antigravity MCP: missing | Claude Desktop MCP: missing
-Warnings: none (0)
+mesa mcp config claude-code --profile write
 ```
 
-After a successful install, the Claude Code line changes to `Claude Code MCP: OK | hooks: OK` and `Last ingest` shows a time.
+Paste the output into the project’s `.mcp.json`. MESA stores the write profile’s scoped key in `$MESA_HOME/mcp-write.json`, separately from the generated settings. The same profile can recall notes. Use [the read profile](/docs/mcp/) for clients that only retrieve evidence.
 
 > [!WARNING]
-> **Review what will be imported**
-> Install imports existing Claude Code, Codex and Antigravity transcripts into the local database. [Exclude private projects](/docs/lore/data-and-privacy/) before you run it.
+> **Write access**
+> The write profile can store and correct notes in its authorized dataset.
 
 ## 5. Test it in a new session
 
-1. Start a new Claude Code session in the same project.
-2. Ask: “Use memory_index and summarize the recent work in this project.”
-3. Ask about a real earlier decision: “Search memory for why we changed the login flow.”
-4. Open the returned source and confirm that it supports the answer.
+1. Start a new session using the write profile above.
+2. Call `mesa_remember` with `content` set to “The archive opens at nine on weekdays.”
+3. Pass the returned mutation ID to `mesa_get_mutation_status` and check for `COMMITTED`.
+4. In a later session, call `mesa_recall` with “archive” and verify the cited passage with `mesa_read_text`.
 
-If the tools are missing, run `mesa-lore doctor` and see [troubleshooting](/docs/lore/troubleshooting/).
+For searchable session transcripts, see the [MESA Lore guide](/docs/lore/mcp-tools/).
 
 > [!NOTE]
-> **What the MESA Lore tests measured**
-> From the mesa-lore 0.1.0 test suite and benchmark on Linux: session startup cost 432 tokens (163 for the index, 269 for tool definitions), and search p95 was 84 ms of CPU time on 10,000 chunks in one run. End-to-end token savings when resuming a session have not been measured. Search is lexical, so a query needs words or stems that appear in the transcript.
+> **Source text**
+> The revision and character span identify the text behind a match.
 
 ## What if memory does not work?
 
 | What you see | Fix |
 | --- | --- |
-| `Claude Code MCP: missing` in `mesa-lore doctor` | Run `mesa-lore install` again and restart Claude Code |
-| `Last ingest: never` | Install has not imported a transcript yet. Finish a session, then run `mesa-lore doctor` again |
-| The memory tools exist but return nothing useful | Search with words that appear in the earlier session; Lore has no synonym matching |
-| CLAUDE.md rules are ignored | Run `/context all` and check that the file is listed under Memory files |
+| `mesa_remember` is missing | Regenerate the Core settings with `--profile write` and restart the client. |
+| The client cannot connect to Core | Check that `mesa start` is still running in the first terminal. |
+| Search cannot find the note | Check the mutation status and search after it reaches `COMMITTED`. |
 
-More cases are in [MESA Lore troubleshooting](/docs/lore/troubleshooting/).
+For searchable session transcripts, see the [MESA Lore guide](/docs/lore/mcp-tools/).
 
 ## Claude Code memory questions
 
-**Does Claude Code remember previous sessions?**
-: Each session starts fresh, but CLAUDE.md and auto memory can carry selected knowledge across sessions. They do not make every past message searchable.
+**Which profile saves notes?**
+: Use the `write` profile in this example. The default `read` profile can search saved notes.
 
-**Should I put everything in CLAUDE.md?**
-: No. It loads into each session, so keep it concise and limited to information that is useful every time.
+**Where do the tools appear?**
+: Add the generated MESA settings to the local MCP configuration that your session uses.
 
-**Does MESA Lore replace CLAUDE.md?**
-: No. Keep instructions in CLAUDE.md and use Lore to find earlier work.
+**Where is the API key stored?**
+: The key for the write profile lives in `$MESA_HOME/mcp-write.json`.
 
-**Does this send my transcripts to another service?**
-: MESA Lore makes no network calls. Claude Code still sends retrieved memory to its model provider as context.
+**Where can I search past sessions?**
+: Use [MESA Lore](/docs/lore/mcp-tools/) to search transcripts.
 
 ## Sources
 
 1. [Claude Code Docs · How Claude remembers your project](https://code.claude.com/docs/en/memory)
 2. [MESA Lore on GitHub](https://github.com/Yasou13/MESA_Lore)
+3. [MESA Core v0.11.0 · MCP](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md)
 

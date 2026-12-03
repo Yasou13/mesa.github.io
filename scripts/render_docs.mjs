@@ -249,7 +249,7 @@ export function renderMcpGuide(language = 'en', {base = './', headerHtml, body})
   const isTr = language === 'tr';
   const headings = [
     {id: 'integration-paths', title: isTr ? 'Entegrasyon yolları' : 'Integration paths', level: 2},
-    {id: 'bridge-tools', title: isTr ? 'V4 stdio araçları' : 'V4 stdio tools', level: 2},
+    {id: 'stdio-tools', title: isTr ? 'MCP profilleri' : 'MCP profiles', level: 2},
     {id: 'boundary-notes', title: isTr ? 'Sınırlar ve güvenlik' : 'Boundaries & security', level: 2}
   ];
   const content = `<article class="docs-article docs-mcp-content" data-doc-copy-content>${body.replace(/<h1>([\s\S]*?)<\/h1>/, (_, title) => `<div class="docs-title-row"><h1>${title}</h1>${docsCopyButton(isTr)}</div>`)}</article>`;

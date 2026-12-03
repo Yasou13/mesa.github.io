@@ -116,27 +116,27 @@ function validateMediaData() {
 validateMediaData();
 
 const docs = {
-  readme: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/README.md`,
-  gettingStarted: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md`,
-  architecture: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/architecture-v4.md`,
-  concepts: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/concepts-and-ingestion.md`,
-  configuration: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/configuration.md`,
-  retrieval: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/retrieval-and-graph.md`,
-  api: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/api-reference.md`,
-  cli: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/api-reference.md#cli-commands`,
-  mcp: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/README_MCP.md`,
-  installation: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/getting-started.md#installation`,
-  migration: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/RUNBOOK.md#upgrade-v080`,
-  releaseNotes: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/release-notes-0.10.0.md`,
-  releasePolicy: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/release.md`,
-  rebuild: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/v4-rebuild-runbook.md`,
-  security: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/SECURITY.md`,
-  troubleshooting: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/RUNBOOK.md#troubleshooting`,
-  limitations: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/architecture-v4.md#limitations`,
-  contributing: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/CONTRIBUTING.md`,
-  openapi: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/reference/openapi.json`,
-  retrievalFixture: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/tests/test_v4_independent_retrieval_audit.py`,
-  retrievalAudit: `${repos.core}/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/docs/testing.md`,
+  readme: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README.md`,
+  gettingStarted: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/getting-started.md`,
+  architecture: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/architecture-v4.md`,
+  concepts: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/concepts-and-ingestion.md`,
+  configuration: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/configuration.md`,
+  retrieval: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/retrieval-and-graph.md`,
+  api: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/api-reference.md`,
+  cli: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/api-reference.md#cli-commands`,
+  mcp: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md`,
+  installation: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/getting-started.md#installation`,
+  migration: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/RUNBOOK.md#upgrade-v080`,
+  releaseNotes: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/release-notes-0.11.0.md`,
+  releasePolicy: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/release.md`,
+  rebuild: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/v4-rebuild-runbook.md`,
+  security: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/SECURITY.md`,
+  troubleshooting: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/RUNBOOK.md#troubleshooting`,
+  limitations: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/architecture-v4.md#limitations`,
+  contributing: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/CONTRIBUTING.md`,
+  openapi: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/reference/openapi.json`,
+  retrievalFixture: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/tests/test_v4_independent_retrieval_audit.py`,
+  retrievalAudit: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/testing.md`,
   certificationAudit: `${repos.certification}/blob/3b7562cb65800cde27877dc3a7cd505a70822bf8/reports/profile-b-comprehensive-repair/FINAL_AUDIT_AND_REPAIR_REPORT.md`,
   dataGuide: `${repos.data}/blob/main/docs/KULLANIM_KILAVUZU.md`,
   lawStatus: `${repos.law}/blob/b791be27a5d9d2e0306057529f6a5dce222673a4/docs/mvp-final-verification.md`
@@ -255,7 +255,7 @@ function footer() {
   const link = (path, label) => `<a href="${route(path)}">${label}</a>`;
   return `
     <footer class="site-footer">
-      <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>v${project.version}</span> · <span>${chrome(project.maturity, 'Alfa')}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
+      <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>${project.maturity}</span> · <span>${chrome('Not certified for production', 'Üretim için sertifikalandırılmadı')}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
         <div class="footer-actions"><a class="footer-pill" href="${repos.core}" target="_blank" rel="noopener noreferrer">${navigationIcon('github')}<span>GitHub</span></a><a class="footer-pill" href="${route('early-access/')}">${chrome('Early access', 'Erken erişim')}</a></div></div>
       <div class="footer-groups">
         ${group(chrome('Product', 'Ürün'), [link('how-it-works/', chrome('How it works', 'Nasıl çalışır')), link('architecture/', chrome('Architecture', 'Mimari')), link('ecosystem/', chrome('Ecosystem', 'Ekosistem')), link('#use-cases', chrome('Use cases', 'Kullanım alanları')), link('lore/', 'MESA Lore'), link('law/', 'MESA Law'), link('data/', 'MESA Data'), link('benchmark/', 'Benchmark')])}
@@ -272,7 +272,7 @@ function footer() {
 function statusStrip() {
   return `<section class="status-strip" aria-label="Current project status">
       <div><small>CORE LINE</small><strong>v${project.version} / ${project.runtime}</strong></div>
-      <div><small>MATURITY</small><strong>${chrome(project.maturity, 'Alfa')}</strong></div>
+      <div><small>MATURITY</small><strong>${project.maturity}</strong></div>
       <div><small>FINAL MVP CERTIFICATION</small><strong>${project.certification}</strong></div>
       <div><small>PRODUCTION</small><strong class="status-no-go">${project.production}</strong></div>
     </section>`;
@@ -690,7 +690,7 @@ function aboutPage() {
       <div class="development-note">
         <div>
           <p class="eyebrow">CURRENT STATUS</p>
-          <strong>${chrome(`Core v${project.version} · ${project.maturity}`, `Core v${project.version} · Alfa`)}</strong>
+          <strong>${project.maturity}</strong>
           <p>Certification is ${project.certification.toLowerCase()}; production remains ${project.production}.</p>
         </div>
         ${cta('Review status and limits', route('status/'), 'secondary')}
@@ -722,8 +722,8 @@ function mcpPage() {
         <article>
           <p class="eyebrow">DIRECT V4 · LOCAL</p>
           <h2>Direct stdio server</h2>
-          <p>${chrome('Run mesa start, then mesa mcp config codex to print the private client configuration. Tool approvals come from the MCP client and the API key sets the access scope.', 'Önce mesa start, sonra gizli istemci yapılandırmasını yazdırmak için mesa mcp config codex çalıştırın. Araç onaylarını istemci yönetir, erişim kapsamını API anahtarı belirler.')}</p>
-          <div class="tag-row"><span>stdio</span><span>HTTP API</span><span>project scope</span></div>
+          <p>${chrome('Run mesa start, then mesa mcp config &lt;client&gt; --profile &lt;profile&gt; to print settings. Choose codex or claude-code.', 'Önce mesa start, ardından mesa mcp config &lt;client&gt; --profile &lt;profile&gt; çalıştırın. İstemci olarak codex veya claude-code seçin.')}</p>
+          <div class="tag-row"><span>stdio</span><span>HTTP API</span><span>read · write · admin</span></div>
         </article>
         <article class="highlight">
           <p class="eyebrow">CURRENT V4 PATH</p>
@@ -735,21 +735,21 @@ function mcpPage() {
 
       <p class="docs-lore-note">${hubText('This page covers MESA Core. To search past Claude Code or Codex sessions, use <a href="' + route('docs/lore/mcp-tools/') + '">MESA Lore</a>, a separate local MCP memory server.', 'Bu sayfa MESA Core içindir. Geçmiş Claude Code veya Codex oturumlarını aramak için ayrı bir yerel MCP hafıza sunucusu olan <a href="' + route('docs/lore/mcp-tools/') + '">MESA Lore</a>’u kullanın.')}</p>
 
-      <section id="bridge-tools" class="tool-section">
+      <section id="stdio-tools" class="tool-section">
         <div class="section-heading">
           <div>
             <p class="eyebrow">${chrome('V4 STDIO TOOLS', 'V4 STDIO ARAÇLARI')}</p>
-            <h2>${chrome('Search and answer', 'Arayın, yanıt alın')}<br><em>${chrome('with source evidence.', 've kaynağı görün.')}</em></h2>
+            <h2>${chrome('MCP profiles', 'MCP profilleri')}<br><em>${chrome('and their tools.', 've araçları.')}</em></h2>
           </div>
-          <p>${chrome('Recall works with models off. Ask and summarize use the server’s configured chat model.', 'Modeller kapalıyken arama çalışır. Yanıt ve özet sunucuda ayarlanan sohbet modelini kullanır.')}</p>
+          <p>${chrome('The 9 / 11 / 15 counts cover base tools. Without a configured language model, ask and summarize are hidden.', '9 / 11 / 15 sayıları temel araçları gösterir. Dil modeli ayarlanmadığında soru ve özet araçları gizlenir.')}</p>
         </div>
         <div class="tool-list">
-          <div><code>mesa_health</code><span>${chrome('Check API health and capabilities', 'API sağlığını ve yeteneklerini denetleyin')}</span></div>
-          <div><code>mesa_recall</code><span>${chrome('Search authorized passages', 'Yetkili pasajlarda arayın')}</span></div>
+          <div><code>read · 9</code><span>Default profile. mesa_health, mesa_list_datasets, mesa_list_documents, mesa_get_document, mesa_recall.</span></div>
+          <div><code>read</code><span>mesa_read_text, mesa_read_passages, mesa_get_context, mesa_get_mutation_status.</span></div>
+          <div><code>write · 11</code><span>All read tools plus mesa_remember, mesa_improve.</span></div>
+          <div><code>admin · 15</code><span>All write tools plus mesa_forget, mesa_rollback, mesa_replay, mesa_create_dataset.</span></div>
           <div><code>mesa_ask</code><span>${chrome('Answer with citations', 'Atıflı yanıt alın')}</span></div>
           <div><code>mesa_summarize</code><span>${chrome('Summarize one document revision', 'Tek belge revizyonunu özetleyin')}</span></div>
-          <div><code>mesa_remember</code><span>${chrome('Store document memory', 'Belgeyi hafızaya kaydedin')}</span></div>
-          <div><code>mesa_forget</code><span>${chrome('Purge a document from the catalog', 'Belgeyi katalogdan kalıcı olarak silin')}</span></div>
         </div>
       </section>
 
@@ -757,8 +757,8 @@ function mcpPage() {
         <p class="eyebrow">BOUNDARY NOTES</p>
         <ul class="check-list">
           <li>stdout is reserved for MCP JSON-RPC; logs go to stderr</li>
-          <li>${chrome('Keep the API key in the generated snippet private', 'Üretilen yapılandırmadaki API anahtarını gizli saklayın')}</li>
-          <li>${chrome('The server checks the API key’s grants on each call', 'Sunucu her çağrıda API anahtarının yetkilerini denetler')}</li>
+          <li>${chrome('Each profile has its own key in MESA_HOME/mcp-&lt;profile&gt;.json. The printed settings contain no key.', 'Her profilin anahtarı MESA_HOME/mcp-&lt;profile&gt;.json dosyasında saklanır. Üretilen ayarlarda anahtar bulunmaz.')}</li>
+          <li>${chrome('Core checks key grants on each call. Purge and rollback are subject to client approval and, by default, MESA confirmation via MCP elicitation. Set MESA_MCP_CONFIRM_DESTRUCTIVE to false to skip the MESA prompt.', 'Core her çağrıda anahtarın yetkilerini denetler. Kalıcı silme ve geri alma, istemci onayına ve varsayılan olarak MESA’nın MCP üzerinden sorduğu ek onaya tabidir. MESA onayını atlamak için MESA_MCP_CONFIRM_DESTRUCTIVE ayarını false yapın.')}</li>
         </ul>
       </section>
 `;
@@ -779,11 +779,11 @@ function statusPage() {
       <section class="section status-timeline">
         <article>
           <span>CORE</span>
-          <h2>${chrome(project.maturity, 'Alfa')}</h2>
-          <p>MESA package line v${project.version}. Production remains ${project.production} pending production qualification.</p>
+          <h2>${project.maturity}</h2>
+          <p>Core 0.11.0 is not certified for production.</p>
           ${external(docs.architecture, 'Canonical architecture')}
           ${external(docs.releaseNotes, chrome('Core release notes', 'Core sürüm notları'))}
-          <p>${chrome(`Published on PyPI on 29 November 2026. Install mesa-memory==${project.version}.`, `29 Kasım 2026’da PyPI’da yayımlandı. mesa-memory==${project.version} kurun.`)}</p>
+          <p>${chrome(`Install mesa-memory==${project.version}.`, `mesa-memory==${project.version} kurun.`)}</p>
           ${external(`${repos.core}/tree/v${project.version}`, chrome('Official Core tag', 'Resmî Core etiketi'))}
         </article>
         <article>

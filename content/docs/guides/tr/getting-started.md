@@ -8,7 +8,7 @@ Yeni bir çalışma klasöründe şu komutları çalıştırın:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install mesa-memory==0.10.0
+.\.venv\Scripts\python.exe -m pip install mesa-memory==0.11.0
 .\.venv\Scripts\mesa.exe start
 ```
 
@@ -26,16 +26,16 @@ Kalan örnekler Linux veya macOS’ta Bash kullanır.
 
 Python kurulumunu kullanmayacaksanız [Docker kurulumunu](https://docs.docker.com/get-started/get-docker/) tamamlayıp [Docker ile kurulum bölümüne](#docker-ile-kurulum) geçin.
 
-## v0.10.0 sürümünü kurun
+## v0.11.0 sürümünü kurun
 
 Yeni bir çalışma klasöründe bu komutları çalıştırın. Sanal ortam, MESA paketlerini diğer Python projelerinizden ayırır.
 
-v0.10.0 paketi PyPI’da yayımlandı; komut doğrulanan bu sürümü sabitler. [Kurulum ve eklere](docs/core/installation/) bakın.
+v0.11.0 paketi PyPI’da yayımlandı; komut doğrulanan bu sürümü sabitler. [Kurulum ve eklere](docs/core/installation/) bakın.
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.10.0
+python -m pip install mesa-memory==0.11.0
 mesa --help
 ```
 
@@ -61,7 +61,7 @@ Terminal 2’yi aynı çalışma klasöründe açıp sanal ortamı etkinleştiri
 . .venv/bin/activate
 ```
 
-UTF-8 örnek belgeyi oluşturun. Alındıyı bir sonraki adım için `receipt.json` dosyasına kaydedin:
+Aşağıdaki UTF-8 örneğini oluşturup alındıyı kaydedin. CSV, XLSX, DOCX, UYAP UDF, Markdown ve metni çıkarılabilen PDF de yüklenebilir. Metni çıkarılamayan PDF için açık bir hata döner. MESA yüklenen özgün dosyaları varsayılan olarak saklar. [Saklanan özgün dosyayı indirin](docs/core/api-reference/#guide-yukleyin-durumu-izleyin-ve-pasaji-okuyun).
 
 ```bash
 printf '%s\n' 'Atlas arşivi hafta içi 09:00 saatinde açılır.' > archive-tr.txt
@@ -132,7 +132,7 @@ Core v0.9.5 kaydından gerçek CLI çıktısı:
 Bu yol için Git, Docker Engine/Desktop ve Compose gerekir. Sabitlenmiş kaynak sürümünü açın:
 
 ```bash
-git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
+git clone --branch v0.11.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
 docker compose -f docker-compose.v4.yml up --build -d
 docker compose -f docker-compose.v4.yml exec mesa-v4 mesa status
@@ -153,10 +153,10 @@ Konteyner kabuğunda sanal ortam etkinleştirme adımını atlayın; örnek dosy
 İlk aramanız başarılı olduktan sonra [Python SDK örneklerine](docs/core/examples/) veya [MCP rehberine](docs/mcp/) geçin. MCP ayarını üretmek için:
 
 ```bash
-mesa mcp config codex
+mesa mcp config codex --profile read
 ```
 
-Çıktı yerel API anahtarını içerir; paylaşmayın. MESA bağlam metnini döndürür, son yanıtı uygulamanız ve onun modeli üretir.
+MESA, profilin API anahtarını ayrı bir kimlik bilgisi dosyasında saklar. Gerekli kapsam izinlerine sahip salt okunur anahtarla arama yapılabilir ve sohbet modeli ayarlandığında soru sorulabilir.
 
 ## İsteğe bağlı modelleri açın
 

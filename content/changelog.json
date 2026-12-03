@@ -1,6 +1,57 @@
 {
-  "sourceCommit": "8e8de69e556d7b902f23fab0e16727d750f456ef",
+  "sourceCommit": "947ad5349df9225ec2ca21cd41157ce04270ce86",
   "releases": [
+    {
+      "version": "0.11.0",
+      "date": "2026-12-04",
+      "sourceDate": "2026-12-01",
+      "anchor": "0110---2026-12-01",
+      "summary": {
+        "en": "MESA adds scoped MCP profiles, CSV uploads and original-file downloads. Search citations can be traced to the exact revision and file location.",
+        "tr": "MESA kapsamlı MCP profilleri, CSV yükleme ve özgün dosya indirmeyi ekliyor. Arama atıfları belgenin ilgili revizyonuna ve konumuna kadar izlenebiliyor."
+      },
+      "new": [
+        {
+          "en": "MCP defaults to read. Write adds memory creation and correction. Admin adds purge, rollback, replay and dataset creation.",
+          "tr": "MCP varsayılan olarak read profilini kullanır. write, hafızaya kayıt ekleme ve düzeltme yetkisi sağlar. admin, kalıcı silme, geri alma, yeniden oynatma ve veri kümesi oluşturmayı ekler."
+        },
+        {
+          "en": "MCP can list datasets and documents, look up revisions, read cited text and batches of passages, and check mutation status.",
+          "tr": "MCP veri kümelerini ve belgeleri listeleyebilir, revizyonları inceleyebilir, atıflı metni ve pasaj gruplarını okuyabilir ve değişiklik durumunu denetleyebilir."
+        },
+        {
+          "en": "Core keeps uploaded originals by default. Authorized readers can download a retained original and see PDF page or spreadsheet row locations in text ranges.",
+          "tr": "Core yüklenen özgün dosyaları varsayılan olarak saklar. Yetkili okuyucular saklanan dosyayı indirebilir ve metin aralıklarında PDF sayfası veya tablo satırı konumlarını görebilir."
+        }
+      ],
+      "improved": [
+        {
+          "en": "Reader keys can search, get context, read text and ask with the required scope permissions. Ask and summarize require a configured language model.",
+          "tr": "Gerekli kapsam izinlerine sahip okuyucu anahtarları arama yapabilir, bağlam alabilir, metin okuyabilir ve soru sorabilir. Soru ve özet için dil modeli ayarlanmalıdır."
+        },
+        {
+          "en": "CSV keeps headers with row groups. PDFs with no extractable text are rejected with a clear error.",
+          "tr": "CSV’de sütun başlıkları satır gruplarıyla korunur. Metni çıkarılamayan PDF’ler açıklayıcı bir hatayla reddedilir."
+        }
+      ],
+      "fixed": [
+        {
+          "en": "SDK uploads rewind files before retrying. Queue saturation returns Retry-After, and answers and summaries report safe provider error codes.",
+          "tr": "SDK yüklemeleri yeniden denemeden önce dosyanın başına döner. Kuyruk dolduğunda Retry-After, yanıt ve özetlerde ise güvenli sağlayıcı hata kodları döner."
+        }
+      ],
+      "upgrade": [
+        {
+          "en": "Back up MESA home and storage. Startup upgrades the store automatically. Older uploads remain readable as text and have no downloadable original.",
+          "tr": "MESA ana dizinini ve depoyu yedekleyin. Depo başlangıçta otomatik yükseltilir. Eski yüklemeler metin olarak okunabilir, özgün dosyaları indirilemez."
+        },
+        {
+          "en": "Run mesa mcp config <client> again. For memory writes choose --profile write. Generated settings contain no key.",
+          "tr": "mesa mcp config <client> komutunu yeniden çalıştırın. Hafızaya yazmak için --profile write seçin. Üretilen ayarlar anahtar içermez."
+        }
+      ],
+      "notes": "docs/core/release-notes/"
+    },
     {
       "version": "0.10.0",
       "date": "2026-11-29",

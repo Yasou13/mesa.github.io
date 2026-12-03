@@ -30,11 +30,11 @@ with MesaV4Client("http://127.0.0.1:18080", api_key=os.environ["MESA_API_KEY"]) 
 
 ## Kaynağı ve işlem kimliğini koruyun
 
-Erişim kapsamını istemcinin gönderdiği ek bilgilerden çıkarmayın. Kaynağın tam metnini ve `source_ref` değerini koruyun. Tekrar denemelerde aynı yineleme anahtarını kullanın. v0.10.0’te senkron ve asenkron V4 ekleme yöntemleri isteğe bağlı `legal_identity` kabul eder; durum varsayılan olarak iki saniyede bir sorgulanır. HTTP istemcisini kapatmakla sunucudaki oturumu bitirmek farklı işlemlerdir. Zaman aşımından sonra yeniden denemeden önce işlemin durumuna bakın. Birden fazla parçadan oluşan sürümler için [veri alımı](docs/core/concepts-and-ingestion/), izinler için [güvenlik](docs/core/security/) rehberini okuyun.
+Erişim kapsamını istemcinin gönderdiği ek bilgilerden çıkarmayın. Kaynağın tam metnini ve `source_ref` değerini koruyun. Tekrar denemelerde aynı yineleme anahtarını kullanın. v0.11.0’da senkron ve asenkron V4 ekleme yöntemleri isteğe bağlı `legal_identity` kabul eder; durum varsayılan olarak iki saniyede bir sorgulanır. HTTP istemcisini kapatmakla sunucudaki oturumu bitirmek farklı işlemlerdir. Zaman aşımından sonra yeniden denemeden önce işlemin durumuna bakın. Birden fazla parçadan oluşan sürümler için [veri alımı](docs/core/concepts-and-ingestion/), izinler için [güvenlik](docs/core/security/) rehberini okuyun.
 
 ## Etkinleşmeyi bekleme ve kaynakla silme
 
-`mesa add` varsayılan olarak ACTIVE durumunu bekler. Etiketli v0.10.0 SDK’sında `Mesa.add` varsayılanı `wait=False` değeridir; ACTIVE durumunu beklemek için açıkça `wait=True` verin. Kabulden hemen sonra dönmek için `mesa add document.txt --source file://document.txt --no-wait` veya `Mesa.add(..., wait=False)` kullanın. Terminal parça hatası, mutation ID, durum ve hata sınıfıyla erken bildirilir. `RETRY_PENDING` terminal durum değildir.
+`mesa add` varsayılan olarak ACTIVE durumunu bekler. Etiketli v0.11.0 SDK’sında `Mesa.add` varsayılanı `wait=False` değeridir; ACTIVE durumunu beklemek için açıkça `wait=True` verin. Kabulden hemen sonra dönmek için `mesa add document.txt --source file://document.txt --no-wait` veya `Mesa.add(..., wait=False)` kullanın. Terminal parça hatası, mutation ID, durum ve hata sınıfıyla erken bildirilir. `RETRY_PENDING` terminal durum değildir.
 
 ```bash
 mesa delete --source file://document.txt
@@ -55,3 +55,8 @@ Kimlikle silme korunur. Silme yine sahiplik kapsamını ve purge izinlerini gere
 ## SDK ile soru sorun veya özet alın
 
 Sohbet modeli ayarlandıktan sonra `Mesa.ask(question)` veya `Mesa.summarize(document_id)` kullanın. Uygulamanızın kendi modeline `mesa_client.get_openai_tools()` verip araç çağrılarını SDK ile çalıştırabilirsiniz. [API rehberine](docs/core/api-reference/) bakın.
+
+
+## Özgün dosyayı indirin ve oturumsuz bağlam alın
+
+`Mesa.get_document_original(document_id, revision_id=...)`, saklanan özgün dosyayı ve üstverisini döndürür. `session_id` vermeden `MesaV4Client.get_context(tenant_id=..., workspace_id=..., dataset_ids=[...], query=...)` çağrısını kullanın. İstek `POST /v4/memory/context` üzerinden kapsamlı kanıtı atıflarıyla getirir. İki yöntem de `AsyncMesaV4Client` sınıfında kullanılabilir.

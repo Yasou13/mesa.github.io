@@ -10,14 +10,16 @@ Sürümlü hafıza, sağlık ve ölçüm isteklerinde `X-API-Key` gerekir. Dış
 |---|---|---|
 | GET | `/v4/capability` | Kullanılabilir özellikler ve yeniden oluşturma sınırları |
 | POST / GET | `/v4/catalog/workspaces` | Çalışma alanı kataloğu |
-| POST / GET | `/v4/catalog/datasets` | Veri kümesi kataloğu |
+| POST / GET | `/v4/catalog/datasets` | Veri kümesi kataloğu · `document_count`, `not_ready_count` |
 | POST / GET | `/v4/catalog/documents` | Belge kataloğu |
 | POST / GET | `/v4/catalog/revisions` | Değiştirilemeyen belge sürümleri |
 | POST | `/v4/catalog/source-chunks` | Tam kaynak parçaları |
 | POST | `/v4/sessions/start` | Oturumun erişebileceği veri kümelerini belirleme |
 | POST | `/v4/memory/insert` | Değişiklik isteğini kalıcı kayda alma (202) |
 | POST | `/v4/documents` | Tam belgeyi kayıpsız parçalama, tekrar tespiti ve sürüm takibiyle alma (202) |
+| GET | `/v4/documents/{document_id}/original` | Saklanan özgün dosyayı indir |
 | POST | `/v4/memory/search` | Erişim izinlerine göre hibrit arama |
+| POST | `/v4/memory/context` | Oturumsuz, atıflı bağlam |
 | GET | `/v4/mutations/{mutation_id}` | İşleme durumunu izleme |
 | POST | `/v4/mutations/{mutation_id}/replay` | Yetkili yeniden yürütme |
 | POST | `/v4/mutations/{mutation_id}/rollback` | Kaynağın sahiplik bağını geri alma |
@@ -32,6 +34,8 @@ HTTP 202 yalnızca isteğin kabul edildiğini bildirir. Başarılı bir yazma `C
 
 `POST /v4/documents`; `dataset_id`, `document_id`, `title`, `source_ref`, `content` ve isteğe bağlı `metadata` alır. Kapsam için `session_id` veya `tenant_id` ile `workspace_id` gönderin. Yanıt `revision_id`, `revision_number`, `chunk_count`, `mutation_ids` ve `duplicate` içerir. Her mutasyon için COMMITTED bekleyin. Aynı ACTIVE içerik kimliklerini yeniden kullanır; değişen içerik yeni sürüm oluşturur. Sınır 5.000.000 UTF-8 bayttır; boş metin 422 döndürür ve silinmiş belge kimliği yeniden kullanılamaz. `Mesa().add()` bu uç noktayı kullanır.
 
+Kuyruk dolduğunda HTTP 503 `queue_over_capacity` ve `Retry-After` başlığı döner. Soru ve özet uç noktaları 503 ile `provider_busy`, `provider_quota`, `provider_auth` veya `provider_unreachable` döndürebilir. Bekleme süresi biliniyorsa yanıtta `Retry-After` ve `retry_after` bulunabilir.
+
 ## Yükleyin, durumu izleyin ve pasajı okuyun
 
 Dosya için çok parçalı form verisiyle `POST /v4/documents/upload`, JSON metni için `POST /v4/documents` kullanın. İkisi de HTTP 202 kabul kaydı döndürür. Her revizyonun aşaması, parça sayıları ve varsa hata mesajı için `GET /v4/documents/{document_id}` kullanın. `GET /v4/documents/{document_id}/text` etkin revizyonu açar. Önceki bir revizyon için `revision_id`, arama atfındaki karakter aralığı için `start` ve `end` gönderin. İki GET uç noktası da üst alan, çalışma alanı ve veri kümesi kimliklerini ve veri kümesinde okuma yetkisini ister.
@@ -43,6 +47,10 @@ Oturumsuz alım ve arama için üst alan, çalışma alanı ve veri kümesi kaps
 [`mesa setup`](docs/core/configuration/) ile sohbet modeli ayarlayın. `POST /v4/ask`, bir soru ve yetkili oturum ya da veri kümesi kapsamı alır. Atıflı yanıt döndürür, kanıt yetersizse `not_found: true` verir. `POST /v4/documents/{document_id}/summary` varsayılan olarak etkin revizyonu özetler. Başka bir revizyon için `revision_id` gönderin.
 
 MESA API anahtarını Bearer belirteci veya `X-API-Key` olarak `POST /v1/chat/completions` adresine gönderin. `model` alanını `mesa` veya `mesa:<tenant>/<workspace>/<dataset>` olarak ayarlayın. Uç nokta son metin içeren kullanıcı mesajını yanıtlar ve numaralı atıflar ile `mesa_citations` döndürür. `stream: true` seçilirse tamamlanmış yanıt tek bir SSE parçasında, ardından `[DONE]` gönderilir. Sohbet modeli ayarlanmamışsa bu üç uç nokta HTTP 409 döndürür.
+
+`GET /v4/documents/{document_id}/original`, etkin revizyonun veya istenen `revision_id` değerinin saklanan özgün dosyasını indirir. Sorguda `tenant_id`, `workspace_id` ve `dataset_id`, anahtarda veri kümesi için `READER` yetkisi gerekir. Özgün dosya yoksa ya da belge veya revizyon bilinmiyorsa HTTP 404 döner. Metin okumalarında `locations` alanı karakter aralıklarını ve varsa PDF sayfası veya tablo sayfası ve satır aralıklarını verir. Veri kümesi listeleri `document_count` ve `not_ready_count` alanlarını döndürür.
+
+Oturumsuz bağlam için `POST /v4/memory/context` isteğine `tenant_id`, `workspace_id`, `dataset_ids` ve `query` ekleyin. Okuyucu mevcut kapsamda arama yapabilir, bağlam alabilir ve soru sorabilir. Kapsam izinleri uygulanır. Soru sormak için sohbet modeli de ayarlanmalıdır.
 
 ## Modelinize arama araçları verin
 

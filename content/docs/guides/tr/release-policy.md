@@ -1,6 +1,6 @@
 ## Yayın ve üretim doğrulaması
 
-Bu rehberler Core v0.10.0 sürümünü, `8e8de69e556d7b902f23fab0e16727d750f456ef` etiket commit’ini izler. Sürüm PyPI’da yayımlandı. Core v0.10.0 bir alfa sürümüdür. Üretim onayı hâlâ NO-GO.
+Bu rehberler Core v0.11.0 sürümünü, `947ad5349df9225ec2ca21cd41157ce04270ce86` etiket commit’ini izler. Sürüm PyPI’da yayımlandı. MVP (0.11.0) üretim için sertifikalandırılmadı.
 
 ## Yayınlar CI sonucunu bekler
 

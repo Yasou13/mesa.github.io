@@ -8,7 +8,7 @@ In a new working folder, run:
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install mesa-memory==0.10.0
+.\.venv\Scripts\python.exe -m pip install mesa-memory==0.11.0
 .\.venv\Scripts\mesa.exe start
 ```
 
@@ -26,16 +26,16 @@ The remaining examples use Bash on Linux or macOS.
 
 If you prefer containers, [install Docker](https://docs.docker.com/get-started/get-docker/) and skip to [Docker setup](#docker-setup).
 
-## Install v0.10.0
+## Install v0.11.0
 
 Run these commands in a new working directory. The virtual environment keeps MESA packages separate from your other Python projects.
 
-The v0.10.0 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).
+The v0.11.0 package is published on PyPI; the command pins that verified version. See [installation and extras](docs/core/installation/#guide-package-index-and-optional-extras).
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install mesa-memory==0.10.0
+python -m pip install mesa-memory==0.11.0
 mesa --help
 ```
 
@@ -61,7 +61,7 @@ Open Terminal 2 in the same working directory and activate the environment:
 . .venv/bin/activate
 ```
 
-Create the UTF-8 sample document. Save its receipt in `receipt.json` for the next step:
+Create the UTF-8 sample below and save its receipt. MESA also accepts CSV, XLSX, DOCX, UYAP UDF, Markdown and PDFs with extractable text. A textless PDF returns a clear error. MESA keeps uploaded originals by default. [Download a retained original](docs/core/api-reference/#guide-upload-check-status-and-read-a-passage).
 
 ```bash
 printf '%s\n' 'The Atlas archive opens at 09:00 on weekdays.' > archive-en.txt
@@ -132,7 +132,7 @@ Core v0.9.5 recorded CLI output:
 This path needs Git, Docker Engine/Desktop and Compose. Open the pinned source release:
 
 ```bash
-git clone --branch v0.10.0 --depth 1 https://github.com/Yasou13/MESA.git
+git clone --branch v0.11.0 --depth 1 https://github.com/Yasou13/MESA.git
 cd MESA
 docker compose -f docker-compose.v4.yml up --build -d
 docker compose -f docker-compose.v4.yml exec mesa-v4 mesa status
@@ -153,10 +153,10 @@ Skip virtual-environment activation in this shell. Create the sample file, then 
 After your first successful search, open the [Python SDK examples](docs/core/examples/) or [MCP guide](docs/mcp/). Generate MCP settings with:
 
 ```bash
-mesa mcp config codex
+mesa mcp config codex --profile read
 ```
 
-The output contains your local API key; keep it private. Search returns evidence. Configure a chat model if you want MESA to answer or summarize.
+MESA keeps the profile’s API key in a separate credential file. A read-only key with the required scope grants can search and, with a configured chat model, ask questions.
 
 ## Enable optional models
 

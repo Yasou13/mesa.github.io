@@ -30,4 +30,6 @@ Değişen bir belgenin (değiştirilen bir kanun, güncellenen bir politika) her
 
 ## Desteklenen dosyalar
 
-Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, UTF-8 düz metin veya Markdown için `mesa add FILE`, SDK’daki `add_file` veya `POST /v4/documents/upload` kullanın. Dosya sınırı 50 MB, çıkarılan metin sınırı 5.000.000 UTF-8 bayttır. Revizyonun ilerleyişini [belge durumu uç noktasından](docs/core/api-reference/) izleyin.
+Metin katmanlı PDF, DOCX, UYAP UDF, XLSX, CSV, UTF-8 düz metin veya Markdown için `mesa add FILE`, SDK’daki `add_file` veya `POST /v4/documents/upload` kullanın. Dosya sınırı 50 MB, çıkarılan metin sınırı 5.000.000 UTF-8 bayttır. Revizyonun ilerleyişini [belge durumu uç noktasından](docs/core/api-reference/) izleyin.
+
+Core yüklenen özgün dosyaları varsayılan olarak saklar. Okuyucular revizyona göre saklanan dosyaları indirebilir. Metni çıkarılamayan PDF’ler HTTP 422 döndürür. [Dosya API’sine](docs/core/api-reference/) bakın.

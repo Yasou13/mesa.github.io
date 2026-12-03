@@ -10,7 +10,7 @@ const paragraph = (en, tr) => `<p>${t(en, tr)}</p>`;
 const title = (en, tr) => `<h2>${t(en, tr)}</h2>`;
 const eyebrow = (en, tr) => `<p class="eyebrow">${t(en, tr)}</p>`;
 const row = (name, en, tr) => `<article><h3>${name}</h3>${paragraph(en, tr)}</article>`;
-const source = 'https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/';
+const source = 'https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/';
 
 export function rankCalculator() {
   const lanes = [
@@ -163,7 +163,7 @@ k = 60 · vector = 8.0 · BM25 = 1.0 · assertion = 0.0 · rank starts at 1</cod
   </section>
 
   <section class="section">
-    ${title('v0.10.0 runtime and historical DEV evidence', 'v0.10.0 çalışma zamanı ve tarihsel DEV kanıtı')}
+    ${title('v0.11.0 runtime and historical DEV evidence', 'v0.11.0 çalışma zamanı ve tarihsel DEV kanıtı')}
     ${paragraph('Vector weight defaults to 8.0; use MESA_RRF_VECTOR_WEIGHT=1 for the previous setting. Zero removes a lane contribution. Optional BGE reranking is off by default, needs [ml] and adds rerank_score after fusion while preserving rrf_score and final_score.', 'Vektör ağırlığı varsayılanı 8.0’dır; önceki ayar için MESA_RRF_VECTOR_WEIGHT=1 kullanın. Sıfır, kanal katkısını kapatır. İsteğe bağlı BGE yeniden sıralama varsayılan kapalıdır; [ml] gerektirir ve rrf_score/final_score değerlerini koruyup birleştirme sonrasında rerank_score ekler.')}
     <a class="text-link" href="${route('docs/core/release-notes/')}">${t('Read the DEV matrix, CPU/GPU latency and limits →', 'DEV matrisi, CPU/GPU gecikmeleri ve sınırları okuyun →')}</a>
   </section>
@@ -196,7 +196,7 @@ export function documentationJourney(route) {
 
   return `
 <section class="section docs-reading-path">
-  <p class="eyebrow">CORE v0.10.0</p>
+  <p class="eyebrow">CORE v0.11.0</p>
   <h2>${t('Choose a path through the contracts.', 'Sözleşmeler arasında bir yol seçin.')}</h2>
   <ol>
     ${journeyItems.map(([href, en, tr, desc, trDesc]) => `
@@ -208,8 +208,8 @@ export function documentationJourney(route) {
     </li>`).join('')}
   </ol>
   ${paragraph(
-    'Core v0.10.0 is available on PyPI. Production qualification remains NO-GO.',
-    'Core v0.10.0 PyPI’da yayımlandı. Üretim yeterliliği NO-GO durumundadır.'
+    'Core v0.11.0 is available on PyPI. Production qualification remains NO-GO.',
+    'Core v0.11.0 PyPI’da yayımlandı. Üretim yeterliliği NO-GO durumundadır.'
   )}
 </section>`;
 }

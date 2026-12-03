@@ -1,6 +1,6 @@
-## v0.10.0 Colab not defteri
+## v0.11.0 Colab not defteri
 
-Güncel sürüm, Google Colab üzerinde GPU destekli Ollama denemeleri için `examples/colab_quickstart.ipynb` içerir. [Sürüme sabitlenmiş not defterini](https://github.com/Yasou13/MESA/blob/8e8de69e556d7b902f23fab0e16727d750f456ef/examples/colab_quickstart.ipynb) açın; çalıştırmadan önce kurulum ve indirmeleri inceleyin.
+Güncel sürüm, Google Colab üzerinde GPU destekli Ollama denemeleri için `examples/colab_quickstart.ipynb` içerir. [Sürüme sabitlenmiş not defterini](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/examples/colab_quickstart.ipynb) açın; çalıştırmadan önce kurulum ve indirmeleri inceleyin.
 
 ## Yerel çalışma veya not defteri seçin
 

@@ -23,7 +23,7 @@ URL redirects to this configured custom domain.
 - `scripts/check_site.py` — validates static content, metadata, links, anchors,
   assets, and legacy-brand absence
 - `scripts/build_endpoint_reference.py` — regenerates the HTTP endpoint reference
-  (`content/docs/guides/*/endpoints.md`) from the pinned `content/docs/openapi-0.10.0.json`
+  (`content/docs/guides/*/endpoints.md`) from the pinned `content/docs/openapi-0.11.0.json`
 - `content/docs/source-en/` — English copies of upstream docs that mix in Turkish;
   English doc pages show these in their source appendix
 - `content/glossary-terms.json` — short bilingual definitions on `/glossary/`
@@ -433,19 +433,21 @@ The current Core baseline is tag `v0.9.5`, commit `c725616364f3931249bd05a62676f
 
 `scripts/check_site.py` fails when a current page names a removed feature; its allowlist (history, removal notes, redirects and mirrored upstream source) is listed in the script. The benchmark page leads with MESA 0.9.5 on benchmark v2, imported from the run folder with `scripts/import_benchmark_release.py`; it ran on a Colab L4, so speed is shown with its GPU and is not compared with A100 runs. Claim sources are in `CLAIMS.md`.
 
-## Core v0.10.0 website refresh
+## Core v0.11.0 website refresh
 
-The current Core baseline is tag `v0.10.0`, commit `8e8de69e556d7b902f23fab0e16727d750f456ef`. The November 29 publication includes the unpublished 0.9.6 changes. Public installation and upgrade commands pin `mesa-memory==0.10.0`. The site labels Core v0.10.0 **Alpha** and retains its production qualification notice.
+The Core baseline is tag `v0.11.0`, commit `947ad5349df9225ec2ca21cd41157ce04270ce86`. Public installation and upgrade commands pin `mesa-memory==0.11.0`. Core is labelled **MVP (0.11.0)** and is not certified for production.
 
-Refresh the Core cache from a checkout containing the committed tag, copy the tagged OpenAPI snapshot, and generate both endpoint guides:
+Refresh the pinned Core cache and regenerate both endpoint guides:
 
 ```bash
 python3 scripts/sync_docs.py --source core=/path/to/MESA --fallback-cache
-git -C /path/to/MESA show v0.10.0:docs/reference/openapi.json > content/docs/openapi-0.10.0.json
+git -C /path/to/MESA show v0.11.0:docs/reference/openapi.json > content/docs/openapi-0.11.0.json
 python3 scripts/build_endpoint_reference.py
 ```
 
-The older OpenAPI snapshots and release notes are historical. The first-search recording is labelled v0.9.5. The maintained guides cover file uploads, scoped search and citations, answers and summaries, native setup, MCP and self-hosted Docker. See `CLAIMS.md` for source evidence.
+The first-search recording is labelled v0.9.5. Earlier OpenAPI snapshots and release notes remain historical.
+
+### Historical Core v0.10.0 benchmark import
 
 Import the benchmark using the three D119 evidence folders and the existing catalog importer:
 
@@ -456,4 +458,4 @@ python3 scripts/import_benchmark_release.py /path/to/mesa_bench/runs/20261127T22
   --answer-run /path/to/mesa_bench/runs/20261127T202301Z_e2e_r27_a3_l4_resume
 ```
 
-Then regenerate `dist/` and run the validation commands above. If a deployment uses `MESA_BENCHMARK_SHA256`, publish the reviewed new catalog through the existing benchmark report workflow before deploying the refreshed site.
+When updating the catalog, regenerate `dist/` and run the validation commands above. If a deployment uses `MESA_BENCHMARK_SHA256`, publish the reviewed new catalog through the existing benchmark report workflow before deploying the refreshed site.
