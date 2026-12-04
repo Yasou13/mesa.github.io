@@ -33,8 +33,10 @@ assert.match(report('0.9.2'), /href="\.\.\/\.\.\/\.\.\/benchmark\/0\.9\.2\/metri
 // The overview leads with the newest release (benchmark v2) and keeps the v1
 // releases as a separate block with their own comparison and reports.
 for (const language of ['en', 'tr']) {
-  const overview = benchmarkPage({ header: '', footer: '', language, base: '../', assetBase: '../', catalog });
+  const overview = benchmarkPage({ header: '', footer: '', language, base: '../', assetBase: '../', catalog, coreVersion: '0.11.0' });
   assert.match(overview, /BENCHMARK · MESA 0\.10\.0/);
+  assert.match(overview, language === 'en' ? /yet to be run on Core v0\.11\.0/ : /Core v0\.11\.0 üzerinde henüz çalıştırılmadı/);
+  assert.doesNotMatch(overview, /benchmark\/0\.11\.0\//);
   for (const id of ['latest', 'temporal', 'scale', 'answers']) assert.ok(overview.includes(`id="${id}"`));
   assert.match(overview, /Qwen3\.6-27B/);
   assert.doesNotMatch(overview, /citation_support/);

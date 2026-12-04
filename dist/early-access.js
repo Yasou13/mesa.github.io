@@ -15,7 +15,10 @@
   }
   async function initialize() {
     retry.hidden = true; fields.disabled = true; ready = false;
-    show(t('Checking the request form…', 'Talep formu hazırlanıyor…'));
+    show('');
+    const pending = setTimeout(() => {
+      show(t('Checking the request form…', 'Talep formu hazırlanıyor…'));
+    }, 500);
     try {
       if (!config || await rpc('early_access_available', {}) !== true) throw new Error('UNAVAILABLE');
       form.hidden = false; ready = true; fields.disabled = false;
@@ -23,6 +26,8 @@
     } catch {
       form.hidden = true; retry.hidden = !config;
       show(t('The form is temporarily unavailable. Please try again later. You can still use the quickstart.', 'Forma şu anda ulaşılamıyor. Lütfen daha sonra yeniden deneyin. Bu sırada hızlı başlangıç rehberini kullanabilirsiniz.'), true);
+    } finally {
+      clearTimeout(pending);
     }
   }
   retry.addEventListener('click', initialize);

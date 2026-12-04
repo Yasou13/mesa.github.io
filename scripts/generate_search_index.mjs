@@ -57,11 +57,12 @@ export function buildSearchIndex(benchmarkCatalog = JSON.parse(
       const repoTitleTr = repo.title?.tr || repoTitleEn;
 
       for (const page of repo.pages) {
+        const guide = guideByRoute.get(page.route);
+        const version = page.version || repo.version;
         for (const lang of ['en', 'tr']) {
           const title = page.title?.[lang] || page.title?.en;
-          const url = lang === 'tr' ? `tr/${page.route}` : page.route;
+          const url = lang === 'tr' ? `tr/${page.route}` : guide?.routeEn || page.route;
           const sectionTitle = lang === 'tr' ? `Docs · ${repoTitleTr}` : `Docs · ${repoTitleEn}`;
-          const guide = guideByRoute.get(page.route) || null;
           const guideContent = guide ? fs.readFileSync(path.join(repositoryRoot, `content/docs/guides/${lang}/${guide.id}.md`), 'utf8') : '';
 
           index.push({
@@ -71,8 +72,8 @@ export function buildSearchIndex(benchmarkCatalog = JSON.parse(
             section: sectionTitle,
             category: repoTitleEn,
             content: guideContent,
-            summary: lang === 'tr' ? `${title} · ${repoTitleTr} rehberi (${repo.version})` : `${title} · ${repoTitleEn} guide (${repo.version})`,
-            keywords: [repoKey, 'docs', repo.version, ...(page.headings ? page.headings.map(h => h.title) : [])],
+            summary: lang === 'tr' ? `${title} · ${repoTitleTr} rehberi (${version})` : `${title} · ${repoTitleEn} guide (${version})`,
+            keywords: [repoKey, 'docs', version, ...(page.headings ? page.headings.map(h => h.title) : [])],
             language: lang
           });
         }

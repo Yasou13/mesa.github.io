@@ -14,6 +14,7 @@ const labels = isTurkish
 
 toggle?.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
+  if (!open) closeGroups();
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? labels.close : labels.open);
 });
@@ -34,28 +35,46 @@ document.addEventListener('keydown', (event) => {
   toggle.focus();
 });
 
-// Navigation groups: hover/focus opens them without JavaScript; this adds click, Escape and arrow keys.
+// All desktop and mobile navigation inputs use the same open state.
 const navGroups = [...document.querySelectorAll('[data-nav-group]')];
+const hoverNav = matchMedia('(hover: hover) and (min-width: 1181px)');
+let hoverOpenedGroup = null;
+const setGroupOpen = (group, open) => {
+  if (!open && hoverOpenedGroup === group) hoverOpenedGroup = null;
+  group.classList.toggle('open', open);
+  group.querySelector('.nav-group__toggle')?.setAttribute('aria-expanded', String(open));
+};
 const closeGroups = (except) => navGroups.forEach((group) => {
-  if (group === except) return;
-  group.classList.remove('open');
-  group.querySelector('.nav-group__toggle')?.setAttribute('aria-expanded', 'false');
+  if (group !== except) setGroupOpen(group, false);
 });
 navGroups.forEach((group) => {
   const button = group.querySelector('.nav-group__toggle');
   const links = () => [...group.querySelectorAll('.nav-link')];
-  button?.addEventListener('click', () => {
-    const open = !group.classList.contains('open');
+  group.addEventListener('pointerenter', event => {
+    if (!hoverNav.matches || event.pointerType !== 'mouse') return;
     closeGroups(group);
-    group.classList.toggle('open', open);
-    button.setAttribute('aria-expanded', String(open));
+    if (group.classList.contains('open')) return;
+    setGroupOpen(group, true);
+    hoverOpenedGroup = group;
+  });
+  group.addEventListener('pointerleave', () => {
+    if (hoverOpenedGroup !== group) return;
+    hoverOpenedGroup = null;
+    if (!group.contains(document.activeElement)) setGroupOpen(group, false);
+  });
+  button?.addEventListener('click', () => {
+    const open = hoverOpenedGroup === group || !group.classList.contains('open');
+    hoverOpenedGroup = null;
+    closeGroups(group);
+    setGroupOpen(group, open);
   });
   button?.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowDown') return;
     event.preventDefault();
+    event.stopPropagation();
     closeGroups(group);
-    group.classList.add('open');
-    button.setAttribute('aria-expanded', 'true');
+    hoverOpenedGroup = null;
+    setGroupOpen(group, true);
     links()[0]?.focus();
   });
   group.addEventListener('keydown', (event) => {
@@ -71,14 +90,17 @@ navGroups.forEach((group) => {
     }
   });
   group.addEventListener('focusout', (event) => {
-    if (!group.contains(event.relatedTarget)) {
-      group.classList.remove('open');
-      button?.setAttribute('aria-expanded', 'false');
-    }
+    if (group.contains(event.relatedTarget)) return;
+    // Collapsing an inline panel here would move the next toggle before its click.
+    if (!hoverNav.matches && event.relatedTarget?.closest?.('.nav-group__toggle')) return;
+    setGroupOpen(group, false);
   });
 });
 document.addEventListener('click', (event) => {
   if (!event.target.closest('[data-nav-group]')) closeGroups();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeGroups();
 });
 
 // Highlighted-passage marks draw themselves once they scroll into view.

@@ -21,7 +21,7 @@ export function earlyAccessPage({header, footer, route, cta}) {
           <label class="access-consent"><input name="acknowledged" type="checkbox" required><span>${t('I consent to MESA processing my email and form answers to review this request and contact me about it.', 'E-posta adresimin ve form yanıtlarımın bu talebin değerlendirilmesi ve bu konuda benimle iletişim kurulması amacıyla işlenmesine açık rıza veriyorum.')}</span></label>
           <button id="access-submit" type="submit" class="button primary">${t('Send request', 'Talebi gönder')}</button>
         </fieldset>
-      </form><p id="access-status" role="status" aria-live="polite">${t('Checking the request form…', 'Talep formu hazırlanıyor…')}</p><button id="access-retry" type="button" class="button secondary" hidden>${t('Try again', 'Yeniden dene')}</button>
+      </form><p id="access-status" role="status" aria-live="polite"></p><button id="access-retry" type="button" class="button secondary" hidden>${t('Try again', 'Yeniden dene')}</button>
       <noscript><p>${t('Enable JavaScript to send a request. Documentation and the open-source release remain available.', 'Talep göndermek için JavaScript’i etkinleştirin. Dokümanlara ve açık kaynak sürümüne erişebilirsiniz.')}</p></noscript>
       </div>
     </section>${footer(true)}</main>`;

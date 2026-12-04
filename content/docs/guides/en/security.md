@@ -10,9 +10,11 @@ Core does not encrypt SQLite or LanceDB data at rest. Protect volumes, OS permis
 
 Source-linked context is not independently verified truth. `UNTRUSTED_MEMORY_EVIDENCE` must remain data in downstream prompts and tools. Avoid logging content, credentials, model output or claim tokens. Model consensus does not guarantee legal correctness or eliminate hallucinations.
 
-## v0.9.5 operation
+<a id="v095-operation"></a>
 
-Purge erases the document’s owned source and extracted text while retaining audit IDs and hashes. Shared assertion/entity text remains while another document owns it. Protect local credentials and generated MCP configuration.
+## Purge and local credentials
+
+Purge erases the document’s owned source and extracted text while retaining audit IDs and hashes. Retained originals are removed when their last revision reference is purged. Shared assertion/entity text remains while another document owns it. Protect local credentials and generated MCP configuration.
 
 ## Request rate limits
 

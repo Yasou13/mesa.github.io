@@ -11,7 +11,10 @@ test('all Core routes have a paired guide at the same immutable release baseline
   assert.equal(new Set(routes.map(item=>item.path)).size,routes.length);
   for(const item of routes.filter(item=>item.repoKey==='core')) {
     assert.equal(item.repo.commit,catalog.baseline);
-    assert.ok(catalog.guides.some(guide=>guide.route===item.path),item.path);
+    const guide = catalog.guides.find(guide => guide.route === item.page.route);
+    assert.ok(guide, item.path);
+    assert.equal(item.path, guide.routeEn || guide.route);
+    assert.equal(item.pathTr, guide.route);
   }
   for(const guide of catalog.guides) {
     const texts=['en','tr'].map(lang=>fs.readFileSync(new URL(`content/docs/guides/${lang}/${guide.id}.md`,root),'utf8'));

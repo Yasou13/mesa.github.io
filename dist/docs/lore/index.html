@@ -34,11 +34,11 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=9af4302fa17b">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="../../fonts/instrument-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../styles.css?v=db5212c964fc">
+  <link rel="stylesheet" href="../../styles.css?v=508c97294dc3">
   <link rel="stylesheet" href="../../cosmic.css?v=7e5407940fe1">
-  <link rel="stylesheet" href="../../learn.css?v=19f1fc8d0d08">
+  <link rel="stylesheet" href="../../learn.css?v=9ac237c2a2ad">
 
-  <link rel="stylesheet" href="../../docs.css?v=c7d47ae76f45">
+  <link rel="stylesheet" href="../../docs.css?v=d18d5b253917">
   <script src="../../cosmic-motion.js?v=7eb2c06f4e3c" defer></script>
 </head>
 <body>
@@ -145,7 +145,7 @@
 </main>
 <script type="application/json" data-doc-copy>"# Overview\n\n## What is MESA Lore?\n\nMESA Lore is a local MCP memory server for coding agents. It indexes past Claude Code, Codex CLI and Antigravity sessions plus short agent notes in one SQLite file. A new session can then search earlier decisions, failures and work and pull back only small passages with their sources.\n\nIt runs on CPU, makes no LLM calls, uses no embeddings and sends nothing over the network at runtime. It is a separate tool and does not require MESA Core.\n\n## How a session works\n\n1. `mesa-lore install` connects your agents and imports existing session history.\n2. In Claude Code and Codex, a `SessionStart` hook adds a short project index to the new session.\n3. The agent calls `memory_search` when it needs a detail, then `memory_get` to read the surrounding context.\n4. `Stop` and `SessionEnd` hooks queue the transcript, and it is indexed when the next session starts.\n5. The agent can save decisions, facts, todos, failed attempts and handoffs with `memory_save`.\n\n## When should you use it?\n\n| Need | Better fit |\n| --- | --- |\n| Project rules and coding standards | `CLAUDE.md` or `AGENTS.md` |\n| Learned preferences in Claude Code | Claude Code auto memory |\n| Finding what happened in earlier sessions | MESA Lore |\n| Document memory for an application you build | [MESA Core](docs/core/) |\n\nMESA Lore complements built-in agent memory. It does not replace your instruction files.\n\n## Current status\n\nVersion 0.1.0 is an open-source release under Apache-2.0. It requires Python 3.10 or newer and is installed from GitHub. Linux is tested, macOS is untested and Windows is not supported yet. See [limits and measured results](docs/lore/troubleshooting/).\n\n## Next steps\n\n- [Install MESA Lore](docs/lore/installation/)\n- [Connect your agents](docs/lore/agents/)\n- [Learn the MCP tools](docs/lore/mcp-tools/)\n\n\nhttps://github.com/Yasou13/MESA_Lore/blob/efb3406e7798fdb8ade25418082150376690b633/README.md"</script>
 <footer class="docs-footer"><span>MESA <span aria-hidden="true">/</span> Memory that keeps its evidence.</span><a href="../../docs/lore/">v0.1.0</a><a href="../../docs/lore/data-and-privacy/">Data and privacy</a><span>Apache 2.0 · Open source</span></footer>
-  <script src="../../app.js?v=9635ba2bcc9a"></script>
+  <script src="../../app.js?v=b5018941064b"></script>
 
   <script src="../../docs.js?v=c6166317ecca"></script>
 </body>

@@ -81,14 +81,21 @@ else:
     DOC_ROUTES = ()
 GUIDE_CATALOG = json.loads((Path(__file__).resolve().parents[1] / "content/docs/guides.json").read_text())
 DOC_ROUTES = tuple(dict.fromkeys((*DOC_ROUTES, *(guide["route"] for guide in GUIDE_CATALOG["guides"]))))
-DOC_ENTRY_ROUTES = set(DOC_ROUTES)
+DOC_EN_ROUTES = {guide["route"]: guide["routeEn"] for guide in GUIDE_CATALOG["guides"] if "routeEn" in guide}
+DOC_TR_ROUTES = {english: turkish for turkish, english in DOC_EN_ROUTES.items()}
+DOC_ENTRY_ROUTES = set(DOC_ROUTES) | set(DOC_TR_ROUTES)
 
-PAGE_REDIRECTS = {page["path"]: page["redirectTo"] for page in json.loads(
-    (Path(__file__).resolve().parents[1] / "site-data.json").read_text()
-)["pages"].values() if page.get("redirectTo")}
-REDIRECT_ROUTES = {prefix + route: prefix + target for prefix in ("", "tr/") for route, target in PAGE_REDIRECTS.items()}
-ROUTES = tuple(route for route in CORE_ROUTES if route not in PAGE_REDIRECTS) + HUB_ROUTES + DOC_ROUTES
-LOCALIZED_ROUTES = ROUTES + tuple(f"tr/{route}" for route in ROUTES)
+PAGE_DATA = json.loads((Path(__file__).resolve().parents[1] / "site-data.json").read_text())["pages"]
+REDIRECT_ROUTES = {
+    prefix + page["path"]: prefix + page["redirectTo"]
+    for locale, prefix in (("en", ""), ("tr", "tr/"))
+    for page in PAGE_DATA.values()
+    if page.get("redirectTo") and page.get("locale", locale) == locale
+}
+ROUTES = tuple(route for route in CORE_ROUTES if route not in REDIRECT_ROUTES) + HUB_ROUTES + tuple(
+    DOC_EN_ROUTES.get(route, route) for route in DOC_ROUTES
+)
+LOCALIZED_ROUTES = ROUTES + tuple(f"tr/{DOC_TR_ROUTES.get(route, route)}" for route in ROUTES)
 NOINDEX_ROUTES = {
     prefix + route
     for prefix in ("", "tr/")
@@ -508,14 +515,15 @@ def main() -> int:
                                 errors.append(f"Schema {date_field} is not visible: {relative}")
                 route_name = str(relative).removesuffix("index.html")
                 unlocalized_route = route_name.removeprefix("tr/")
+                doc_route = unlocalized_route in DOC_ENTRY_ROUTES and route_name not in REDIRECT_ROUTES
                 if (
-                    unlocalized_route in HUB_SECTION_ROUTES | HUB_ENTRY_ROUTES | DOC_ENTRY_ROUTES
+                    (unlocalized_route in HUB_SECTION_ROUTES | HUB_ENTRY_ROUTES or doc_route)
                     and "BreadcrumbList" not in schema_types
                 ):
                     errors.append(f"missing BreadcrumbList JSON-LD: {relative}")
                 if unlocalized_route in HUB_ENTRY_ROUTES and "Article" not in schema_types:
                     errors.append(f"missing Article JSON-LD: {relative}")
-                if unlocalized_route in DOC_ENTRY_ROUTES and not ({"Article", "TechArticle"} & schema_types):
+                if doc_route and not ({"Article", "TechArticle"} & schema_types):
                     errors.append(f"missing TechArticle JSON-LD: {relative}")
             except (json.JSONDecodeError, AttributeError):
                 errors.append(f"invalid JSON-LD: {relative}")
@@ -628,7 +636,8 @@ def main() -> int:
     if english_home and english_home.canonical:
         origin = english_home.canonical
         for route in public_routes:
-            for localized, language in ((route, "en"), (f"tr/{route}", "tr")):
+            tr_route = f"tr/{DOC_TR_ROUTES.get(route, route)}"
+            for localized, language in ((route, "en"), (tr_route, "tr")):
                 page = root / localized / "index.html" if localized else root / "index.html"
                 parsed = parsed_pages.get(page.resolve())
                 if not parsed:
@@ -636,7 +645,7 @@ def main() -> int:
                 expected_canonical = f"{origin}{localized}"
                 expected_alternates = {
                     "en": f"{origin}{route}",
-                    "tr": f"{origin}tr/{route}",
+                    "tr": f"{origin}{tr_route}",
                     "x-default": f"{origin}{route}",
                 }
                 if parsed.canonical != expected_canonical:
@@ -644,7 +653,7 @@ def main() -> int:
                 if parsed.alternates != expected_alternates:
                     errors.append(f"incorrect hreflang set: {page.relative_to(root)}")
                 switch_language = "tr" if language == "en" else "en"
-                counterpart_route = f"tr/{route}" if switch_language == "tr" else route
+                counterpart_route = tr_route if switch_language == "tr" else route
                 counterpart = root / counterpart_route / "index.html" if counterpart_route else root / "index.html"
                 if not any(
                     attrs.get("hreflang") == switch_language

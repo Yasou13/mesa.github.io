@@ -50,7 +50,7 @@ export function legalPage(kind, { header, footer, language, base, legal = {} }) 
       L('Establishing and performing the contract (KVKK art. 5/2-c).', 'Sözleşmenin kurulması ve ifası (KVKK m. 5/2-c).'),
       L('While the account is open.', 'Hesap açık olduğu sürece.')],
     [L('Early access form', 'Erken erişim formu'),
-      L('Email, area of interest, use case; optionally organisation and public GitHub URL. A one-way hash of your network address for abuse protection.', 'E-posta, ilgi alanı, kullanım amacı; isteğe bağlı olarak kurum ve herkese açık GitHub adresi. Kötüye kullanımı önlemek için ağ adresinizin tek yönlü özeti.'),
+      L('Email, area of interest, use case; optionally organization and public GitHub URL. A one-way hash of your network address for abuse protection.', 'E-posta, ilgi alanı, kullanım amacı; isteğe bağlı olarak kurum ve herkese açık GitHub adresi. Kötüye kullanımı önlemek için ağ adresinizin tek yönlü özeti.'),
       L('Reviewing your request and contacting you about it.', 'Talebinizi değerlendirmek ve bununla ilgili sizinle iletişim kurmak.'),
       L('Your explicit consent given on the form (KVKK art. 5/1); for the address hash, legitimate interest (art. 5/2-f).', 'Formda verdiğiniz açık rıza (KVKK m. 5/1); adres özeti için meşru menfaat (m. 5/2-f).'),
       L('Until the request is handled; the address hash for at most 48 hours.', 'Talep sonuçlanana kadar; adres özeti en fazla 48 saat.')],

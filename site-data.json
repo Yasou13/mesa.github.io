@@ -179,6 +179,13 @@
       "title": "Commercial Electronic Message Consent — MESA",
       "description": "What you agree to when you choose to receive MESA news by email, and how to opt out."
     },
+    "kvkkRedirect": { "path": "kvkk/", "redirectTo": "legal/kvkk/" },
+    "legalPrivacyRedirect": { "path": "legal/privacy/", "redirectTo": "privacy/" },
+    "colabEnglishRedirect": {
+      "path": "docs/core/colab-rehberi/",
+      "redirectTo": "docs/core/colab-quickstart/",
+      "locale": "en"
+    },
     "privacy": {
       "path": "privacy/",
       "title": "Privacy Policy — MESA",

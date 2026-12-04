@@ -26,7 +26,10 @@ export function getDocsManifest() {
   for (const guide of guideCatalog.guides) {
     const owner = cachedManifest.repositories[guide.repo || 'core'];
     const existing = owner.pages.find(page => page.route === guide.route);
-    if (existing) existing.title = guide.title;
+    if (existing) {
+      existing.title = guide.title;
+      if (guide.version) existing.version = guide.version;
+    }
     else {
       // Lore has one upstream README, so its guide pages all derive from that imported page.
       const source = owner.pages.find(page => page.src === guide.sources[0]) || (guide.repo ? owner.pages[0] : null);
@@ -46,7 +49,8 @@ export function getAllDocRoutes() {
         repoKey,
         repo,
         page,
-        path: page.route
+        path: guideByRoute.get(page.route)?.routeEn || page.route,
+        pathTr: page.route
       });
     }
   }
@@ -119,9 +123,10 @@ export function renderDocPage(item, language = 'en', { base = './', assetBase = 
   const { repoKey, repo, page } = item;
   const pageTitle = standalone ? (isTr ? 'MESA ile başlayın' : 'Get started with MESA') : (page.title[language] || page.title.en);
   const repoTitle = repo.title[language] || repo.title.en;
-  const route = (p = '') => `${base}${p}`;
+  const route = (p = '') => base + (isTr ? p : guideByRoute.get(p)?.routeEn || p);
 
   const guide = guideByRoute.get(page.route);
+  const docVersion = page.version || repo.version;
   const appendixInclude = guide?.appendixSections;
   const appendixMarkdown = appendixInclude && !appendixInclude.length ? '' : scopeSourceMarkdown(sourceMarkdownFor(repoKey, page, language), {include: appendixInclude, exclude: guide?.appendixExclude || []});
   // Keep the upstream GitHub fragment, which retains underscores in code spans.
@@ -176,7 +181,7 @@ ${standalone ? '' : `    <li><a href="${docsHubHref}">${isTr ? 'Dokümantasyon' 
   // Source & version meta bar
   const sourceUrl = `${repo.repo_url.replace(/\.git$/, '')}/blob/${repo.commit}/${page.src}`;
   const metaBar = `<div class="docs-meta-bar">
-    <span class="docs-version-pill">${escapeHtml(repo.version)}</span>
+    <span class="docs-version-pill">${escapeHtml(docVersion)}</span>
     <span class="docs-source-pill">${isTr ? 'kaynak' : 'source'}: <code>${escapeHtml(page.src)}</code></span>
   </div>`;
 
@@ -202,17 +207,18 @@ ${standalone ? '' : `    <li><a href="${docsHubHref}">${isTr ? 'Dokümantasyon' 
   pageNavHtml += '</div>';
 
   const sidebarHtml = docsSidebar(page.route, language, { base });
+  const tabRelease = page.version ? { base_route: page.route, version: page.version } : guide?.repo ? repo : null;
 
   return `${headerHtml}
 <main id="main-content" class="docs-layout${onboarding ? ' docs-onboarding' : ''}${standalone ? ' docs-standalone' : ''}">
-${standalone ? '' : docsTabs(page.route, language, base, guide?.repo ? repo : null)}
+${standalone ? '' : docsTabs(page.route, language, base, tabRelease)}
 ${standalone ? '' : sidebarHtml}
   <div class="docs-main-container">
     <div class="docs-content-column">
       ${breadcrumbs}
       <article class="docs-article" data-doc-copy-content>
         <header class="docs-article-header">
-          <p class="eyebrow">${escapeHtml(repoTitle)} · ${escapeHtml(repo.version)}</p>
+          <p class="eyebrow">${escapeHtml(repoTitle)} · ${escapeHtml(docVersion)}</p>
           <div class="docs-title-row"><h1>${escapeHtml(pageTitle)}</h1>${docsCopyButton(isTr)}</div>
 ${onboarding ? '' : `          ${metaBar}\n`}          <p class="docs-language-notice"${onboarding ? ' hidden' : ''}>${guide?.repo ? (isTr ? 'Bu rehberin Türkçe ve İngilizce sürümleri aynı konuyu açıklar. Dayanak kaynaklar sayfanın sonunda listelenir.' : 'This guide has equivalent English and Turkish versions. Its verified sources are listed at the end of the page.') : isTr ? 'Bu rehberin Türkçe ve İngilizce sürümleri aynı konuyu açıklar. Bu sayfayla ilgili kaynak bölümleri en altta yer alır.' : 'This guide has equivalent English and Turkish versions. The source sections behind this page are at the bottom.'}</p>
 ${/audit|verification|closure/i.test(page.src) ? `          <p class="docs-language-notice">${isTr ? 'Bu kaynak, belirtilen tarihteki testleri kaydeder. Burada paylaşılması, testlerin bu site için yeniden çalıştırıldığı anlamına gelmez.' : 'This document contains dated source evidence. Its reported test results are not a fresh execution by this website audit.'}</p>` : ''}

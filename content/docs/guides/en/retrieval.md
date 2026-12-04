@@ -12,9 +12,11 @@ Runtime defaults: k=60, vector weight=8.0, BM25 weight=1.0, assertion weight=0.0
 
 Context defaults to a 2048-token formatted-evidence budget and single search. Optional adaptive mode uses at most one planner call and two additional searches without widening scope.
 
-## v0.9.5 operation
+<a id="v095-operation"></a>
 
-With models off, BM25 still retrieves stored source text. A disabled or incomplete vector lane is reported in degraded_sources; enabling embeddings backfills skipped vectors at startup. BM25 matches query tokens of 6 or more non-digit characters by their first 5 characters; shorter tokens and tokens with digits stay exact. Equal scores break by stable content identity, so two fresh stores built from the same corpus rank identically. LanceDB 0.41 prefilters vectors by tenant, dataset and agent, and MESA verifies each candidate against SQLite before ranking.
+## Search with and without embeddings
+
+With models off, BM25 still retrieves stored source text. A disabled or incomplete vector lane is reported in degraded_sources; enabling embeddings backfills skipped vectors at startup. BM25 matches query tokens of 6 or more non-digit characters by their first 5 characters; shorter tokens and tokens with digits stay exact. Equal scores break by stable content identity, so two fresh stores built from the same corpus rank identically. LanceDB prefilters vectors by tenant, dataset and agent, and MESA verifies each candidate against SQLite before ranking.
 
 ## Point-in-time search
 

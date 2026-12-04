@@ -34,11 +34,11 @@
   <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=9af4302fa17b">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="../../../fonts/instrument-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../styles.css?v=db5212c964fc">
+  <link rel="stylesheet" href="../../../styles.css?v=508c97294dc3">
   <link rel="stylesheet" href="../../../cosmic.css?v=7e5407940fe1">
-  <link rel="stylesheet" href="../../../learn.css?v=19f1fc8d0d08">
+  <link rel="stylesheet" href="../../../learn.css?v=9ac237c2a2ad">
 
-  <link rel="stylesheet" href="../../../docs.css?v=c7d47ae76f45">
+  <link rel="stylesheet" href="../../../docs.css?v=d18d5b253917">
   <script src="../../../cosmic-motion.js?v=7eb2c06f4e3c" defer></script>
 </head>
 <body>
@@ -149,7 +149,7 @@
 </main>
 <script type="application/json" data-doc-copy>"# Data and privacy\n\n## Where data lives\n\nMemory is stored in `~/.local/share/mesa-lore/lore.db`. Set `MESA_LORE_DB` to use another path. The hook queue is stored next to it unless `MESA_LORE_QUEUE` is set. Install backups are in `~/.config/mesa-lore/backup/`.\n\n## What is stored\n\nMESA Lore stores text from imported sessions, including user messages, assistant messages and tool activity, plus saved notes, handoffs and token usage. Treat the database as sensitive, because coding sessions can contain private code and business information.\n\n## Network and model providers\n\nMESA Lore makes no network calls at runtime and no LLM calls. Your coding agent still sends any memory it retrieves to its own model provider, as it does with other context.\n\n## Secret masking\n\nCommon API keys, tokens, passwords, bearer values, private keys and credentials in URLs are masked as `[REDACTED]` before storage.\n\n> [!WARNING]\n> Masking is pattern-based and can miss an unusual format. Do not rely on it as your only protection for secrets.\n\n## Exclude a project\n\nAdd the project name to `~/.config/mesa-lore/config.toml`:\n\n```toml\nexcluded_projects = [\"private-client\"]\n```\n\nNew imports from that project are skipped. Entries already stored stay until you purge them.\n\n## Delete data\n\n- `mesa-lore delete \u003cid>` removes one entry.\n- `mesa-lore purge --project my-app` removes a project’s entries, handoffs and usage data.\n- `mesa-lore purge --older-than 90d` removes old entries from all projects, unless you add `--project`.\n\n> [!IMPORTANT]\n> Purging does not delete your agents’ original transcripts. After `purge --project`, those files can be imported again. Exclude the project first if it should stay out.\n\n\nhttps://github.com/Yasou13/MESA_Lore/blob/efb3406e7798fdb8ade25418082150376690b633/README.md"</script>
 <footer class="docs-footer"><span>MESA <span aria-hidden="true">/</span> Memory that keeps its evidence.</span><a href="../../../docs/lore/">v0.1.0</a><a href="../../../docs/lore/data-and-privacy/">Data and privacy</a><span>Apache 2.0 · Open source</span></footer>
-  <script src="../../../app.js?v=9635ba2bcc9a"></script>
+  <script src="../../../app.js?v=b5018941064b"></script>
 
   <script src="../../../docs.js?v=c6166317ecca"></script>
 </body>

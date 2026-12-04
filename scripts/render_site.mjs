@@ -127,7 +127,6 @@ const docs = {
   mcp: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/README_MCP.md`,
   installation: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/getting-started.md#installation`,
   migration: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/RUNBOOK.md#upgrade-v080`,
-  releaseNotes: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/release-notes-0.11.0.md`,
   releasePolicy: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/release.md`,
   rebuild: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/v4-rebuild-runbook.md`,
   security: `${repos.core}/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/SECURITY.md`,
@@ -231,7 +230,7 @@ function header(active = '') {
           <span></span><span></span><span></span>
         </button>
         <nav id="main-navigation" aria-label="Main navigation">
-          <div class="nav-menu">${groups}${plain('docs', 'Docs', 'docs/')}${plain('benchmark', 'Benchmark', 'benchmark/')}${plain('status', chrome('Status', 'Durum'), 'status/')}</div>
+          <div class="nav-menu">${groups}${plain('docs', 'Docs', 'docs/')}${plain('benchmark', chrome('Benchmark', 'Karşılaştırma'), 'benchmark/')}${plain('status', chrome('Status', 'Durum'), 'status/')}</div>
           <div class="nav-tools">
             <button class="search-trigger" type="button" aria-label="Search site (Ctrl+K)">${navigationIcon('search')}<span>Search</span><kbd class="search-shortcut">Ctrl K</kbd></button>
             ${languageControl()}
@@ -258,7 +257,7 @@ function footer() {
       <div class="footer-brand">${logo()}<p>${chrome('Memory that brings your documents to your AI.', 'Belgelerinizi yapay zekânıza taşıyan hafıza.')}</p><p class="footer-note"><span>${project.maturity}</span> · <span>${chrome('Not certified for production', 'Üretim için sertifikalandırılmadı')}</span> · <a href="${route('status/')}">${chrome('Project status →', 'Proje durumu →')}</a></p>
         <div class="footer-actions"><a class="footer-pill" href="${repos.core}" target="_blank" rel="noopener noreferrer">${navigationIcon('github')}<span>GitHub</span></a><a class="footer-pill" href="${route('early-access/')}">${chrome('Early access', 'Erken erişim')}</a></div></div>
       <div class="footer-groups">
-        ${group(chrome('Product', 'Ürün'), [link('how-it-works/', chrome('How it works', 'Nasıl çalışır')), link('architecture/', chrome('Architecture', 'Mimari')), link('ecosystem/', chrome('Ecosystem', 'Ekosistem')), link('#use-cases', chrome('Use cases', 'Kullanım alanları')), link('lore/', 'MESA Lore'), link('law/', 'MESA Law'), link('data/', 'MESA Data'), link('benchmark/', 'Benchmark')])}
+        ${group(chrome('Product', 'Ürün'), [link('how-it-works/', chrome('How it works', 'Nasıl çalışır')), link('architecture/', chrome('Architecture', 'Mimari')), link('ecosystem/', chrome('Ecosystem', 'Ekosistem')), link('#use-cases', chrome('Use cases', 'Kullanım alanları')), link('lore/', 'MESA Lore'), link('law/', 'MESA Law'), link('data/', 'MESA Data'), link('benchmark/', chrome('Benchmark', 'Karşılaştırma'))])}
         ${group(chrome('Developers', 'Geliştiriciler'), [link('get-started/', chrome('Quickstart', 'Hızlı başlangıç')), link('docs/', chrome('Documentation', 'Dokümantasyon')), link('docs/core/cli-reference/', 'MESA CLI'), link('docs/core/api-reference/', chrome('API reference', 'API referansı')), link('docs/core/examples/', 'Python SDK'), link('docs/mcp/', 'MCP'), link('docs/core/security/', chrome('Security', 'Güvenlik'))])}
         ${group(chrome('Learn', 'Öğrenin'), [link('learn/', chrome('Lessons', 'Dersler')), link('guides/', chrome('Guides', 'Rehberler')), link('glossary/', chrome('Glossary', 'Sözlük')), link('research/', chrome('Research', 'Araştırma')), link('faq/', chrome('FAQ', 'SSS'))])}
         ${group(chrome('Project', 'Proje'), [link('about/', chrome('About', 'Hakkında')), link('status/', chrome('Status', 'Durum')), link('changelog/', chrome('Changelog', 'Değişiklik günlüğü')), link('account/', chrome('My account', 'Hesabım')), external(repos.issues, chrome('Open an issue', 'Issue açın')), external(projectLicenseUrl, chrome('Apache License 2.0', 'Apache 2.0 Lisansı'))])}
@@ -782,7 +781,7 @@ function statusPage() {
           <h2>${project.maturity}</h2>
           <p>Core 0.11.0 is not certified for production.</p>
           ${external(docs.architecture, 'Canonical architecture')}
-          ${external(docs.releaseNotes, chrome('Core release notes', 'Core sürüm notları'))}
+          <a class="text-link" href="${route('docs/core/release-notes-0.11.0/')}">${chrome('Core release notes', 'Core sürüm notları')}</a>
           <p>${chrome(`Install mesa-memory==${project.version}.`, `mesa-memory==${project.version} kurun.`)}</p>
           ${external(`${repos.core}/tree/v${project.version}`, chrome('Official Core tag', 'Resmî Core etiketi'))}
         </article>
@@ -922,7 +921,7 @@ function renderHubIndex(section) {
   const breadcrumbs = hubBreadcrumb([
     { label: hubText('Home', 'Ana sayfa'), path: '' },
     ...(section.id === 'resources' ? [] : [{ label: hubText('Resources', 'Kaynaklar'), path: 'resources/' }]),
-    { label: localized.eyebrow }
+    { label: section.id === 'research' ? hubText('Research', 'Araştırma') : localized.eyebrow }
   ]);
   let body = '';
   if (section.id === 'resources') {
@@ -1260,7 +1259,7 @@ function renderLegal(kind) {
 function renderBenchmark(version) {
   return benchmarkPage({
     header: hubChrome(header('benchmark')), footer: hubChrome(footer()),
-    language: currentLanguage, base, assetBase, catalog: benchmarkCatalog, version
+    language: currentLanguage, base, assetBase, catalog: benchmarkCatalog, version, coreVersion: project.version
   });
 }
 
@@ -1355,7 +1354,7 @@ function wayfinding(key, language, content) {
   const nav = `<nav class="crumbs" aria-label="${pick('Breadcrumb', 'Sayfa yolu')}"><ol>${crumbs.join('')}</ol></nav>`;
   let html = content.replace(/(<main\b[^>]*>)/, `$1${nav}`);
   // The highlighted-passage mark sits beside the page title on wide screens.
-  html = html.replace(/(<section class="page-hero[^"]*"[^>]*>)/, `$1${passageMark(key.length, 'page')}`);
+  if (key !== 'status' && key !== 'privacy') html = html.replace(/(<section class="page-hero[^"]*"[^>]*>)/, `$1${passageMark(key.length, 'page')}`);
   const flow = WAY_FLOW[key];
   if (!flow) return html;
   const cards = flow.map((id, index) => {
@@ -1526,6 +1525,7 @@ function assertCompleteLocalization(key, englishContent, localizedContent) {
 
 for (const language of ['en', 'tr']) {
   for (const [key, metadata] of Object.entries(siteData.pages)) {
+    if (metadata.locale && metadata.locale !== language) continue;
     currentLanguage = language;
     currentPage = metadata;
     const localizedPath = language === 'tr' ? `tr/${metadata.path}` : metadata.path;
@@ -1538,7 +1538,9 @@ for (const language of ['en', 'tr']) {
       const targetPath = metadata.redirectTo.split('#')[0];
       const link = `${base}${metadata.redirectTo}`;
       const title = language === 'tr' ? `Bu sayfa taşındı — ${metadata.path}` : `This page has moved — ${metadata.path}`;
-      const description = language === 'tr' ? `${metadata.path} içeriği ilgili sayfada birleştirildi. Eski bağlantınız çalışmaya devam eder.` : `The content from ${metadata.path} has been consolidated into its maintained page. Your old link still works.`;
+      const description = language === 'tr'
+        ? `${metadata.path} sayfası yeni adresine taşındı.`
+        : `The page at ${metadata.path} has moved to a new address.`;
       const destination = path.join(outputDirectory, localizedPath, 'index.html');
       const content = `<main id="main-content" class="learn-redirect"><h1>${title}</h1><p>${description}</p><a href="${link}">${language === 'tr' ? 'Güncel sayfayı aç →' : 'Open the current page →'}</a></main>`;
       let html = documentShell({title, description, canonical:`${siteUrl}${language === 'tr' ? 'tr/' : ''}${targetPath}`, content, language, noIndex:true, assetBase});
@@ -1684,23 +1686,24 @@ const docRoutes = getAllDocRoutes();
 
 for (const language of ['en', 'tr']) {
   for (const item of docRoutes) {
-    const routePath = item.path;
+    const routePath = language === 'tr' ? item.pathTr : item.path;
     const localizedPath = language === 'tr' ? `tr/${routePath}` : routePath;
     currentLanguage = language;
     currentPage = { path: routePath };
     base = relativeBase(routePath);
     assetBase = relativeBase(localizedPath);
     alternateHref = language === 'en'
-      ? `${relativeBase(localizedPath)}tr/${routePath}`
-      : `${relativeBase(localizedPath)}${routePath}`;
+      ? `${assetBase}tr/${item.pathTr}`
+      : `${assetBase}${item.path}`;
+    const docVersion = item.page.version || item.repo.version;
     const pageTitle = item.page.title[language] || item.page.title.en;
     const repoTitle = item.repo.title[language] || item.repo.title.en;
     const title = language === 'tr'
       ? `${pageTitle} — ${repoTitle} Belgeleri`
       : `${pageTitle} — ${repoTitle} Documentation`;
     const description = language === 'tr'
-      ? `${repoTitle} için ${pageTitle} teknik dokümantasyonu (${item.repo.version}).`
-      : `${pageTitle} documentation for ${repoTitle} (${item.repo.version}).`;
+      ? `${repoTitle} için ${pageTitle} teknik dokümantasyonu (${docVersion}).`
+      : `${pageTitle} documentation for ${repoTitle} (${docVersion}).`;
     const canonical = `${siteUrl}${localizedPath}`;
     const destination = path.join(outputDirectory, localizedPath, 'index.html');
     fs.mkdirSync(path.dirname(destination), { recursive: true });
@@ -1727,7 +1730,7 @@ for (const language of ['en', 'tr']) {
         inLanguage: language,
         mainEntityOfPage: canonical,
         publisher: { '@type': 'Organization', name: 'MESA', url: siteUrl },
-        keywords: `${item.repoKey}, documentation, ${item.repo.version}`
+        keywords: `${item.repoKey}, documentation, ${docVersion}`
       }
     ];
 
@@ -1743,7 +1746,7 @@ for (const language of ['en', 'tr']) {
         footerHtml: hubChrome(footer())
       }),
       language,
-      alternateUrls: { en: `${siteUrl}${routePath}`, tr: `${siteUrl}tr/${routePath}` },
+      alternateUrls: { en: `${siteUrl}${item.path}`, tr: `${siteUrl}tr/${item.pathTr}` },
       assetBase: relativeBase(localizedPath),
       pageType: 'article',
       structuredNodes
@@ -1781,7 +1784,7 @@ const noIndexPaths = new Set([...NOINDEX_PAGES].map(key => siteData.pages[key].p
 const allPublicRoutes = [
   ...Object.values(siteData.pages).filter(page => !page.redirectTo),
   ...hubRoutes.map(({ path: routePath }) => ({ path: routePath })),
-  ...docRoutes.map(({ path: routePath }) => ({ path: routePath })),
+  ...docRoutes,
   ...benchmarkRoutes
 ];
 
@@ -1793,10 +1796,10 @@ for (const language of ['en', 'tr']) {
 
 const sitemapEntries = allPublicRoutes
   .filter(({ path: routePath }) => !noIndexPaths.has(routePath))
-  .flatMap(({ path: routePath }) => [routePath, `tr/${routePath}`].map((localizedPath) => `  <url>
+  .flatMap(({ path: routePath, pathTr = routePath }) => [routePath, `tr/${pathTr}`].map((localizedPath) => `  <url>
     <loc>${siteUrl}${localizedPath}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${siteUrl}${routePath}" />
-    <xhtml:link rel="alternate" hreflang="tr" href="${siteUrl}tr/${routePath}" />
+    <xhtml:link rel="alternate" hreflang="tr" href="${siteUrl}tr/${pathTr}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${routePath}" />
   </url>`))
   .join('\n');

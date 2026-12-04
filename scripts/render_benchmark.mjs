@@ -1,11 +1,12 @@
 import { comparison, compareVersions, escapeHtml as e, number, percent } from '../dist/benchmark.js';
 
-export function benchmarkPage({ header, footer, language, base, assetBase, catalog, version }) {
+export function benchmarkPage({ header, footer, language, base, assetBase, catalog, version, coreVersion }) {
   const tr = language === 'tr';
   const L = (en, turkish) => tr ? turkish : en;
   const releases = [...catalog.releases].sort((a, b) => compareVersions(b.version, a.version));
   const selected = version ? releases.find(release => release.version === version) : releases[0];
   const suite = catalog.suites[selected.suite];
+  const hasCurrentResults = releases.some(release => release.version === coreVersion);
   const link = suffix => `${base}benchmark/${suffix}`;
   const current = currentVersion => currentVersion === version ? ' aria-current="page"' : '';
   const navigation = `<nav class="bm-versions" aria-label="${L('Benchmark reports by version', 'Sürüme göre benchmark raporları')}">
@@ -28,7 +29,7 @@ export function benchmarkPage({ header, footer, language, base, assetBase, catal
   const limits = section('limitations', L('Scope and limitations', 'Kapsam ve sınırlar'),
     `<p>${e(suite.limits[language])}</p>${currentReport ? currentLimitations(language) : ''}`);
   const hero = (title, lead, tiles = '') => `<section class="page-hero bm-hero" aria-labelledby="bm-title">
-    <p class="eyebrow">BENCHMARK · ${'MESA ' + (version || selected.version)}</p>
+    <p class="eyebrow">${version ? `BENCHMARK · MESA ${version}` : L(`BENCHMARK · MESA ${selected.version} · LATEST MEASURED RELEASE`, `BENCHMARK · MESA ${selected.version} · ÖLÇÜLEN SON SÜRÜM`)}</p>
     <h1 id="bm-title">${title}</h1><p class="bm-hero__lead">${lead}</p>${navigation}${tiles}</section>`;
 
   const evidence = selected.evidence ? releaseEvidence(selected.evidence, language, section) : '';
@@ -56,7 +57,10 @@ export function benchmarkPage({ header, footer, language, base, assetBase, catal
         + overview({ releases: legacy, suite: legacySuite, language, section, assetBase })
         + `<p class="bm-note">${L('0.9.3 run: 18 November 2026 · mesa-memory 0.9.3 · 20261117T230132Z_v093. These results do not describe 0.9.4 or 0.9.5, which changed search defaults.', '0.9.3 koşusu: 18 Kasım 2026 · mesa-memory 0.9.3 · 20261117T230132Z_v093. Bu sonuçlar, arama varsayılanlarını değiştiren 0.9.4 ve 0.9.5’i anlatmaz.')}</p>`
       : '';
-    content = hero(L('Turkish legal retrieval benchmark', 'Türkçe hukuk metinlerinde arama benchmark’ı'), e(selected.summary[language]))
+    content = hero(L('Turkish legal retrieval benchmark', 'Türkçe hukuk metinlerinde arama benchmark’ı'), e(selected.summary[language]) + (!coreVersion || hasCurrentResults ? '' : L(
+      ` The benchmark has yet to be run on Core v${coreVersion}.`,
+      ` Benchmark, Core v${coreVersion} üzerinde henüz çalıştırılmadı.`
+    )))
       + latestResults(selected, suite, language, section, base)
       + evidence + method + limits + history;
     content = content.replace('</section>', `${stats(selected, language)}</section>`);

@@ -34,11 +34,11 @@
   <link rel="apple-touch-icon" href="../../../../apple-touch-icon.png?v=9af4302fa17b">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="../../../../fonts/instrument-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../../styles.css?v=db5212c964fc">
+  <link rel="stylesheet" href="../../../../styles.css?v=508c97294dc3">
   <link rel="stylesheet" href="../../../../cosmic.css?v=7e5407940fe1">
-  <link rel="stylesheet" href="../../../../learn.css?v=19f1fc8d0d08">
+  <link rel="stylesheet" href="../../../../learn.css?v=9ac237c2a2ad">
 
-  <link rel="stylesheet" href="../../../../docs.css?v=c7d47ae76f45">
+  <link rel="stylesheet" href="../../../../docs.css?v=d18d5b253917">
   <script src="../../../../cosmic-motion.js?v=7eb2c06f4e3c" defer></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
             <button class="nav-group__toggle" type="button" aria-expanded="false" aria-controls="nav-panel-learn"><span>Öğrenin</span><svg class="nav-chevron" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
             <p class="nav-group__label" aria-hidden="true">Öğrenin</p>
             <div class="nav-group__panel" id="nav-panel-learn"><a class="nav-link" href="../../../learn/">Dersler</a><a class="nav-link" href="../../../guides/">Rehberler</a><a class="nav-link" href="../../../glossary/">Sözlük</a><a class="nav-link" href="../../../faq/">SSS</a><a class="nav-link" href="../../../changelog/">Değişiklik günlüğü</a><a class="nav-link" href="../../../resources/">Tüm kaynaklar</a></div>
-          </div><a class="nav-item nav-item--plain active" aria-current="page" href="../../../docs/">Dokümanlar</a><a class="nav-item nav-item--plain" href="../../../benchmark/">Benchmark</a><a class="nav-item nav-item--plain" href="../../../status/">Durum</a></div>
+          </div><a class="nav-item nav-item--plain active" aria-current="page" href="../../../docs/">Dokümanlar</a><a class="nav-item nav-item--plain" href="../../../benchmark/">Karşılaştırma</a><a class="nav-item nav-item--plain" href="../../../status/">Durum</a></div>
           <div class="nav-tools">
             <button class="search-trigger" type="button" aria-label="Sitede ara (Ctrl+K)"><svg class="mesa-icon lucide-icon" data-nav-icon="search" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg><span>Ara</span><kbd class="search-shortcut">Ctrl K</kbd></button>
             <div class="language-switch" role="group" aria-label="Dil seçimi">
@@ -160,7 +160,7 @@ mesa-lore --help</code></pre></div>
 </main>
 <script type="application/json" data-doc-copy>"# Kurulum\n\n## Gereksinimler\n\n- Python 3.10 veya üstü\n- Git\n- Linux. macOS test edilmedi, Windows henüz desteklenmiyor.\n\nPaket henüz PyPI’da olmadığı için GitHub’dan kurulur.\n\n## GitHub’dan kurulum\n\n```bash\ngit clone https://github.com/Yasou13/MESA_Lore.git\ncd MESA_Lore\npython3 -m venv .venv\n.venv/bin/pip install .\n.venv/bin/mesa-lore install\n.venv/bin/mesa-lore doctor\n```\n\n`install` desteklenen ajanları yapılandırır ve mevcut geçmişi içe aktarır. `doctor`, kullandığınız ajanlar için `OK` göstermelidir. Komutları `.venv/bin/` öneki olmadan çalıştırmak için ortamı etkinleştirin:\n\n```bash\nsource .venv/bin/activate\nmesa-lore --help\n```\n\n## Kurulum neleri değiştirir?\n\n| Ajan | Dosyalar |\n| --- | --- |\n| Claude Code | `~/.claude.json`, `~/.claude/settings.json` |\n| Codex CLI | `~/.codex/config.toml`, `~/.codex/hooks.json` |\n| Antigravity | `~/.gemini/antigravity/mcp_config.json` |\n| Linux’ta Claude masaüstü | `~/.config/Claude/claude_desktop_config.json` |\n\nİlk kurulum bu dosyaları `~/.config/mesa-lore/backup/` altına kopyalar. Kurulumu yeniden çalıştırmak hook’ları çoğaltmaz.\n\n> [!IMPORTANT]\n> Kurulum ayrıca mevcut Claude Code, Codex ve Antigravity dökümlerini yerel veritabanına aktarır. Bir projeyi dışarıda tutmak için kurulumdan önce onu [hariç tutun](docs/lore/data-and-privacy/).\n\n## Güncelleme\n\nBu komutları klonlanan klasörün içinde çalıştırın:\n\n```bash\ngit pull\n.venv/bin/pip install .\n.venv/bin/mesa-lore install\n.venv/bin/mesa-lore doctor\n```\n\nVeritabanı şeması, MESA Lore onu açtığında taşınır.\n\n## Kaldırma\n\n```bash\n.venv/bin/mesa-lore uninstall\n```\n\nBu komut MESA Lore kayıtlarını ajan dosyalarından kaldırır. Yedekleri ve veritabanını korur. Saklanan hafızayı silmek için [veri ve gizlilik](docs/lore/data-and-privacy/) sayfasına bakın.\n\n\nhttps://github.com/Yasou13/MESA_Lore/blob/efb3406e7798fdb8ade25418082150376690b633/README.md"</script>
 <footer class="docs-footer"><span>MESA <span aria-hidden="true">/</span> Kaynağını koruyan hafıza.</span><a href="../../../docs/lore/">v0.1.0</a><a href="../../../docs/lore/data-and-privacy/">Veri ve gizlilik</a><span>Apache 2.0 · Açık kaynak</span></footer>
-  <script src="../../../../app.js?v=9635ba2bcc9a"></script>
+  <script src="../../../../app.js?v=b5018941064b"></script>
 
   <script src="../../../../docs.js?v=c6166317ecca"></script>
 </body>

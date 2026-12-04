@@ -30,8 +30,10 @@ const routes = [
   ...hubData.entries.filter(({ draft, indexable }) => !draft && indexable).map(({ path: routePath }) => routePath),
 ];
 const docsManifest = JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'content/docs/manifest.json'), 'utf8'));
-routes.push(...getAllDocRoutes().map(item => item.path));
-const localizedRoutes = routes.flatMap((routePath) => [routePath, `tr/${routePath}`]);
+const localizedRoutes = [
+  ...routes.flatMap(routePath => [routePath, `tr/${routePath}`]),
+  ...getAllDocRoutes().flatMap(item => [item.path, `tr/${item.pathTr}`])
+];
 const widths = [320, 360, 390, 430, 768, 799, 800, 801, 1024, 1099, 1100, 1101, 1440, 1920];
 const failures = [];
 const observations = [];

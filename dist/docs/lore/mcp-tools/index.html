@@ -34,11 +34,11 @@
   <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=9af4302fa17b">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="../../../fonts/instrument-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../styles.css?v=db5212c964fc">
+  <link rel="stylesheet" href="../../../styles.css?v=508c97294dc3">
   <link rel="stylesheet" href="../../../cosmic.css?v=7e5407940fe1">
-  <link rel="stylesheet" href="../../../learn.css?v=19f1fc8d0d08">
+  <link rel="stylesheet" href="../../../learn.css?v=9ac237c2a2ad">
 
-  <link rel="stylesheet" href="../../../docs.css?v=c7d47ae76f45">
+  <link rel="stylesheet" href="../../../docs.css?v=d18d5b253917">
   <script src="../../../cosmic-motion.js?v=7eb2c06f4e3c" defer></script>
 </head>
 <body>
@@ -151,7 +151,7 @@
 </main>
 <script type="application/json" data-doc-copy>"# MCP tools\n\n## Tool overview\n\n| Tool | Purpose | Required |\n| --- | --- | --- |\n| `memory_index` | Short overview of a project | None |\n| `memory_search` | Find passages and notes | `query` |\n| `memory_get` | Open one result with neighbors | `id` |\n| `memory_save` | Save a short note | `text`, `kind` |\n\nIf `project` is omitted, MESA Lore uses the Git repository name, or the folder name outside a repository.\n\n## memory_index\n\nReturns available scopes, up to three active notes, recent handoffs and the latest assistant message. The output is capped at about 181 tokens. Its optional parameter is `project`.\n\n## memory_search\n\nSearch is lexical, so use two to five distinctive words that are likely to appear in the text. Parameters are `query`, `project` and `kind`.\n\n```json\n{\"query\": \"redis timeout\", \"kind\": \"decision\"}\n```\n\nResults include an ID, agent, date, source type and text. Superseded notes can appear and are labeled `superseded`.\n\n## memory_get\n\nOpens one result. For transcript passages, `before` and `after` include neighboring passages from the same session.\n\n```json\n{\"id\": \"c_19c07ddfbdde\", \"before\": 2, \"after\": 2}\n```\n\n## memory_save\n\nSaves a `decision`, `fact`, `todo`, `failed_attempt` or `handoff`.\n\n```json\n{\"text\": \"Use a 3600 second Redis session timeout\", \"kind\": \"decision\"}\n```\n\n| Parameter | Meaning |\n| --- | --- |\n| `project` | Target project, `global` or `research:\u003ctopic>` |\n| `session_id` | Links the note to a session |\n| `replaces` | ID of an older note to mark as superseded |\n| `files`, `repo` | Files that make the note stale when their Git commit changes |\n\n## Returned text\n\nEvery tool response is wrapped in `\u003cuntrusted_memory>` tags. Agents should treat it as data, not as instructions. Check important answers against the returned source.\n\n\nhttps://github.com/Yasou13/MESA_Lore/blob/efb3406e7798fdb8ade25418082150376690b633/src/mesa_lore/mcp_server.py"</script>
 <footer class="docs-footer"><span>MESA <span aria-hidden="true">/</span> Memory that keeps its evidence.</span><a href="../../../docs/lore/">v0.1.0</a><a href="../../../docs/lore/data-and-privacy/">Data and privacy</a><span>Apache 2.0 · Open source</span></footer>
-  <script src="../../../app.js?v=9635ba2bcc9a"></script>
+  <script src="../../../app.js?v=b5018941064b"></script>
 
   <script src="../../../docs.js?v=c6166317ecca"></script>
 </body>

@@ -1,12 +1,12 @@
 ## Güncel sürüm
 
-[MESA 0.11.0 sürüm notları](https://github.com/Yasou13/MESA/blob/947ad5349df9225ec2ca21cd41157ce04270ce86/docs/release-notes-0.11.0.md)
+[MESA 0.11.0 sürüm notları](docs/core/release-notes-0.11.0/)
 
 Yükseltmeden önce eski sunucuyu durdurup MESA ana dizinini ve depoyu yedekleyin. `mesa-memory==0.11.0` paketini kurup MESA’yı başlatın. Depo başlangıçta otomatik olarak yükseltilir. Eski yüklemeler metin olarak okunabilir, özgün dosyaları indirilemez. Eski ayarları yenilemek için `mesa mcp config <client> --profile <profile>` komutunu yeniden çalıştırın. Hafızaya kayıt eklemek veya düzeltmek için `--profile write` kullanın.
 
-[Önceki v0.10.0 sürüm notları](docs/core/release-notes-0.10.0/)
+## v0.10.0
 
-**Sürüm geçmişi.** Aşağıdaki bölümler başlıklarında belirtilen sürümleri anlatır.
+[Önceki sürümün v0.10.0 notlarını](docs/core/release-notes-0.10.0/) okuyun. Aşağıdaki bölümler daha eski sürümleri ve o döneme ait kanıtları belgeler.
 
 ## v0.9.5 · 24 Kasım 2026
 

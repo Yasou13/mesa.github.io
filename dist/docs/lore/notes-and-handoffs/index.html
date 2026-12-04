@@ -34,11 +34,11 @@
   <link rel="apple-touch-icon" href="../../../apple-touch-icon.png?v=9af4302fa17b">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="../../../fonts/instrument-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../styles.css?v=db5212c964fc">
+  <link rel="stylesheet" href="../../../styles.css?v=508c97294dc3">
   <link rel="stylesheet" href="../../../cosmic.css?v=7e5407940fe1">
-  <link rel="stylesheet" href="../../../learn.css?v=19f1fc8d0d08">
+  <link rel="stylesheet" href="../../../learn.css?v=9ac237c2a2ad">
 
-  <link rel="stylesheet" href="../../../docs.css?v=c7d47ae76f45">
+  <link rel="stylesheet" href="../../../docs.css?v=d18d5b253917">
   <script src="../../../cosmic-motion.js?v=7eb2c06f4e3c" defer></script>
 </head>
 <body>
@@ -150,7 +150,7 @@ old-project-name = &quot;new-project-name&quot;</code></pre></div>
 </main>
 <script type="application/json" data-doc-copy>"# Notes and handoffs\n\n## Note kinds\n\n| Kind | Use it for |\n| --- | --- |\n| `decision` | A choice future sessions should follow |\n| `fact` | Stable information about the project |\n| `todo` | Work that is still open |\n| `failed_attempt` | Something tried that did not work |\n| `handoff` | What the next session needs to continue |\n\nKeep notes short and specific. Transcripts are already searchable, so save only what is worth finding directly.\n\n## Replace an older note\n\nWhen a new `decision` or `fact` looks like it changes an older note, `memory_save` returns a `possibly replaces` hint. It does not change anything by itself. To confirm, save the same text with `replaces`:\n\n```json\n{\"text\": \"Switched the Redis session timeout to 7200 seconds\", \"kind\": \"decision\", \"replaces\": \"n_0560d0d76b33\"}\n```\n\nThe older note stays in history with the state `superseded`.\n\n## Handoffs\n\nA handoff records what was done, what was decided and what comes next. MESA Lore builds a basic handoff from each imported session. In agents with a `Stop` hook, it asks the agent to write its own at turn 8, then at most once every 20 turns. An agent-written handoff takes precedence.\n\n## Projects and scopes\n\nThe project is the Git repository name, or the folder name outside a repository. Git worktrees use the main repository’s name.\n\n- Search returns the current project and `global` notes.\n- `research:\u003ctopic>` notes are returned only when you ask for that scope directly.\n- Other projects are not searched.\n\nIf a project was renamed, map the old name in `~/.config/mesa-lore/config.toml`:\n\n```toml\n[aliases]\nold-project-name = \"new-project-name\"\n```\n\n## Stale notes\n\nIf a note is saved with `files` and `repo`, MESA Lore records each file’s latest Git commit. When a file changes, results mark the note `[STALE]`. Check it against the current code before relying on it.\n\n\nhttps://github.com/Yasou13/MESA_Lore/blob/efb3406e7798fdb8ade25418082150376690b633/README.md"</script>
 <footer class="docs-footer"><span>MESA <span aria-hidden="true">/</span> Memory that keeps its evidence.</span><a href="../../../docs/lore/">v0.1.0</a><a href="../../../docs/lore/data-and-privacy/">Data and privacy</a><span>Apache 2.0 · Open source</span></footer>
-  <script src="../../../app.js?v=9635ba2bcc9a"></script>
+  <script src="../../../app.js?v=b5018941064b"></script>
 
   <script src="../../../docs.js?v=c6166317ecca"></script>
 </body>

@@ -12,9 +12,11 @@ BM25 varsayılan olarak çalışır ve FTS5 üzerinden pasaj ve kanıt metnini s
 
 Bağlam oluşturma varsayılan olarak tek arama ve 2048 token’lık biçimlendirilmiş kanıt bütçesi kullanır. İsteğe bağlı uyarlamalı mod, erişim kapsamını genişletmeden en fazla bir planlayıcı çağrısı ve iki ek arama yapar.
 
-## v0.9.5 ile çalışma
+<a id="v095-ile-calisma"></a>
 
-Modeller kapalıyken BM25 saklanan kaynak metnini getirir. Kapalı veya eksik vektör kanalı degraded_sources içinde bildirilir; embedding açıldığında atlanan vektörler başlangıçta tamamlanır. BM25, 6 veya daha uzun rakamsız sorgu sözcüklerini ilk 5 karakterleriyle eşler; daha kısa ve rakam içeren sözcükler tam eşleşir. Eşit skorlar kararlı içerik kimliğiyle ayrılır; aynı derlemden kurulan iki yeni depo aynı sıralamayı üretir. LanceDB 0.41 vektörleri kiracı, veri kümesi ve ajana göre önceden süzer; MESA her adayı sıralamadan önce SQLite’a karşı doğrular.
+## Embedding açık ve kapalıyken arama
+
+Modeller kapalıyken BM25 saklanan kaynak metnini getirir. Kapalı veya eksik vektör kanalı degraded_sources içinde bildirilir; embedding açıldığında atlanan vektörler başlangıçta tamamlanır. BM25, 6 veya daha uzun rakamsız sorgu sözcüklerini ilk 5 karakterleriyle eşler; daha kısa ve rakam içeren sözcükler tam eşleşir. Eşit skorlar kararlı içerik kimliğiyle ayrılır; aynı derlemden kurulan iki yeni depo aynı sıralamayı üretir. LanceDB vektörleri kiracı, veri kümesi ve ajana göre önceden süzer; MESA her adayı sıralamadan önce SQLite’a karşı doğrular.
 
 ## Belirli bir andaki hâliyle arama
 

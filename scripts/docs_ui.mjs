@@ -19,7 +19,7 @@ export const docIcon = (name) => {
 
 export function docsSidebar(manifest, currentRoute, language, {base = './', guides = new Map()} = {}) {
   const tr = language === 'tr';
-  const route = p => base + p;
+  const route = p => base + (tr ? p : guides.get(p)?.routeEn || p);
   const selectedKey = Object.keys(manifest.repositories).find(key => currentRoute.startsWith(manifest.repositories[key].base_route)) || 'core';
   const repo = manifest.repositories[selectedKey];
   const active = p => p === currentRoute ? ' class="active" aria-current="page"' : '';
@@ -27,7 +27,12 @@ export function docsSidebar(manifest, currentRoute, language, {base = './', guid
   const groupIcons = ['rocket', 'layers', 'network', 'code', 'terminal', 'shield'];
   const links = pages => pages.map(p => `<li><a href="${route(p.route)}"${active(p.route)}>${esc(p.title[language] || p.title.en)}</a></li>`).join('');
   // Groups fold away so the menu stays short; the group holding the current page starts open.
-  const groupPages = key => repo.pages.filter(p => guides.get(p.route)?.group === key && !guides.get(p.route)?.hidden);
+  const groupPages = key => {
+    const pages = repo.pages.filter(p => guides.get(p.route)?.group === key && !guides.get(p.route)?.hidden);
+    if (key !== 'release') return pages;
+    const order = [...guides.keys()];
+    return pages.sort((a, b) => order.indexOf(a.route) - order.indexOf(b.route));
+  };
   const currentGroup = Object.keys(groups).find(key => groupPages(key).some(p => p.route === currentRoute)) || 'start';
   const sections = selectedKey === 'core' ? Object.entries(groups).map(([key, names], i) => `<details class="sidebar-group"${key === currentGroup ? ' open' : ''}><summary class="sidebar-group-header">${docIcon(groupIcons[i])}<span>${names[tr ? 1 : 0]}</span><small>${groupPages(key).length}</small>${docIcon('chevron')}</summary><ul class="sidebar-links">${links(groupPages(key))}</ul></details>`).join('') : `<section class="sidebar-group"><div class="sidebar-group-header">${docIcon('book-open')}<span>${tr ? 'Rehberler ve referanslar' : 'Guides & references'}</span></div><ul class="sidebar-links">${links(repo.pages)}</ul></section>`;
   return `<aside class="docs-sidebar" aria-label="${tr ? 'Dokümantasyon gezintisi' : 'Documentation navigation'}"><details class="docs-navigation" open><summary>${docIcon('book-open')}<span>${tr ? 'Belge menüsü' : 'Documentation menu'}</span>${docIcon('chevron')}</summary><div class="docs-sidebar-inner">
